@@ -79,6 +79,14 @@ Pipeline review (20 findings: 3 High, 12 Medium, 5 Low):
   counts rather than exposure, and the jungler resolver guessing when
   no shared ADC bucket exists. These need a pipeline rebuild or a
   methodology change, so they stay in the review report.
+- 9 Dec 2026 rebuild: the three material findings were fixed by a full
+  rebuild (baseline now clean-only 892/1,695 = 52.6%, roster Fearless
+  check clean-only 555/1,517, complete-ban denominators per cell, exact
+  served pipeline re-validated at 0.638 test accuracy with the 59.7%
+  trained figure withheld from partial drafts). The remaining findings
+  (#6, #7, #8, #9, #10, #13, #15, #16, #18) were measured at zero
+  impact on shipped numbers and are documented as known limitations
+  in `METHODOLOGY.md` with the evidence.
 - Already fixed before the review landed: the model champion weights
   were re-keyed by GRID champion id, so the browser draft now moves the
   displayed win rate (the review was written against the pre-fix code).
@@ -113,13 +121,25 @@ Frontend review (20 findings: 6 High, 11 Medium, 3 Low):
   validation, screen-reader announcements, jungle route text
   equivalents, contrast ratios, and the mobile layout order. These stay
   in the review report.
+- 9 Dec 2026 rebuild: all of the above were fixed except per-game side
+  selection (#10, recorded as a known limitation in `METHODOLOGY.md`
+  rather than half-built): keyboard focus survives every draft action
+  and lands on a stable control at draft completion; context changes
+  confirm before discarding an unsaved draft; scenarios are validated
+  before restore and never replace a valid draft; pool results and
+  empty states are announced via live regions with lock reasons in
+  accessible names; How to Win fallback cards name their real game;
+  the pool discloses its 156 observed champions; jungle routes carry
+  text descriptions; focus outline and secondary text meet WCAG
+  (5.6:1 and 5.9:1); and a compact step indicator sits next to the
+  pool on 390px screens.
 
-Every fix above shipped with a reproduction test first (42 Python tests
-and 26 JavaScript tests, all passing).
+Every fix above shipped with a reproduction test first (46 Python tests
+and 34 JavaScript tests, all passing).
 
 ## Evidence
 
-- `pipeline/` and `tests/` (42 Python tests and 26 JavaScript tests, all
+- `pipeline/` and `tests/` (46 Python tests and 34 JavaScript tests, all
   passing) plus `VALIDATION.md` with the real run numbers.
 - `.junie/reviews/pipeline-2026-12-08.md` (20 findings) and
   `.junie/reviews/frontend-2026-12-08.md` (20 findings): the two Junie

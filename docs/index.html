@@ -119,6 +119,7 @@
     </div>
 
     <h3 class="subhead">Champion pool</h3>
+    <p class="pool-step" id="pool-step" aria-live="polite"></p>
     <div class="pool-tools">
       <div class="control">
         <label for="pool-search">Search champions</label>
@@ -134,7 +135,8 @@
       </div>
     </div>
     <ul class="pool" id="pool"></ul>
-    <p class="pool-count num" id="pool-count"></p>
+    <p class="pool-count num" id="pool-count" aria-live="polite"></p>
+    <p class="pool-note" id="pool-note">The pool lists only the 156 champions observed in pro play in this dataset, not the full League of Legends roster. Champions never picked or banned in these games cannot be drafted here.</p>
 
     <h3 class="subhead">Saved scenarios</h3>
     <ul class="scenario-list" id="scenario-list"></ul>
@@ -223,7 +225,7 @@
 <footer>
   <div class="foot-inner">
     <p><strong>FEARLESS BOARD.</strong> Cloud9 x JetBrains Hackathon 2026, Category 2 (League of Legends). Second entry by the same author; the first entry (SIGHTLINE, Category 1 VALORANT) is a separate project.</p>
-    <p id="foot-method">Method: logistic regression over shared champion weights plus historical team strength (no patch feature), trained on 1,695 clean games and validated out-of-sample by time (train up to patch 15.17, test on 16.x). 44 games from 18 invalid series are quarantined and excluded. The dataset is 100% Fearless Draft (570/570 multi-game series, zero pick overlap), so all comparisons are within Fearless; there is no standard-draft baseline.</p>
+    <p id="foot-method">Method: logistic regression over shared champion weights plus historical team strength (no patch feature), trained on 1,695 clean games and validated out-of-sample by time (train up to patch 15.17, test on 16.x). 44 games from 18 invalid series are quarantined and excluded. The dataset is 100% Fearless Draft (555/555 multi-game series, zero pick overlap), so all comparisons are within Fearless; there is no standard-draft baseline.</p>
     <p>Data: GRID LoL, 745 series / 1,741 games, 15 Jan 2025 - 13 Oct 2026, patches 15.1 - 16.17. Champion roles are a curated manual mapping; the raw data carries no role field. Gold has no discrete event in the feed; position samples are event-driven (about 1 per 4 seconds in the first 10 minutes), so jungle routes are coarse archetypes.</p>
     <p>All interface text is in English. No external requests are made by this page: fonts are self-hosted, data is local JSON.</p>
   </div>

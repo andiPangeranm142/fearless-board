@@ -88,6 +88,120 @@ test("a locked champion can be banned in the next game but not picked", async ()
     "Locked tag shown on a pick step");
 });
 
+test("keyboard-only draft keeps focus in the pool after every action", async () => {
+  const window = await boot();
+  const doc = window.document;
+  // Simulate a keyboard user: focus a pool button, activate it, and the
+  // board must hand focus to the next playable champion, never drop it
+  // to <body> (Junie frontend review #6).
+  for (let i = 0; i < 20; i++) {
+    const active = doc.activeElement;
+    const btn = (active && active.closest && active.closest("#pool"))
+      ? active
+      : firstEnabled(doc);
+    assert.ok(btn, `step ${i + 1} has a focused/enabled champion`);
+    btn.focus();
+    btn.click();
+    const after = doc.activeElement;
+    if (i < 19) {
+      assert.ok(after && after.closest("#pool"),
+        `step ${i + 1}: focus left the pool (now on ${after && after.id || after && after.tagName})`);
+      assert.equal(after.disabled, false, `step ${i + 1}: focus landed on a disabled button`);
+    }
+  }
+  // Draft complete: focus moves to a stable control (record the winner).
+  assert.equal(doc.activeElement.id, "btn-blue-won",
+    `after the draft, focus should be on the winner control, got ${doc.activeElement.id}`);
+});
+
+test("pool shows the current step, the observed-only pool note, and lock reasons", async () => {
+  const window = await boot();
+  const doc = window.document;
+  // Compact step indicator next to the pool (Junie frontend #17).
+  assert.ok(doc.getElementById("pool-step").textContent.includes("Step 1 of 20"),
+    `pool step indicator, got: ${doc.getElementById("pool-step").textContent}`);
+  const first = firstEnabled(doc);
+  first.focus();
+  first.click();
+  assert.ok(doc.getElementById("pool-step").textContent.includes("Step 2 of 20"),
+    `pool step advances, got: ${doc.getElementById("pool-step").textContent}`);
+  // Observed-only pool disclosure (Junie frontend #11).
+  assert.ok(doc.getElementById("pool-count").textContent.includes("observed in pro play"),
+    `pool count discloses the observed-only pool, got: ${doc.getElementById("pool-count").textContent}`);
+  assert.ok(doc.getElementById("pool-note").textContent.includes("not the full League of Legends roster"));
+  // Accessible name carries the lock reason (Junie frontend #14):
+  // play the rest of Game 1 (one ban already played above), then check
+  // the locked pick on a Game 2 pick step.
+  let firstPick = null;
+  for (let i = 0; i < 19; i++) {
+    const btn = firstEnabled(doc);
+    if (i === 5) firstPick = btn.getAttribute("data-champ");
+    btn.focus();
+    btn.click();
+  }
+  doc.getElementById("btn-blue-won").click();
+  doc.getElementById("btn-next-game").click();
+  for (let i = 0; i < 6; i++) {
+    const btn = poolButtons(doc).find(
+      (b) => !b.disabled && b.getAttribute("data-champ") !== firstPick);
+    btn.click();
+  }
+  const pickBtn = doc.querySelector(`#pool button[data-champ="${firstPick}"]`);
+  assert.ok(pickBtn.getAttribute("aria-label").includes("locked by Fearless"),
+    `aria-label carries the lock reason, got: ${pickBtn.getAttribute("aria-label")}`);
+  assert.ok(pickBtn.getAttribute("aria-label").includes("picked"),
+    `aria-label carries pick counts, got: ${pickBtn.getAttribute("aria-label")}`);
+});
+
+test("How to Win fallback cards say which game they come from", async () => {
+  const window = await boot();
+  const doc = window.document;
+  // Game 1 has no How to Win cards (they describe Game 1 locks), so the
+  // board falls back to other games: each card must say so (#9).
+  const text = doc.getElementById("htw-list").textContent;
+  assert.ok(text.includes("Fallback evidence from Game"),
+    `fallback label missing, got: ${text.slice(0, 200)}`);
+  assert.ok(text.includes("no Game 1 card exists for this opponent"));
+});
+
+test("reset asks before discarding an unsaved draft", async () => {
+  const window = await boot();
+  const doc = window.document;
+  const first = firstEnabled(doc);
+  const champ = first.getAttribute("data-champ");
+  first.focus();
+  first.click();
+  assert.equal(doc.querySelector(`#pool button[data-champ="${champ}"]`).disabled, true);
+  // Decline: the draft survives.
+  window.confirm = () => false;
+  doc.getElementById("btn-reset").click();
+  assert.equal(doc.querySelector(`#pool button[data-champ="${champ}"]`).disabled, true,
+    "declined reset must keep the draft");
+  // Accept: the draft is discarded.
+  window.confirm = () => true;
+  doc.getElementById("btn-reset").click();
+  assert.equal(doc.querySelector(`#pool button[data-champ="${champ}"]`).disabled, false,
+    "accepted reset must clear the draft");
+});
+
+test("scenario actions name the scenario, deletion announces and moves focus", async () => {
+  const window = await boot();
+  const doc = window.document;
+  window.prompt = () => "G3 test";
+  doc.getElementById("btn-save").click();
+  const loadBtn = doc.querySelector("#scenario-list button[data-load]");
+  assert.ok(loadBtn, "saved scenario renders a Load button");
+  assert.equal(loadBtn.getAttribute("aria-label"), "Load scenario G3 test");
+  const delBtn = doc.querySelector("#scenario-list button[data-del]");
+  assert.equal(delBtn.getAttribute("aria-label"), "Delete scenario G3 test");
+  delBtn.click();
+  assert.ok(doc.getElementById("live-region").textContent.includes('Deleted scenario "G3 test"'),
+    `deletion announced, got: ${doc.getElementById("live-region").textContent}`);
+  assert.equal(doc.querySelectorAll("#scenario-list button[data-load]").length, 0);
+  assert.equal(doc.activeElement.id, "btn-save",
+    `focus moves to a surviving control, got ${doc.activeElement.id}`);
+});
+
 test("objective table shows real quartiles and the DNA denominator is filtered", async () => {
   const window = await boot();
   const doc = window.document;

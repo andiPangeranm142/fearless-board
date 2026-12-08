@@ -29,6 +29,11 @@ function fixtureData() {
         picks, bans,
         comfort: [],
         tendencies: { games: 111, first_pick_rate: 0.5, counter_pick_rate: 0.3 },
+        // Complete-ban denominators (Junie pipeline review #12).
+        ban_games: {
+          all: 100,
+          by_game_side: { "1|blue": 26, "1|red": 24, "2|blue": 25, "2|red": 25 },
+        },
       },
     },
   };
@@ -37,6 +42,25 @@ function fixtureData() {
 test("dnaFor returns the overall game count with no filter", () => {
   const d = dnaFor(fixtureData(), "47363", {});
   assert.equal(d.games, 111);
+});
+
+test("dnaFor returns the complete-ban denominator for ban rates", () => {
+  const data = fixtureData();
+  // Unfiltered: all games with complete bans, not the 111-game total.
+  assert.equal(dnaFor(data, "47363", {}).banGames, 100);
+  // Game 1 blue: 26 complete-ban games, not 28 games in scope.
+  assert.equal(dnaFor(data, "47363", { game: 1, side: "blue" }).banGames, 26);
+  // Game 1 both sides: 26 + 24.
+  assert.equal(dnaFor(data, "47363", { game: 1, side: null }).banGames, 50);
+  // Blue side, all games: 26 + 25.
+  assert.equal(dnaFor(data, "47363", { game: null, side: "blue" }).banGames, 51);
+});
+
+test("dnaFor falls back to the games denominator without ban_games", () => {
+  const data = fixtureData();
+  delete data.dna["47363"].ban_games;
+  assert.equal(dnaFor(data, "47363", {}).banGames, 111);
+  assert.equal(dnaFor(data, "47363", { game: 1, side: "blue" }).banGames, 28);
 });
 
 test("dnaFor derives the filtered denominator from pick rows", () => {

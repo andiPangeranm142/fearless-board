@@ -140,12 +140,24 @@ function renderWinRate() {
     dEl.className = `delta ${delta > 0 ? "up" : "down"}`;
   }
   const v = data.model.validation || {};
-  $("wr-note").textContent = wr.bluePicks + wr.redPicks === 0
-    ? `No picks yet. With no picks the model estimate is ${F.fmtPct(wr.blue)} from the blue-side edge plus team strength (${teamTag(data, series.blueTeam)} vs ${teamTag(data, series.redTeam)}). The observed blue-side win rate across 1,739 completed games is ${F.fmtPct(data.baselineBlue)} (919 of 1,739).`
-    : `Based on ${wr.bluePicks} blue picks and ${wr.redPicks} red picks in Game ${F.currentGameState(series).number}. `
-      + `Model accuracy on held-out completed drafts: ${v.accuracy ? F.fmtPct(v.accuracy) : "not reported"} `
-      + `(blue-side-only baseline ${v.baseline_accuracy_blue_only ? F.fmtPct(v.baseline_accuracy_blue_only) : "n/a"}). `
-      + `Treat this as decision support, not a prediction.`;
+  const totalPicks = wr.bluePicks + wr.redPicks;
+  const cleanGames = data.meta.games_clean || 1695;
+  const cleanBlueWins = data.meta.blue_side_wins || 892;
+  // Accuracy is validated on completed drafts only (Junie pipeline
+  // review #5): a partial draft shows no accuracy figure at all, and a
+  // completed draft shows the SERVED accuracy (the exact formula the
+  // board shows) with the trained-feature figure beside it.
+  const servedAcc = v.served && typeof v.served.accuracy === "number"
+    ? v.served.accuracy : null;
+  $("wr-note").textContent = totalPicks === 0
+    ? `No picks yet. With no picks the model estimate is ${F.fmtPct(wr.blue)} from the blue-side edge plus team strength (${teamTag(data, series.blueTeam)} vs ${teamTag(data, series.redTeam)}). The observed blue-side win rate across ${cleanGames.toLocaleString()} clean games is ${F.fmtPct(data.baselineBlue)} (${cleanBlueWins} of ${cleanGames.toLocaleString()}).`
+    : totalPicks < 10
+      ? `Based on ${wr.bluePicks} blue picks and ${wr.redPicks} red picks in Game ${F.currentGameState(series).number}. This partial draft has no validated accuracy: the ${v.accuracy ? F.fmtPct(v.accuracy) : "reported"} figure was measured on held-out completed drafts only. Treat this as decision support, not a prediction.`
+      : `Based on ${wr.bluePicks} blue picks and ${wr.redPicks} red picks in Game ${F.currentGameState(series).number}. `
+        + `Model accuracy on held-out completed drafts: ${servedAcc !== null ? F.fmtPct(servedAcc) : (v.accuracy ? F.fmtPct(v.accuracy) : "not reported")}`
+        + (servedAcc !== null && v.accuracy ? ` (served pipeline; ${F.fmtPct(v.accuracy)} with trained features)` : "")
+        + ` (blue-side-only baseline ${v.baseline_accuracy_blue_only ? F.fmtPct(v.baseline_accuracy_blue_only) : "n/a"}). `
+        + `Treat this as decision support, not a prediction.`;
   prevWinRate = wr.blue;
 
   // Calibration disclosure.
@@ -156,15 +168,33 @@ function renderWinRate() {
     + `Validation: ${esc(v.method || "out-of-sample")} (train n=${v.n_train ?? "n/a"}, test n=${v.n_test ?? "n/a"}). `
     + `Accuracy ${v.accuracy ? F.fmtPct(v.accuracy) : "n/a"}, log-loss ${v.log_loss ?? "n/a"}, `
     + `largest held-out decile calibration error +/- ${(v.interval_95 * 100).toFixed(0)} points (a calibration error summary, not a 95% prediction interval). `
+    + (v.served ? `Replaying the exact served formula (full-season team strengths) on the same test games gives accuracy ${F.fmtPct(v.served.accuracy)}, mean probability shift ${(v.served.mean_abs_prob_shift_vs_trained * 100).toFixed(1)} points, ${v.served.rows_shifted_over_5pts}/${v.served.n_test} rows shifted by more than 5 points. ` : "")
     + `Accuracy and calibration were measured on completed drafts; partial-draft estimates carry no validated interval. The dataset is 100% Fearless Draft, so there is no standard-draft baseline to compare against.</p>`
     + (rows ? `<table><thead><tr><th>Decile</th><th class="num">Predicted</th><th class="num">Observed</th><th class="num">n</th></tr></thead><tbody>${rows}</tbody></table>` : "");
 }
 
 // --- Pool -------------------------------------------------------------------
+function poolStepText() {
+  const step = F.currentStep(series);
+  if (series.seriesWinner) return "Series decided.";
+  if (!step) return "Draft complete. Record the winner, then lock the picks.";
+  const team = step.team === "blue" ? "Blue" : "Red";
+  return `Step ${step.index + 1} of 20: ${team} ${step.type}. ${series.locked.length} locked.`;
+}
+
 function renderPool() {
   const step = F.currentStep(series);
   const used = F.usedInGame(series);
   const q = poolQuery.trim().toLowerCase();
+  // Keyboard focus must survive the pool re-render (Junie frontend
+  // review #6): remember which champion had focus, and restore it to
+  // the same champion if it is still playable, else to the next
+  // available champion in the pool.
+  const active = document.activeElement;
+  const focusWasInPool = active && active.closest
+    && active.closest("#pool") && active.dataset
+    && active.dataset.champ;
+  const focusedChamp = focusWasInPool ? active.dataset.champ : null;
   let shown = 0;
   let html = "";
   for (const c of data.champions) {
@@ -188,15 +218,39 @@ function renderPool() {
     const meta = r.games
       ? `${role} &middot; picked ${r.pickN}x &middot; banned ${r.banN}x`
       : `${role}`;
+    // Accessible name carries the visible counts plus the specific lock
+    // reason when unavailable (Junie frontend review #14), never a
+    // generic "unavailable".
+    const label = `${c.name}, ${role}, picked ${r.pickN} times, banned ${r.banN} times`
+      + (disabled ? `, unavailable: ${check.reason}` : ", available");
     html += `<li><button type="button" data-champ="${esc(id)}" ${disabled ? "disabled" : ""} `
-      + `aria-label="${esc(c.name)}, ${esc(role)}${disabled ? ", unavailable" : ""}">`
+      + `aria-label="${esc(label)}">`
       + `<span class="champ-name">${esc(c.name)}</span>`
       + `<span class="champ-meta">${meta} ${tag}</span></button></li>`;
   }
   $("pool").innerHTML = html || `<li style="padding:12px">No champions match this filter.</li>`;
   const avail = data.champions.length - series.locked.length;
   $("pool-count").textContent = `Showing ${shown} of ${data.champions.length} champions. `
-    + `${avail} available in the series pool; ${series.locked.length} locked by Fearless from earlier games.`;
+    + `${avail} available in the series pool; ${series.locked.length} locked by Fearless from earlier games. `
+    + `Pool lists only the ${data.champions.length} champions observed in pro play in this dataset, not the full League of Legends roster.`;
+  $("pool-step").textContent = poolStepText();
+  if (shown === 0) {
+    announce("No champions match this filter.");
+  }
+  if (focusedChamp) {
+    const buttons = [...document.querySelectorAll("#pool button")];
+    const target = buttons.find((b) => b.dataset.champ === focusedChamp && !b.disabled)
+      || buttons.find((b) => !b.disabled);
+    if (target) {
+      target.focus();
+    } else {
+      // Draft complete: no pool button is playable. Move focus to a
+      // stable control (record the winner) instead of dropping it.
+      const stable = [$("btn-blue-won"), $("btn-red-won"),
+        $("btn-next-game"), $("btn-reset")].find((b) => b && !b.disabled);
+      if (stable) stable.focus();
+    }
+  }
 }
 
 function onPoolClick(ev) {
@@ -231,7 +285,7 @@ function renderDna() {
   $("dna-intro").textContent = `Pick and ban tendencies for ${teamName(data, opp)}`
     + (f.game ? ` in Game ${f.game}` : " across all games")
     + (f.side ? ` on ${f.side} side` : " on both sides") + ".";
-  $("dna-src").textContent = `Source: draft_dna.json, ${d.games || "n/a"} games in scope.`;
+  $("dna-src").textContent = `Source: draft_dna.json, ${d.games || "n/a"} games in scope (${d.banGames ?? d.games ?? "n/a"} with complete ban data).`;
   const t = d.tendencies || {};
   $("dna-tendency").innerHTML = `First-pick rate <strong class="num">${t.first_pick_rate !== undefined ? F.fmtPct(t.first_pick_rate) : "n/a"}</strong> &middot; `
     + `counter-pick rate <strong class="num">${t.counter_pick_rate !== undefined ? F.fmtPct(t.counter_pick_rate) : "n/a"}</strong> (all games, not filtered).`;
@@ -245,7 +299,9 @@ function renderDna() {
   $("dna-picks").querySelector("tbody").innerHTML = pickRows || `<tr><td colspan="4">No picks in this filter.</td></tr>`;
 
   const banRows = d.bans.slice(0, 10).map((r) => {
-    const total = d.games || r.n;
+    // Ban rates divide by games with complete ban data (Junie pipeline
+    // review #12), never by all games in scope.
+    const total = d.banGames || d.games || r.n;
     return `<tr><td class="champ-cell">${esc(champName(data, r.champion))}</td>`
       + `<td class="num">${r.n}</td><td class="num">${total ? F.fmtPct(r.n / total) : "n/a"}</td></tr>`;
   }).join("");
@@ -264,13 +320,39 @@ function renderHowToWin() {
   const opp = series.redTeam;
   const game = F.currentGameState(series).number;
   const cards = cardsFor(data, opp, game);
-  const list = cards.length ? cards : cardsFor(data, opp, null).slice(0, 5);
+  const isFallback = cards.length === 0;
+  const list = isFallback ? cardsFor(data, opp, null).slice(0, 5) : cards;
   $("htw-list").innerHTML = list.map((c) =>
-    `<li><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p>`
+    `<li><h3>${esc(c.title)}</h3>`
+    // Fallback cards come from other games: say so on the card itself
+    // (Junie frontend review #9), never silently mix games.
+    + (isFallback ? `<p class="htw-fallback">Fallback evidence from Game ${c.game}: no Game ${game} card exists for this opponent.</p>` : "")
+    + `<p>${esc(c.body)}</p>`
     + `<div class="htw-stats">${F.formatCardStats(c)}</div>`
     + (F.formatEvidence(c) ? `<p class="htw-evidence">${esc(F.formatEvidence(c))}</p>` : "")
     + `</li>`).join("")
     || `<li>No How to Win cards for this opponent yet.</li>`;
+}
+
+// Text equivalent for a jungle route (Junie frontend review #15):
+// routes must not be distinguished by color alone. Waypoints are on a
+// 0-1000 grid where high y is the top side of the map and low y the bot
+// side; the description names the start quadrant, a mid-route point and
+// the end quadrant, with times.
+function routeRegion(x, y) {
+  const side = y >= 667 ? "top side" : y <= 333 ? "bot side" : "middle";
+  const half = x <= 333 ? "blue half" : x >= 667 ? "red half" : "centre";
+  return `${side}, ${half}`;
+}
+function routeDescription(a) {
+  const wps = a.waypoints || [];
+  if (!wps.length) return "No waypoints recorded.";
+  const first = wps[0];
+  const last = wps[wps.length - 1];
+  const mid = wps.reduce((best, w) => Math.abs(w[0] - 90) < Math.abs(best[0] - 90) ? w : best, wps[0]);
+  return `Path: starts ${routeRegion(first[1], first[2])} at ${first[0]}s, `
+    + `passes ${routeRegion(mid[1], mid[2])} around ${mid[0]}s, `
+    + `ends ${routeRegion(last[1], last[2])} at ${last[0]}s.`;
 }
 
 // --- Macro -------------------------------------------------------------------
@@ -287,7 +369,7 @@ function renderMacro() {
     const first = a.waypoints[0];
     paths += `<polyline points="${pts}" fill="none" stroke="${colors[i % colors.length]}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>`
       + `<circle cx="${first[1]}" cy="${1000 - first[2]}" r="16" fill="${colors[i % colors.length]}"/>`;
-    legend += `<div><span style="display:inline-block;width:14px;height:4px;background:${colors[i % colors.length]};vertical-align:middle"></span> <b>${esc(a.name)}</b> - ${a.games} games</div>`;
+    legend += `<div><span style="display:inline-block;width:14px;height:4px;background:${colors[i % colors.length]};vertical-align:middle"></span> <b>${esc(a.name)}</b> - ${a.games} games. ${esc(routeDescription(a))}</div>`;
   });
   $("jungle-map").innerHTML =
     `<svg viewBox="0 0 1000 1000" role="img" aria-label="Schematic Summoner's Rift with jungle first-clear routes for ${esc(teamName(data, opp))}. Blue base bottom left, red base top right.">
@@ -333,7 +415,9 @@ function renderPrepSheet() {
   // How to Win cards only exist for games 2-5 (they describe the effect of
   // a Game 1 lock), so Game 1 falls back to the all-game cards, same as the
   // How to Win section above. Without this the prep sheet always read n/a.
+  // Fallback cards carry their real game number (Junie frontend #9).
   const cards = (gameCards.length ? gameCards : cardsFor(data, opp, null)).slice(0, 3);
+  const cardTitles = cards.map((c) => gameCards.length ? esc(c.title) : `${esc(c.title)} (Game ${c.game})`);
   const obj = objectivesFor(data, opp, game);
   const locked = series.locked;
   $("prep-sheet").innerHTML =
@@ -341,7 +425,7 @@ function renderPrepSheet() {
     + `<p>Game ${game} of ${F.MAX_GAMES[series.format]}. Series score: Blue ${series.score.blue} - ${series.score.red} Red.</p>`
     + `<div class="prep-line"><b>Priority bans:</b> ${topBans.map((r) => `${esc(champName(data, r.champion))} (${r.n} games)`).join(", ") || "n/a"}</div>`
     + `<div class="prep-line"><b>Priority picks to take or deny:</b> ${topPicks.map((r) => `${esc(champName(data, r.champion))} (${r.n} games, ${F.fmtPct(r.n ? r.wins / r.n : 0)} win rate)`).join(", ") || "n/a"}</div>`
-    + `<div class="prep-line"><b>How to win:</b> ${cards.map((c) => esc(c.title)).join("; ") || "n/a"}</div>`
+    + `<div class="prep-line"><b>How to win:</b> ${cardTitles.join("; ") || "n/a"}</div>`
     + `<div class="prep-line"><b>Macro note:</b> ${obj && obj.first_drake_median_s !== null && obj.first_drake_median_s !== undefined ? `${teamName(data, opp)} takes its first drake at a median of ${F.fmtTime(obj.first_drake_median_s)} (n=${obj.games}) and secures ${obj.drake_secure_rate === null || obj.drake_secure_rate === undefined ? "n/a" : F.fmtPct(obj.drake_secure_rate)} of first drakes.` : "No objective data."}</div>`
     + `<div class="prep-line"><b>Fearless pool locked (${locked.length}):</b> ${locked.map((c) => esc(champName(data, c))).join(", ") || "none yet"}</div>`
     + `<div class="prep-line"><b>Data:</b> GRID LoL, 1,741 games, patches 15.1-16.17. 44 games from 18 invalid series are quarantined and excluded.${data.fixture ? " This sheet uses fixture aggregates (sample data)." : ""}</div>`;
@@ -352,15 +436,38 @@ function getScenarios() {
   try { return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); } catch { return []; }
 }
 function setScenarios(list) {
-  localStorage.setItem(LS_KEY, JSON.stringify(list));
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(list));
+    return true;
+  } catch (err) {
+    announce(`Could not save scenarios: ${err.message}. Your current draft was kept.`);
+    return false;
+  }
 }
 function renderScenarios() {
   const list = getScenarios();
   $("scenario-list").innerHTML = list.length ? list.map((s, i) =>
     `<li><span class="sc-name">${esc(s.name)}</span><span>${esc(s.format)} &middot; Game ${s.currentGame} &middot; ${new Date(s.savedAt).toLocaleString()}</span>`
-    + `<button class="btn small ghost" type="button" data-load="${i}">Load</button>`
-    + `<button class="btn small ghost" type="button" data-del="${i}">Delete</button></li>`).join("")
+    // Action labels carry the scenario name (Junie frontend review
+    // #20): repeated bare "Load" / "Delete" buttons are ambiguous.
+    + `<button class="btn small ghost" type="button" data-load="${i}" aria-label="Load scenario ${esc(s.name)}">Load</button>`
+    + `<button class="btn small ghost" type="button" data-del="${i}" aria-label="Delete scenario ${esc(s.name)}">Delete</button></li>`).join("")
     : `<li>No saved scenarios yet. Save the current draft to keep it.</li>`;
+}
+
+// A draft counts as unsaved work once any step was played, a game was
+// locked, or a score was recorded. Changing opponent, format, reset or
+// loading a scenario discards it, so confirm first (Junie frontend
+// review #12). In environments without window.confirm (tests), proceed.
+function hasUnsavedDraft() {
+  return series.games.some((g) => g.steps.length > 0)
+    || series.locked.length > 0
+    || series.score.blue > 0 || series.score.red > 0;
+}
+function confirmDiscard() {
+  if (!hasUnsavedDraft()) return true;
+  if (typeof window.confirm !== "function") return true;
+  return window.confirm("This will discard your current unsaved draft. Continue?");
 }
 
 // --- Boot ---------------------------------------------------------------------
@@ -391,11 +498,13 @@ async function init() {
 
   // Events.
   oppSel.addEventListener("change", () => {
+    if (!confirmDiscard()) { oppSel.value = series.redTeam; return; }
     series = F.createSeries({ format: $("format-select").value, blueTeam: BLUE_TEAM, redTeam: oppSel.value });
     undoStack = []; redoStack = []; prevWinRate = null;
     renderAll();
   });
   $("format-select").addEventListener("change", () => {
+    if (!confirmDiscard()) { $("format-select").value = series.format; return; }
     series = F.createSeries({ format: $("format-select").value, blueTeam: BLUE_TEAM, redTeam: series.redTeam });
     undoStack = []; redoStack = []; prevWinRate = null;
     renderAll();
@@ -435,6 +544,7 @@ async function init() {
   $("btn-blue-won").addEventListener("click", () => { pushUndo(); F.recordWinner(series, "blue"); announce("Blue won this game."); renderAll(); });
   $("btn-red-won").addEventListener("click", () => { pushUndo(); F.recordWinner(series, "red"); announce("Red won this game."); renderAll(); });
   $("btn-reset").addEventListener("click", () => {
+    if (!confirmDiscard()) return;
     series = F.createSeries({ format: $("format-select").value, blueTeam: BLUE_TEAM, redTeam: series.redTeam });
     undoStack = []; redoStack = []; prevWinRate = null;
     announce("Series reset.");
@@ -457,16 +567,34 @@ async function init() {
     if (loadBtn) {
       const item = list[Number(loadBtn.getAttribute("data-load"))];
       if (!item) return;
-      series = F.restore(item.series);
+      if (!confirmDiscard()) return;
+      // Validate before assignment: an invalid scenario must not
+      // replace a valid current draft (Junie frontend review #13).
+      let restored;
+      try {
+        restored = F.restore(item.series);
+      } catch (err) {
+        announce(`Could not load scenario "${item.name}": ${err.message}. Your current draft was kept.`);
+        return;
+      }
+      series = restored;
       $("format-select").value = series.format;
       $("opponent-select").value = series.redTeam;
       undoStack = []; redoStack = []; prevWinRate = null;
       announce(`Loaded scenario "${item.name}".`);
       renderAll();
     } else if (delBtn) {
-      list.splice(Number(delBtn.getAttribute("data-del")), 1);
-      setScenarios(list);
+      const idx = Number(delBtn.getAttribute("data-del"));
+      const removed = list[idx];
+      list.splice(idx, 1);
+      if (!setScenarios(list)) return;
+      announce(`Deleted scenario "${removed ? removed.name : ""}".`);
       renderScenarios();
+      // Move focus to a surviving control, never leave it on a removed
+      // button (Junie frontend review #20).
+      const next = document.querySelector("#scenario-list button[data-load]")
+        || $("btn-save");
+      if (next) next.focus();
     }
   });
   $("btn-print").addEventListener("click", () => window.print());

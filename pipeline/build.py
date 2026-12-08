@@ -45,7 +45,9 @@ EXPECTED = {
     "delta_ban_reverts": 288,
     "fearless_overlap_pairs": 0,
     "winner_mismatch": 0,
-    "blue_side_wins": 919,
+    # Clean blue-side wins (892/1,695), not all-finished (919/1,739):
+    # the baseline the demo displays comes from clean games only.
+    "blue_side_wins": 892,
 }
 
 OUT_FILES = ["meta.json", "draft_dna.json", "pickban_rates.json",
@@ -148,7 +150,11 @@ def main() -> int:
     # --- game table + checks --------------------------------------------
     rows, stats = agg.build_game_table(games_csv, extracts)
     fearless_draft = agg.check_fearless(rows)
-    fearless_roster = agg.check_fearless_rosters(rosters_csv)
+    # Roster check on clean games only (Junie pipeline review #11):
+    # roster rows from quarantined series inflated the old counts to
+    # 570 series / 1,559 pairs; clean-only is 555 / 1,517.
+    clean_ids = {r["game_id"] for r in rows if r["clean"]}
+    fearless_roster = agg.check_fearless_rosters(rosters_csv, clean_ids)
     check("series processed", totals["series"], EXPECTED["series"])
     check("csv games (LoL)", stats["csv_games"], EXPECTED["csv_games"])
     check("finished games", stats["finished"], EXPECTED["finished_games"])
@@ -185,8 +191,9 @@ def main() -> int:
     final_picks = sum(r["n_picks"] for r in rows if r["finished"])
     pick_reconcile_diff = (totals["delta_picks"]
                            - totals["delta_pick_reverts"]) - final_picks
-    blue_wins = sum(1 for r in rows if r["finished"] and r["blue_won"])
-    check("blue-side wins (finished)", blue_wins, EXPECTED["blue_side_wins"])
+    blue_wins = sum(1 for r in rows if r["clean"] and r["blue_won"])
+    blue_wins_all = sum(1 for r in rows if r["finished"] and r["blue_won"])
+    check("blue-side wins (clean)", blue_wins, EXPECTED["blue_side_wins"])
     missing_ban_games = sorted(
         (r["series_id"], r["game_number"], r["n_bans"])
         for r in rows if r["clean"] and r["n_bans"] < 10)
@@ -287,8 +294,11 @@ def main() -> int:
         f"2 unfinished games)",
         f"- Clean games used for aggregates and training: {stats['clean_games']}",
         f"- Clean games with a complete 10/10 draft: {stats['clean_full_draft']}",
-        f"- Blue-side wins: {blue_wins}/{stats['finished']} "
-        f"({blue_wins / stats['finished']:.1%})",
+        f"- Blue-side wins (clean): {blue_wins}/{stats['clean_games']} "
+        f"({blue_wins / stats['clean_games']:.1%}); all finished games "
+        f"(incl. quarantined, descriptive only): "
+        f"{blue_wins_all}/{stats['finished']} "
+        f"({blue_wins_all / stats['finished']:.1%})",
         f"- Champions ever picked: {len(champions)}",
         "",
         "## Checks",
@@ -350,6 +360,43 @@ def main() -> int:
         lines.append(f"| {d['decile']} | {d['n']} | {d['mean_predicted']:.3f} "
                      f"| {d['observed']:.3f} | {d['wilson_lo']:.3f}-"
                      f"{d['wilson_hi']:.3f} |")
+    served = model_stats["served_validation"]
+    lines += [
+        "",
+        "## Served pipeline (exact formula the board shows)",
+        "",
+        "Training used pre-game team strengths; the board serves "
+        "full-season (as-of end of data) strengths with the same "
+        "<3-games minimum. Replaying the exact served formula on the "
+        "same 2026 test games:",
+        "",
+        f"- Served test accuracy **{served['accuracy']:.3f}**, log-loss "
+        f"**{served['log_loss']:.3f}**, Brier {served['brier']:.3f} "
+        f"(trained-feature accuracy {test['accuracy']:.3f}, log-loss "
+        f"{test['log_loss']:.3f})",
+        f"- Mean absolute probability shift vs trained features: "
+        f"{served['mean_abs_prob_shift_vs_trained'] * 100:.1f} points; "
+        f"{served['rows_shifted_over_5pts']}/{served['n_test']} test rows "
+        f"shift by more than 5 points; max shift "
+        f"{served['max_prob_shift'] * 100:.1f} points",
+        f"- Served max decile calibration error: "
+        f"{served['max_calibration_error']:.3f}",
+        "- The board shows the served accuracy next to completed drafts "
+        "only; partial drafts carry no validated accuracy (see "
+        "METHODOLOGY.md).",
+        "",
+        "## Ban-rate denominators",
+        "",
+        "- Clean games with complete bans (5 per side): "
+        f"{stats['clean_games'] - len(missing_ban_games)} of "
+        f"{stats['clean_games']}; {len(missing_ban_games)} games are "
+        "missing 1-2 bans and are excluded from ban-rate denominators.",
+        "- `draft_dna.json` carries `ban_games` (all + per game/side) "
+        "and `pickban_rates.json` carries `exposure_games` / "
+        "`complete_ban_games` per cell; displayed ban rates divide by "
+        "the complete-ban denominator.",
+        "",
+    ]
     lines += [
         "",
         "## Aggregate sizes",

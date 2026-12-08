@@ -117,6 +117,26 @@ test("snapshot / restore round-trips the whole series", () => {
   assert.throws(() => restore({ nope: true }), /invalid scenario/);
 });
 
+test("restore rejects invalid scenarios instead of replacing a valid draft", () => {
+  // Junie frontend review #13: {games: [], score: {}} must throw.
+  assert.throws(() => restore({ games: [], score: {} }), /invalid scenario/);
+  assert.throws(() => restore({ format: "BO5", games: [], score: { blue: 0, red: 0 }, locked: [], currentGame: 1 }), /invalid scenario/);
+  const s = createSeries({ format: "BO5", blueTeam: "A", redTeam: "B" });
+  const badSteps = snapshot(s);
+  badSteps.games[0].steps = Array.from({ length: 21 }, (_, i) => (
+    { type: "ban", team: i % 2 ? "red" : "blue", champion: `c${i}`, index: i }));
+  assert.throws(() => restore(badSteps), /invalid scenario/);
+  const badStep = snapshot(s);
+  badStep.games[0].steps = [{ type: "steal", team: "blue", champion: "x", index: 0 }];
+  assert.throws(() => restore(badStep), /invalid scenario/);
+  const badScore = snapshot(s);
+  badScore.score = { blue: "0", red: 0 };
+  assert.throws(() => restore(badScore), /invalid scenario/);
+  const badFormat = snapshot(s);
+  badFormat.format = "BO7";
+  assert.throws(() => restore(badFormat), /invalid scenario/);
+});
+
 test("win-rate model: empty draft is the blue baseline, picks move it", () => {
   const model = {
     intercept: -0.09, blue_side: 0.11, team_strength: 0.34,

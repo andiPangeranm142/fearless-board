@@ -52,6 +52,106 @@ def test_missing_bans_counted_not_zero_filled():
     assert rows[0]["blue_bans"] == ["B1", "B2", "B3", "B4"]
 
 
+def test_meta_counts_clean_only():
+    """Junie pipeline review #11: player games, tournament games and
+    the blue-side baseline must count clean games only. A quarantined
+    game must not inflate any of them."""
+    clean_row = _row()
+    q_row = _row(game_id="gQ", series_id="SQ", gn=1, clean=False)
+    rows = [clean_row, q_row]
+    rosters = [
+        {"title": "lol", "participation_status": "active", "game_id": "g1",
+         "team_id": "T1", "player_id": "p1", "player_name": "Faker",
+         "character_name": "A"},
+        {"title": "lol", "participation_status": "active", "game_id": "gQ",
+         "team_id": "T1", "player_id": "p1", "player_name": "Faker",
+         "character_name": "A"},
+    ]
+    fearless = {"multi_game_series": 0, "game_pairs": 0, "overlap_pairs": 0}
+    series_rows = [{"series_id": "S1", "event": "LCK Split 2 2025"},
+                   {"series_id": "SQ", "event": "LCK Split 2 2025"}]
+    meta = agg.build_meta(
+        rows,
+        [{"title": "lol", "team_id": "T1", "name": "T1"},
+         {"title": "lol", "team_id": "T2", "name": "T2"}],
+        [{"title": "lol", "player_id": "p1", "name": "Faker",
+          "latest_team_id": "T1"}],
+        [], [], rosters, fearless, fearless, series_rows)
+    assert meta["games_clean"] == 1
+    assert meta["games_finished"] == 2  # descriptive all-finished total
+    assert meta["blue_side_wins"] == 1
+    assert meta["baseline_blue_winrate"] == 1.0  # 1/1 clean, not 2/2
+    assert meta["players"] == [{"id": "p1", "name": "Faker",
+                                "team_id": "T1", "games": 1}]
+    assert meta["tournaments"] == [{"name": "LCK Split 2 2025",
+                                    "series": 2, "games": 1}]
+
+
+def test_fearless_roster_check_uses_clean_games_only():
+    """Junie pipeline review #11: the roster-source Fearless check must
+    not count multi-game series whose games are all quarantined."""
+    rosters = []
+    for sid, gid_prefix in (("S1", "g"), ("SQ", "q")):
+        for gn, champ in ((1, "A"), (2, "B")):
+            rosters.append({
+                "title": "lol", "participation_status": "active",
+                "series_id": sid, "game_id": f"{gid_prefix}{gn}",
+                "game_number": str(gn), "team_id": "T1",
+                "player_id": "p1", "player_name": "Faker",
+                "character_name": champ})
+    out = agg.check_fearless_rosters(rosters, clean_game_ids={"g1", "g2"})
+    assert out["multi_game_series"] == 1
+    assert out["game_pairs"] == 1
+    assert out["overlap_pairs"] == 0
+    # Without the clean filter the quarantined series counts too.
+    out_all = agg.check_fearless_rosters(rosters)
+    assert out_all["multi_game_series"] == 2
+
+
+def test_draft_dna_complete_ban_denominator():
+    """Junie pipeline review #12: ban_games counts only games where
+    the team had 5 bans; a 4-ban game must not enter the denominator."""
+    rows = [_row(),
+            _row(game_id="g2", gn=2, blue_won=False,
+                 blue_bans=["K", "L", "M", "N"])]
+    champ_uuid = {c: f"uuid-{c}" for c in sorted(
+        {*rows[0]["blue_picks"], *rows[0]["red_picks"],
+         *rows[0]["blue_bans"], *rows[0]["red_bans"]})}
+    out = agg.build_draft_dna(rows, [], champ_uuid)
+    t1 = out["teams"]["T1"]  # blue in both games; game 2 has 4 bans
+    assert t1["games"] == 2
+    assert t1["ban_games"]["all"] == 1
+    assert t1["ban_games"]["by_game_side"] == {"1|blue": 1}
+    t2 = out["teams"]["T2"]  # red in both games; 5 bans each time
+    assert t2["ban_games"]["all"] == 2
+    assert t2["ban_games"]["by_game_side"] == {"1|red": 1, "2|red": 1}
+
+
+def test_pickban_rates_exposure_denominators():
+    """Junie pipeline review #12/#13: each rate cell carries the real
+    exposure (games in scope) and complete-ban games; ``games`` stays
+    the occurrence count (picks + bans of that champion)."""
+    rows = [_row(),
+            _row(game_id="g2", gn=2, blue_won=False,
+                 blue_bans=["K", "L", "M", "N"])]
+    champ_uuid = {c: f"uuid-{c}" for c in sorted(
+        {*rows[0]["blue_picks"], *rows[0]["red_picks"],
+         *rows[0]["blue_bans"], *rows[0]["red_bans"]})}
+    out = agg.build_pickban_rates(rows, champ_uuid)
+    g1 = [c for c in out["rates"]
+          if c["champion"] == "uuid-K" and c["game"] == 1
+          and c["side"] == "blue"][0]
+    assert g1["ban_n"] == 1 and g1["games"] == 1  # occurrence count
+    assert g1["exposure_games"] == 1
+    assert g1["complete_ban_games"] == 1
+    g2 = [c for c in out["rates"]
+          if c["champion"] == "uuid-K" and c["game"] == 2
+          and c["side"] == "blue"][0]
+    assert g2["exposure_games"] == 1
+    assert g2["complete_ban_games"] == 0  # blue had only 4 bans in g2
+    assert out["patch_trend"][0]["exposure_games"] == 2
+
+
 def test_pickban_rates_only_nonzero_cells():
     rows = [_row(), _row(game_id="g2", gn=2, blue_won=False)]
     champ_uuid = {c: f"uuid-{c}" for c in sorted(
@@ -217,6 +317,15 @@ def test_model_json_matches_browser_formula():
     assert model_json["intercept"] == 0
     assert set(model_json) >= {"blue_side", "champion_contrib",
                                "team_strength", "validation"}
+    # Served validation (Junie pipeline review #4/#5): the exact served
+    # formula (full-season team strengths) replayed on the test set,
+    # with the probability shift vs trained features.
+    served = model_json["validation"]["served"]
+    assert served["n_test"] == 20
+    assert 0.0 <= served["accuracy"] <= 1.0
+    assert 0.0 <= served["mean_abs_prob_shift_vs_trained"] <= 1.0
+    assert 0 <= served["rows_shifted_over_5pts"] <= 20
+    assert 0.0 <= served["max_prob_shift"] <= 1.0
     # Regression (Dec 2026): champion_contrib must be keyed by champion
     # id, the key space the browser draft steps carry. Name keys silently
     # zero every contribution in docs/js/fearless.js (contrib[uuid]

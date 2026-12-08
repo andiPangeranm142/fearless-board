@@ -23,16 +23,16 @@ The demo loads all 10 files; no raw data (`.zst` / `.jsonl` / `.parquet`) is eve
 The files in this directory are **real aggregates** built by
 `python -m pipeline.build` from the GRID LoL raw data (745 series,
 1,741 games, 1,695 clean games after quarantining 44 games from 18
-invalid series). Sizes below are from the 8 Dec 2026 run; total
-4,182,424 bytes (3.99 MB, budget 8 MB).
+invalid series). Sizes below are from the 9 Dec 2026 rebuild; total
+4,670,990 bytes (4.45 MB, budget 8 MB).
 
 | File | Bytes |
 |---|---|
-| `meta.json` | 40,593 |
-| `draft_dna.json` | 1,693,084 |
-| `pickban_rates.json` | 1,571,546 |
+| `meta.json` | 40,649 |
+| `draft_dna.json` | 1,698,556 |
+| `pickban_rates.json` | 2,049,282 |
 | `fearless_pool.json` | 27,999 |
-| `model.json` | 7,190 |
+| `model.json` | 12,492 |
 | `model_rows.json` | 180,896 |
 | `jungle_routes.json` | 190,250 |
 | `objectives.json` | 183,711 |
@@ -40,7 +40,10 @@ invalid series). Sizes below are from the 8 Dec 2026 run; total
 | `series_index.json` | 136,565 |
 
 Model (symmetric logistic regression, time-based split): test accuracy
-0.597, log-loss 0.676, Brier 0.240, vs blue-side baseline 0.545. See
+0.597, log-loss 0.676, Brier 0.240, vs blue-side baseline 0.545.
+Served pipeline (exact formula the board shows, full-season team
+strengths): test accuracy 0.638, log-loss 0.641, Brier 0.225. The
+clean blue-side baseline is 0.526 (892 of 1,695 clean games). See
 `VALIDATION.md` in the repo root for the full run report and
 `METHODOLOGY.md` for the method.
 
@@ -55,6 +58,22 @@ aggregates.
   used identically in `meta.json` and the draft aggregates.
 - 13 clean games are missing 1-2 bans; missing bans are unknown, never
   zero-filled.
-- The demo applies the model with each team's full-season win rate,
-  while training used pre-game win rates; live outputs are slightly
-  more confident for strong and weak teams (see METHODOLOGY.md).
+- The demo applies the model with each team's full-season win rate
+  (as of the end of the data, 13 Oct 2026), with the same <3-games
+  minimum as training; live outputs are the served pipeline, whose
+  accuracy on the test set is reported in `model.json`
+  (`validation.served`) and in `VALIDATION.md`. See METHODOLOGY.md.
+
+## Field definitions
+
+- `pickban_rates.json` rate rows: `games` is an **occurrence count**
+  (`pick_n + ban_n`), NOT the number of games in scope. Never compute
+  a rate by dividing by `games`: a naive Xin Zhao pick rate would be
+  487/670 = 72.7% vs the true per-game 487/1,695 = 28.7%. Use
+  `exposure_games` (games in that game/side/patch scope) for pick
+  rates and `complete_ban_games` (games in scope with 5 bans for that
+  side) for ban rates. `patch_trend` rows carry `exposure_games` as
+  the patch-group game total.
+- `draft_dna.json` per-team `ban_games`: `{all, by_game_side}` counts
+  games where the team's bans are complete (5 bans). Displayed ban
+  rates divide by `ban_games`, never by the team's total games.

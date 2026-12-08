@@ -149,7 +149,7 @@ def check_fearless(rows: list[dict]) -> dict:
     """Verify zero pick overlap between games of the same series.
 
     Uses draft picks (primary source). Returns counts; any overlap pair
-    is a hard failure for the build (DATA_SPEC §3.2: 570/570, 0 pairs).
+    is a hard failure for the build (clean-only: 555/555, 0 pairs).
     """
     by_series: dict[str, dict[int, set[str]]] = defaultdict(dict)
     for r in rows:
@@ -177,13 +177,21 @@ def check_fearless(rows: list[dict]) -> dict:
             "overlap_pairs": overlap_pairs, "overlap_series": overlap_series}
 
 
-def check_fearless_rosters(rosters_csv: list[dict]) -> dict:
-    """Independent Fearless check from rosters.csv (active rows only)."""
+def check_fearless_rosters(rosters_csv: list[dict],
+                           clean_game_ids: set | None = None) -> dict:
+    """Independent Fearless check from rosters.csv (active rows only).
+
+    When ``clean_game_ids`` is given, only roster rows from clean games
+    count: roster rows from quarantined series must not inflate the
+    multi-game series / pair counts (Junie pipeline review #11).
+    """
     by_series: dict[str, dict[int, set[str]]] = defaultdict(dict)
     for row in rosters_csv:
         if row.get("title") != "lol":
             continue
         if row.get("participation_status") != "active":
+            continue
+        if clean_game_ids is not None and row["game_id"] not in clean_game_ids:
             continue
         sid = row["series_id"]
         gn = int(row["game_number"])
@@ -286,9 +294,14 @@ def build_meta(rows, teams_csv, players_csv, characters_csv,
                       "wins": team_wins.get(tid, 0)})
     teams.sort(key=lambda t: (-t["games"], t["name"]))
 
+    # Player games count clean games only: roster rows from quarantined
+    # series inflated 110 of 282 players (up to +14 games) in the old
+    # build (Junie pipeline review #11).
+    clean_ids = {r["game_id"] for r in clean}
     player_games: Counter = Counter()
     for row in rosters_csv:
-        if row.get("title") == "lol" and row.get("participation_status") == "active":
+        if row.get("title") == "lol" and row.get("participation_status") == "active" \
+                and row["game_id"] in clean_ids:
             player_games[row["player_id"]] += 1
     players = []
     for row in players_csv:
@@ -308,16 +321,22 @@ def build_meta(rows, teams_csv, players_csv, characters_csv,
         key = row["event"]
         tourney.setdefault(key, {"name": key, "series": 0, "games": 0})
         tourney[key]["series"] += 1
-    # Games per tournament via the series event lookup.
+    # Games per tournament, clean games only (Junie pipeline review
+    # #11: the old build counted every row, inflating 8 tournaments by
+    # up to +17 games, e.g. LCK Split 2 2025 showed 240 vs 223 clean).
     series_event = {row["series_id"]: row["event"] for row in series_rows}
-    for r in rows:
+    for r in clean:
         ev = series_event.get(r["series_id"])
         if ev in tourney:
             tourney[ev]["games"] += 1
     tournaments = sorted(tourney.values(), key=lambda t: -t["games"])
 
-    blue_wins = sum(1 for r in rows if r["finished"] and r["blue_won"])
-    finished = sum(1 for r in rows if r["finished"])
+    # Baseline from clean games only (Junie pipeline review #11: the old
+    # build used all finished games, 919/1,739 = 52.85%; clean is
+    # 892/1,695 = 52.63%).
+    blue_wins = sum(1 for r in clean if r["blue_won"])
+    finished_all = sum(1 for r in rows if r["finished"])
+    blue_wins_all = sum(1 for r in rows if r["finished"] and r["blue_won"])
     c9_games = [r for r in clean
                 if r["blue_team_id"] == C9_TEAM_ID
                 or r["red_team_id"] == C9_TEAM_ID]
@@ -330,16 +349,20 @@ def build_meta(rows, teams_csv, players_csv, characters_csv,
         "generated_note": "Aggregates from GRID LoL data (745 series, "
                           "1,741 games). Quarantined games excluded.",
         "series_total": len({r["series_id"] for r in rows}),
-        "data_version": "grid-lol-2026-12-08",
-        "baseline_blue_winrate": round(blue_wins / finished, 4) if finished else 0,
+        "data_version": "grid-lol-2026-12-09",
+        "baseline_blue_winrate": round(blue_wins / len(clean), 4) if clean else 0,
         "series_count": len({r["series_id"] for r in rows}),
         "games_total": len(rows),
-        "games_finished": finished,
+        "games_finished": finished_all,
         "games_clean": len(clean),
         "date_range": [starts[0][:10], starts[-1][:10]] if starts else [],
         "patches": patches,
-        "blue_side_win_rate": round(blue_wins / finished, 4) if finished else 0,
+        "blue_side_win_rate": round(blue_wins / len(clean), 4) if clean else 0,
         "blue_side_wins": blue_wins,
+        # Descriptive all-finished totals, labelled as such: the clean
+        # baseline above is the one the demo displays.
+        "blue_side_wins_all_finished": blue_wins_all,
+        "games_finished_all": finished_all,
         "fearless": {
             "multi_game_series_draft": fearless_draft["multi_game_series"],
             "game_pairs_draft": fearless_draft["game_pairs"],
@@ -398,6 +421,13 @@ def build_draft_dna(rows, rosters_csv, champ_uuid) -> dict:
     team_wins: Counter = Counter()
     team_blue_games: Counter = Counter()
     team_by_game: dict = defaultdict(Counter)
+    # Complete-ban denominators (Junie pipeline review #12): a team's
+    # ban rate must divide by games where that team's bans are complete
+    # (5 bans), not by all team games. 13 clean games are missing 1-2
+    # bans, so dividing by all games understates ban rates by up to
+    # 12.5 points in the worst filtered cell.
+    ban_games_all: Counter = Counter()
+    ban_games_cell: dict = defaultdict(int)  # (team, game, side) -> n
     for r in clean:
         for tid, won in ((r["blue_team_id"], r["blue_won"]),
                          (r["red_team_id"], not r["blue_won"])):
@@ -409,6 +439,9 @@ def build_draft_dna(rows, rosters_csv, champ_uuid) -> dict:
         for side, tid, plist, blist in (
                 ("blue", r["blue_team_id"], r["blue_picks"], r["blue_bans"]),
                 ("red", r["red_team_id"], r["red_picks"], r["red_bans"])):
+            if len(blist) == 5:
+                ban_games_all[tid] += 1
+                ban_games_cell[(tid, r["game_number"], side)] += 1
             won = r["blue_won"] if side == "blue" else not r["blue_won"]
             for c in plist:
                 cell = picks[(tid, c, r["game_number"], side)]
@@ -470,6 +503,17 @@ def build_draft_dna(rows, rosters_csv, champ_uuid) -> dict:
         teams_out[tid] = {
             "games": games_n,
             "wins": team_wins[tid],
+            # Complete-ban denominators for ban rates: "all" is the
+            # team's games with 5 bans; "by_game_side" keys are
+            # "game|side" (e.g. "3|red"). Divide displayed ban rates by
+            # these, never by "games".
+            "ban_games": {
+                "all": ban_games_all[tid],
+                "by_game_side": {f"{gn}|{side}": n
+                                 for (t, gn, side), n
+                                 in sorted(ban_games_cell.items())
+                                 if t == tid},
+            },
             "by_game": {str(gn): n for gn, n in sorted(team_by_game[tid].items())},
             "picks": pick_rows,
             "bans": ban_rows,
@@ -499,6 +543,20 @@ def build_pickban_rates(rows, champ_uuid) -> dict:
     patch_group = {p: (p if n >= 10 else "other")
                    for p, n in patch_games.items()}
     groups = sorted(set(patch_group.values()))
+    # Exposure denominators (Junie pipeline review #12/#13): per
+    # (game, side, patch group) scope, the number of games in scope and
+    # the number with complete bans for that side. ``games`` on a rate
+    # row stays the occurrence count (picks + bans of that champion),
+    # NOT the exposure denominator; see docs/data/README.md.
+    exposure: dict = defaultdict(int)       # (gn, side, pg) -> games
+    complete_bans: dict = defaultdict(int)  # (gn, side, pg) -> games
+    for r in clean:
+        pg = patch_group.get(r["patch"], "other")
+        for side, blist in (("blue", r["blue_bans"]),
+                            ("red", r["red_bans"])):
+            exposure[(r["game_number"], side, pg)] += 1
+            if len(blist) == 5:
+                complete_bans[(r["game_number"], side, pg)] += 1
     # (champ, gn, side, patch_group) -> [pick_n, pick_wins, ban_n, games]
     cells: dict = defaultdict(lambda: [0, 0, 0, 0])
     trend: dict = defaultdict(lambda: [0, 0, 0])  # (champ, pg) -> [pick, ban, games]
@@ -524,15 +582,19 @@ def build_pickban_rates(rows, champ_uuid) -> dict:
     rates = [{
         "champion": uuid_of(c), "game": gn, "side": side, "patch": pg,
         "pick_n": v[0], "pick_wins": v[1], "ban_n": v[2], "games": v[3],
+        "exposure_games": exposure[(gn, side, pg)],
+        "complete_ban_games": complete_bans[(gn, side, pg)],
     } for (c, gn, side, pg), v in sorted(cells.items())]
+    patch_group_games = {pg: sum(1 for r in clean
+                                 if patch_group.get(r["patch"], "other") == pg)
+                         for pg in groups}
     trend_rows = [{
         "champion": uuid_of(c), "patch": pg,
         "pick_n": v[0], "ban_n": v[1], "games": v[2],
+        "exposure_games": patch_group_games[pg],
     } for (c, pg), v in sorted(trend.items())]
     return {"patch_groups": groups,
-            "patch_group_games": {pg: sum(1 for r in clean
-                                          if patch_group.get(r["patch"], "other") == pg)
-                                  for pg in groups},
+            "patch_group_games": patch_group_games,
             "rates": rates, "patch_trend": trend_rows}
 
 
@@ -689,6 +751,60 @@ def build_model(rows, champ_index, champ_uuid) -> tuple[dict, dict, dict]:
     train_metrics = evaluate(model, train)
     test_metrics = evaluate(model, test)
 
+    # Served-pipeline validation (Junie pipeline review #4/#5). The
+    # browser serves team strength as full-season (as-of end of data,
+    # 13 Oct 2026) win rates with the same <3-games minimum as training,
+    # while training used pre-game strengths. Replaying the exact served
+    # formula on the time-held-out test set gives the accuracy the board
+    # actually shows, plus the probability shift vs trained features.
+    # Measured on the 8 Dec 2026 analysis: mean shift 3.9 points on test
+    # rows, 108/442 rows over 5 points, max 33.5 points, so the old
+    # METHODOLOGY wording "slightly more confident" understated it.
+    served_wins: Counter = Counter()
+    served_games: Counter = Counter()
+    for r in clean:
+        served_games[r["blue_team_id"]] += 1
+        served_games[r["red_team_id"]] += 1
+        if r["blue_won"]:
+            served_wins[r["blue_team_id"]] += 1
+        else:
+            served_wins[r["red_team_id"]] += 1
+
+    def served_strength(team: str) -> float:
+        n = served_games.get(team, 0)
+        if n < 3:
+            return 0.0
+        return served_wins.get(team, 0) / n - 0.5
+
+    served_rows = []
+    shifts: list[float] = []
+    by_game_id = {r["game_id"]: r for r in clean}
+    for x, y, meta in test:
+        row = by_game_id[meta["game_id"]]
+        xs = dict(x)
+        xs[strength_feat] = (served_strength(row["blue_team_id"])
+                             - served_strength(row["red_team_id"]))
+        served_rows.append((xs, y, meta))
+        shifts.append(abs(model.predict_proba(xs) - model.predict_proba(x)))
+    served_metrics = evaluate(model, served_rows)
+    served_cal_err = max(abs(d["observed"] - d["mean_predicted"])
+                         for d in served_metrics["calibration_deciles"])
+    served_validation = {
+        "accuracy": served_metrics["accuracy"],
+        "log_loss": served_metrics["log_loss"],
+        "brier": served_metrics["brier"],
+        "n_test": len(test),
+        "mean_abs_prob_shift_vs_trained": round(
+            sum(shifts) / len(shifts), 4) if shifts else 0.0,
+        "rows_shifted_over_5pts": sum(1 for s in shifts if s > 0.05),
+        "max_prob_shift": round(max(shifts), 4) if shifts else 0.0,
+        "max_calibration_error": round(served_cal_err, 3),
+        "note": "Same model, same test games, but team strength served "
+                "as full-season (as-of end of data) win rates instead of "
+                "pre-game win rates. This is the accuracy of the numbers "
+                "the board actually shows.",
+    }
+
     contrib = {champ_uuid[name]: round(model.weights[champ_index[name]], 3)
                for name in champ_index}
     top_pos = sorted(
@@ -726,6 +842,9 @@ def build_model(rows, champ_index, champ_uuid) -> tuple[dict, dict, dict]:
                 test_metrics["baseline_blue_win_rate"],
             "calibration": calibration,
             "interval_95": round(max_cal_err, 3),
+            # Accuracy of the exact served pipeline (full-season team
+            # strengths), not just the trained-feature pipeline above.
+            "served": served_validation,
         },
         "framing": "Decision support, not a fortune teller. The model "
                    "estimates how draft composition and prior team "
@@ -737,8 +856,13 @@ def build_model(rows, champ_index, champ_uuid) -> tuple[dict, dict, dict]:
             "total_features": n_feat,
             "strength_definition": "pre-game centred win rate "
                 "(wins/games - 0.5), 0.0 when a team has fewer than 3 "
-                "prior games; the demo applies the same definition with "
-                "full-season win rates",
+                "prior games; the demo serves the same definition with "
+                "full-season win rates as of the end of the data "
+                "(13 Oct 2026), with the same <3-games minimum, so a "
+                "live draft is scored with strengths as of today, not "
+                "with future games. Replaying the exact served formula "
+                "on the test set gives the served accuracy in "
+                "validation.served.",
             "note": "One shared weight per champion (+1 blue pick, -1 "
                     "red pick). Patch is not a feature: the live model "
                     "has no patch input.",
@@ -771,7 +895,9 @@ def build_model(rows, champ_index, champ_uuid) -> tuple[dict, dict, dict]:
         ] for r in clean]}
     return model_json, model_rows, {
         "n_rows": len(clean), "n_train": len(train), "n_test": len(test),
-        "train_metrics": train_metrics, "test_metrics": test_metrics}
+        "train_metrics": train_metrics, "test_metrics": test_metrics,
+        "served_metrics": served_metrics,
+        "served_validation": served_validation}
 
 
 # ---------------------------------------------------------------------------

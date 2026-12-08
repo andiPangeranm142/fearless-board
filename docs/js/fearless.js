@@ -138,8 +138,33 @@ export function snapshot(series) {
 }
 
 export function restore(snapshotData) {
+  // Validate the complete series invariants BEFORE returning anything:
+  // an invalid scenario must never replace a valid current draft
+  // (Junie frontend review #13). Every field the board reads is
+  // checked: format, games, per-game steps, score, locked list.
   const s = JSON.parse(JSON.stringify(snapshotData));
-  if (!s || !Array.isArray(s.games) || !s.score) throw new Error("invalid scenario");
+  const bad = () => { throw new Error("invalid scenario"); };
+  if (!s || typeof s !== "object") bad();
+  if (s.format !== "BO3" && s.format !== "BO5") bad();
+  if (!Array.isArray(s.games) || s.games.length === 0
+      || s.games.length > MAX_GAMES[s.format]) bad();
+  if (!s.score || typeof s.score.blue !== "number"
+      || typeof s.score.red !== "number") bad();
+  if (!Array.isArray(s.locked)
+      || s.locked.some((c) => typeof c !== "string" || !c)) bad();
+  if (typeof s.currentGame !== "number" || s.currentGame < 1
+      || s.currentGame > s.games.length) bad();
+  s.games.forEach((g, gi) => {
+    if (typeof g.number !== "number" || g.number !== gi + 1) bad();
+    if (!Array.isArray(g.steps) || g.steps.length > DRAFT_STEPS.length) bad();
+    if (g.winner !== null && g.winner !== "blue" && g.winner !== "red") bad();
+    g.steps.forEach((st, i) => {
+      if (!st || (st.type !== "pick" && st.type !== "ban")) bad();
+      if (st.team !== "blue" && st.team !== "red") bad();
+      if (typeof st.champion !== "string" || !st.champion) bad();
+      if (typeof st.index !== "number" || st.index !== i) bad();
+    });
+  });
   return s;
 }
 

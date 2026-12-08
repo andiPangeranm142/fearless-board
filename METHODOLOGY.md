@@ -2,7 +2,7 @@
 
 > How FEARLESS BOARD turns GRID LoL data into demo aggregates and a
 > win-rate model. Every number below comes from the pipeline run
-> documented in `VALIDATION.md` (8 Dec 2026), not from estimates.
+> documented in `VALIDATION.md` (9 Dec 2026 rebuild), not from estimates.
 
 ## Data
 
@@ -65,7 +65,9 @@
 - For every multi-game series, the picked champions of Game N and Game
   M never overlap. Verified twice: from draft snapshots (555/555 clean
   multi-game series, 1,517 game pairs, 0 overlaps) and independently
-  from `rosters.csv` (570/570 series, 1,559 pairs, 0 overlaps).
+  from `rosters.csv` (555/555 clean multi-game series, 1,517 pairs,
+  0 overlaps; roster rows from quarantined series are excluded, so the
+  old 570/1,559 all-rows count is not used).
 - The lock applies to both teams: no overlap within a team and none
   across teams. Bans do NOT lock: nearly every game pair shares at least
   one ban.
@@ -81,18 +83,18 @@
 
 All aggregates are built from the 1,695 clean games only, stored as
 sparse arrays (only non-zero cells), and served from `docs/data/`
-(total 4,182,424 bytes, 3.99 MB, budget 8 MB). Rows are objects with
+(total 4,670,990 bytes, 4.45 MB, budget 8 MB). Rows are objects with
 the exact field names `docs/js/data.js` reads, so the demo loads them
 without renaming: the extra verbosity over compact arrays is why the
 total grew from 1.30 MB, and the 8 MB budget still has ample headroom.
 
 | File | Bytes | Content |
 |---|---|---|
-| `meta.json` | 40,593 | 45 teams with short tags, 282 players, 156 champions with curated roles, 28 patches, tournaments, Fearless verification, quarantine list, `series_total`, `data_version`, `baseline_blue_winrate` |
-| `draft_dna.json` | 1,693,084 | Per-team pick/ban rows (`{champion, game, side, n, wins}`), comfort picks per team (`{player, role, champion, n, win_rate}`), first-pick rows, `tendencies` (games, first-pick rate, counter-pick rate) |
-| `pickban_rates.json` | 1,571,546 | Global pick/ban rows (`{champion, game, side, patch, pick_n, pick_wins, ban_n, games}`), non-zero cells only, plus per-patch trend rows |
+| `meta.json` | 40,649 | 45 teams with short tags, 282 players, 156 champions with curated roles, 28 patches, tournaments, Fearless verification, quarantine list, `series_total`, `data_version`, `baseline_blue_winrate` |
+| `draft_dna.json` | 1,698,556 | Per-team pick/ban rows (`{champion, game, side, n, wins}`), comfort picks per team (`{player, role, champion, n, win_rate}`), first-pick rows, `tendencies` (games, first-pick rate, counter-pick rate), `ban_games` complete-ban denominators (all + per game/side) |
+| `pickban_rates.json` | 2,049,282 | Global pick/ban rows (`{champion, game, side, patch, pick_n, pick_wins, ban_n, games}`), non-zero cells only, plus per-patch trend rows; each row also carries `exposure_games` (games in scope) and `complete_ban_games` (games with complete bans for that side) |
 | `fearless_pool.json` | 27,999 | Locked champions per team and game number, Game 1 to Game 2 pick transitions (top 10 per team, top 20 global) |
-| `model.json` | 7,190 | Symmetric logistic regression coefficients in the exact form the browser uses (`intercept` 0, `blue_side`, `team_strength`, `champion_contrib`), split, metrics, calibration deciles, 95 percent interval |
+| `model.json` | 12,492 | Symmetric logistic regression coefficients in the exact form the browser uses (`intercept` 0, `blue_side`, `team_strength`, `champion_contrib`), split, metrics, calibration deciles, 95 percent interval, plus `validation.served` (exact served-pipeline accuracy on the test set) |
 | `model_rows.json` | 180,896 | 1,695 training rows (`columns` + `champions` + `rows`: game id, patch, game number, teams, 10 champion ids in draft order, winner, pre-game win-rate strength difference) |
 | `jungle_routes.json` | 190,250 | Per-team first-clear archetypes (`{name, side, start, games, waypoints}`) plus raw traces for Cloud9 Kia only (134 of 142 games) |
 | `objectives.json` | 183,711 | Per-team first-objective medians (`first_drake_median_s`, `first_herald_median_s`, `first_grub_median_s`, `first_baron_median_s`, p25/p75, secure rates) plus per-game timelines for Cloud9 games (`c9_timeline`) |
@@ -132,7 +134,7 @@ total grew from 1.30 MB, and the 8 MB budget still has ample headroom.
   (patch 16.x). A random split would leak the future into training.
 - Results on the 2026 test set: accuracy 0.597, log-loss 0.676, Brier
   score 0.240. The baseline to beat is the blue-side win rate in the
-  test set, 0.545 (52.8 percent overall, 919 of 1,739 finished games),
+  test set, 0.545 (52.6 percent overall in clean games, 892 of 1,695),
   not 50 percent. Train accuracy is 0.702 with log-loss 0.591, so the
   model overfits somewhat; the test numbers are the honest ones.
 - Calibration (test set, per predicted-probability decile, n=44-46 per
@@ -151,10 +153,21 @@ total grew from 1.30 MB, and the 8 MB budget still has ample headroom.
   associations in past pro games, not causal effects: a champion's
   weight partly reflects which teams pick it.
 - Train/serve note: the demo applies the model with each team's
-  full-season win rate, while training used pre-game win rates, so live
-  outputs are slightly more confident for strong and weak teams than
-  the validated numbers. The difference is small (strength is bounded
-  by 0.5 per team) and is disclosed here rather than hidden.
+  full-season win rate as of the end of the data (13 Oct 2026), with
+  the same <3-games minimum as training, while training used pre-game
+  win rates. The skew is NOT slight, and the old wording that called
+  it "slightly more confident" was wrong. Measured by replaying the
+  exact served formula on the 442 test rows: served probabilities
+  shift by a mean of 3.9 points (median 1.8, p90 11.0, max 33.5),
+  108/442 rows (24.4%) shift by more than 5 points, 48 by more than
+  10 points. Served test accuracy is 0.638 (log-loss 0.641, Brier
+  0.225), vs trained-feature accuracy 0.597 (log-loss 0.676, Brier
+  0.240): the served pipeline happens to score better on this test
+  set, but that is not a claim that it is better in general. The
+  board shows the served accuracy next to completed drafts only; a
+  partial draft shows no accuracy figure, because the 59.7% trained
+  figure (and the 63.8% served figure) were both measured on
+  completed drafts only.
 - Framing: the model is decision support, not a fortune teller. It
   estimates how draft composition and prior team strength
   related to the blue-side win probability in past pro games. It does
@@ -229,6 +242,95 @@ total grew from 1.30 MB, and the 8 MB budget still has ample headroom.
 - The dataset contains no standard-draft games, so nothing here measures
   Fearless vs standard. Any claim of that form would be unsupported.
 
+## Known limitations from independent review (8 Dec 2026)
+
+An independent review (Junie, `.junie/reviews/pipeline-2026-12-08.md`)
+found 20 pipeline findings. Three changed shipped numbers and were
+fixed by the 9 Dec 2026 rebuild: the quarantine leak into metadata
+(#11, baseline and player/tournament counts now clean-only), the
+train/serve team-strength skew and full-draft accuracy on partial
+scores (#4/#5, served pipeline re-validated, accuracy withheld on
+partial drafts), and missing bans in displayed ban rates (#12,
+complete-ban denominators carried per cell). The rest below had zero
+measured impact on shipped numbers and are documented here with the
+evidence, not fixed by changing data.
+
+- **#6 Quarantine is a fixed list, not a validity check.** All 44 LoL
+  rows with `session_valid=False` in `games.csv` are exactly the 44
+  quarantined finished rows; all 1,695 clean rows have
+  `session_valid=True`. No bad series is in the clean set today. The
+  latent risk stands: the build checks the quarantine count (44) but
+  never reconciles per-series `session_valid` or final feed validation
+  state, so a future invalid series not on the fixed list would pass
+  silently. Build-hardening item for the next rebuild.
+- **#7 Attempts and feed sessions sharing a game ID are merged.** The
+  code keeps one record per game ID and a later empty snapshot does not
+  clear a draft. Measured impact is zero: exactly one multi-feed file
+  exists, series 2885343 (2 feed ids), which is quarantined; 42 feed
+  game ids across 37 series exist in the feeds but not in `games.csv`
+  (remake / temporary ids) and are never joined into any aggregate,
+  because the game table iterates `games.csv` rows only.
+- **#8 Missing drafts and invalid winners can still count as clean.**
+  Measured impact is zero: 2 rows in `games.csv` lack a winner, both
+  unfinished and excluded from clean data; 0 of the 1,695 clean games
+  lack a draft, a full 10/10 draft, or an event winner, and 0 have an
+  event winner that disagrees with the csv. `model_rows.json` holds
+  1,695 rows although the model builder drops any row with a missing
+  winner or fewer than 5 picks per side, which independently confirms
+  it. The failure mode is real in code (a `None` winner is falsy, so
+  the old metadata builder would credit red picks with the win), so
+  future builds must validate winner membership and draft
+  completeness before use.
+- **#9 Winner events can be attributed to an earlier game.** The
+  extractor takes the first snapshot game where the winning team has
+  `won=True`. Measured impact is zero: 0 clean games lack an event
+  winner and 0 have one that disagrees with the csv. Every aggregate
+  uses the csv winner, not the event winner, so even a misattribution
+  would not change a shipped number, only the validation check's
+  sensitivity.
+- **#10 Fearless verification can hide duplicate game numbers.** The
+  checker overwrites an earlier clean game's picks when two rows share
+  a series and game number. Measured impact is zero: exactly one
+  duplicate (series, game_number) pair exists in `games.csv`, 2885343
+  Game 1, which is quarantined; no clean series has a duplicate game
+  number.
+- **#13 Pick/ban cell `games` is an occurrence count, not exposure.**
+  In every one of the 9,877 rate rows and 2,384 `patch_trend` rows,
+  `games` equals `pick_n + ban_n` exactly: it counts champion
+  occurrences, not games played. No displayed number is wrong because
+  of this (the pool UI shows counts only, and `docs/js/data.js` warns
+  that the denominators overlap), but a naive rate from the field is
+  wrong by a factor of 2-3: Xin Zhao naive pick rate 487/670 = 72.7%
+  vs true per-game 487/1,695 = 28.7%; Azir naive ban rate 616/1,009 =
+  61.1% vs true 616/1,695 = 36.3%. The rebuild adds a real exposure
+  denominator per cell (`exposure_games` and `complete_ban_games` in
+  `pickban_rates.json`); never compute a rate from `games`.
+- **#15 Jungle resolution guesses when there is no comparable ADC
+  sample.** An instrumented replay over all 3,390 clean team-games
+  found 0 resolutions by the arbitrary player-ID tiebreak (the code
+  path never fired) and 0 with one side at zero distance: 2,225 single
+  candidates, 859 by lane elimination, 135 by ADC distance with real
+  overlapping buckets, 171 skipped (23 no ADC reference, 141 no
+  candidate, 7 too close to call). Off-role jungle capture gap: 688
+  clean team-games roster Gwen or Rumble; 666 of those also field a
+  jungle-role or flex champion, and the remaining 22 field no
+  jungle-role champion at all and fail safe into the no-candidate
+  skips, so no archetype route comes from an arbitrary decision.
+- **#16 Streaming output size is not bounded by the compressed chunk
+  size.** Build-time memory behaviour only; no aggregate field depends
+  on it and no shipped number changes. Engineering backlog.
+- **#18 Snapshot IDs are not normalized consistently.** No current
+  impact: the full re-extraction found 0 clean games missing their
+  extract record, and the 42 feed game ids with no csv row are all
+  UUID-formatted temporary/remake ids, never joined into aggregates.
+  Hardening item: normalize IDs at ingestion.
+
+Frontend limitation carried from the same review (frontend #10, not
+fixed in this rebuild): team sides are fixed per series (Cloud9 Kia
+on blue). A series with Cloud9 on red cannot be simulated, and
+side-dependent predictions stay attached to the original assignments.
+A per-game side selector is a known gap, not a half-built feature.
+
 ## Reproducibility
 
 - Run: `python -m pipeline.build` from the repository root (Python
@@ -236,9 +338,15 @@ total grew from 1.30 MB, and the 8 MB budget still has ample headroom.
   every count in `VALIDATION.md` against the values verified in
   DATA_SPEC, writes the ten aggregates to `docs/data/`, and exits
   non-zero if any check fails or any series fails to process.
-- Tests: `python -m pytest tests/` (28 tests: streaming integrity,
+- Tests: `python -m pytest tests/` (46 tests: streaming integrity,
   quarantine, draft join by game id, remake temp id, two-feed file,
-  Fearless check, model, aggregates, jungler resolution).
+  Fearless check, model, aggregates, jungler resolution, clean-only
+  metadata, complete-ban denominators, served validation) and
+  `node --test tests/fearless.test.mjs tests/data.test.mjs
+  tests/smoke.test.mjs tests/browser.test.mjs` (34 tests: engine,
+  data selectors, page skeleton, jsdom browser flows including
+  keyboard-only drafting, focus preservation, scenario validation
+  and delete, confirm-before-discard).
 - Pipeline layout: `pipeline/gridio.py` (streaming reader with
   frame-boundary checks), `pipeline/extract.py` (per-series extraction),
   `pipeline/aggregate.py` (game table and the ten aggregates),

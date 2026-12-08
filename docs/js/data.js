@@ -55,11 +55,15 @@ function normalize(raw) {
   const teamById = new Map(teams.map((t) => [String(t.id), t]));
   const champById = new Map(champions.map((c) => [String(c.id), c]));
 
+  // Team strength served as-of the end of the data (13 Oct 2026):
+  // full-season centred win rate, with the SAME <3-games minimum as
+  // training (a team with fewer than 3 games counts as 0.0, never a
+  // noisy 0-2 or 1-0 rate). Junie pipeline review #4.
   const teamStrength = {};
   for (const t of teams) {
     const g = t.games || 0;
     const w = t.wins || 0;
-    teamStrength[String(t.id)] = g > 0 ? w / g - 0.5 : 0;
+    teamStrength[String(t.id)] = g < 3 ? 0 : w / g - 0.5;
   }
 
   const fixture = Boolean(meta.fixture) || Boolean(model.fixture);
@@ -140,12 +144,33 @@ export function dnaFor(data, teamId, { game = null, side = null } = {}) {
     }
     games = total / 5;
   }
+  // Complete-ban denominator (Junie pipeline review #12): ban rates
+  // divide by games where this team's bans are complete (5 bans), not
+  // by all games in scope. draft_dna.json ships ban_games {all,
+  // by_game_side}; older data without it falls back to the pick
+  // denominator above.
+  let banGames = games;
+  const bg = entry.ban_games;
+  if (bg && typeof bg.all === "number") {
+    if (game === null && side === null) {
+      banGames = bg.all;
+    } else {
+      let total = 0;
+      for (const [key, n] of Object.entries(bg.by_game_side || {})) {
+        const [gn, sd] = key.split("|");
+        if ((game === null || Number(gn) === game)
+            && (side === null || sd === side)) total += n || 0;
+      }
+      banGames = total;
+    }
+  }
   return {
     picks: agg(entry.picks || []),
     bans: agg(entry.bans || []),
     comfort: entry.comfort || [],
     tendencies: entry.tendencies || {},
     games,
+    banGames,
   };
 }
 

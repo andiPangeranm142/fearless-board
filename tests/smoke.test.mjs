@@ -24,6 +24,7 @@ test("page skeleton: board, timeline, pool, DNA, How to Win, macro, prep sheet",
   for (const id of [
     "board-section", "board", "blue-picks", "red-picks", "blue-bans", "red-bans",
     "timeline-list", "game-label", "pool", "pool-search", "role-filter",
+    "pool-step", "pool-count", "pool-note",
     "dna-section", "dna-picks", "dna-bans", "dna-comfort",
     "htw-section", "htw-list", "macro-section", "jungle-map", "obj-table",
     "prep", "prep-sheet", "btn-print", "live-region", "board-summary",

@@ -96,3 +96,15 @@ test("no raw data files are committed (only aggregates in docs/data)", async () 
   }
   assert.ok(names.filter((n) => n.endsWith(".json")).length === 10, "exactly 10 aggregate JSON files");
 });
+
+test("default demo opponent id exists in meta.json teams (regression: fixture id 1234)", () => {
+  const m = appJs.match(/oppSel\.value\s*=\s*"([^"]+)"/);
+  assert.ok(m, "default opponent assignment found in app.js");
+  const oppId = m[1];
+  const meta = JSON.parse(readFileSync(join(DOCS, "data", "meta.json"), "utf8"));
+  const ids = new Set(meta.teams.map((t) => String(t.id)));
+  assert.ok(ids.has(oppId), `default opponent ${oppId} is not a team in meta.json`);
+  assert.notEqual(oppId, "47351", "default opponent must not be C9 itself");
+  const dna = JSON.parse(readFileSync(join(DOCS, "data", "draft_dna.json"), "utf8"));
+  assert.ok(dna.teams && dna.teams[oppId], `draft_dna has no entry for default opponent ${oppId}`);
+});

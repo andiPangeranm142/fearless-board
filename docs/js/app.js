@@ -327,7 +327,11 @@ function renderPrepSheet() {
   const d = dnaFor(data, opp, { game: null, side: null });
   const topBans = d.bans.slice(0, 3);
   const topPicks = d.picks.slice(0, 3);
-  const cards = cardsFor(data, opp, game).slice(0, 3);
+  const gameCards = cardsFor(data, opp, game);
+  // How to Win cards only exist for games 2-5 (they describe the effect of
+  // a Game 1 lock), so Game 1 falls back to the all-game cards, same as the
+  // How to Win section above. Without this the prep sheet always read n/a.
+  const cards = (gameCards.length ? gameCards : cardsFor(data, opp, null)).slice(0, 3);
   const obj = objectivesFor(data, opp, game);
   const locked = series.locked;
   $("prep-sheet").innerHTML =
@@ -378,7 +382,7 @@ async function init() {
   const oppSel = $("opponent-select");
   oppSel.innerHTML = data.teams.filter((t) => String(t.id) !== BLUE_TEAM)
     .map((t) => `<option value="${esc(t.id)}">${esc(t.name)} (${esc(t.tag)})</option>`).join("");
-  oppSel.value = "1234"; // Team Liquid, the demo series
+  oppSel.value = "47363"; // Team Liquid (GRID team id), the demo series
 
   series = F.createSeries({ format: "BO5", blueTeam: BLUE_TEAM, redTeam: oppSel.value });
   prevWinRate = null;

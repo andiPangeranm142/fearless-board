@@ -1,4 +1,4 @@
-# FEARLESS BOARD — C9 LoL Draft Command Center
+# FEARLESS BOARD - C9 LoL Draft Command Center
 
 A Fearless Draft-ready League of Legends draft console. It simulates full
 pick/ban phases across a best-of series, predicts opponent picks from 1,741
@@ -10,32 +10,32 @@ Legends)**. This is the second entry by the same author; the first entry
 
 ## Features
 
-1. **Fearless Draft Simulator** — Interactive BO3/BO5 draft board. The
+1. **Fearless Draft Simulator** - Interactive BO3/BO5 draft board. The
    champion pool shrinks automatically between games under Fearless rules:
    champions already picked are locked for the rest of the series. Includes
    per-player pool status, undo/redo, and save/load of draft scenarios.
-2. **Opponent Draft DNA** — A draft fingerprint per opposing team: most
+2. **Opponent Draft DNA** - A draft fingerprint per opposing team: most
    frequent picks and bans per game number, side (blue/red), and patch;
    comfort picks per player; first-pick vs counter-pick tendencies.
-3. **Live Draft Winrate Impact** — A calibrated model (logistic regression
+3. **Live Draft Winrate Impact** - A calibrated model (logistic regression
    over draft features, patch, and historical team strength, trained on 1,741
    games and validated out-of-sample) that shows the predicted win-rate shift
    every time a pick or ban is added, with honest calibration disclosure
    (accuracy and intervals), not magic numbers.
-4. **How to Win Cards** — Data-driven counter-strategy recommendations in
+4. **How to Win Cards** - Data-driven counter-strategy recommendations in
    the format the organizers themselves exampled, e.g. "Ban Sejuani in Game 1:
    the opponent picks it 70% of the time; their Fearless Game 2 win rate drops
    about 15%."
-5. **Macro Context** — Jungle pathing heatmaps (first clear routes) and
+5. **Macro Context** - Jungle pathing heatmaps (first clear routes) and
    early-game objective setups of the opponent, as supporting context for
    draft insight.
-6. **Draft Prep Sheet** — A one-page export: priority ban/pick plan, opponent
+6. **Draft Prep Sheet** - A one-page export: priority ban/pick plan, opponent
    DNA, and macro notes.
 
 ## Demo
 
 The live demo is a static site in `docs/` (GitHub Pages). It follows one
-real BO5 series: "C9 vs TL, Game 3 — the pool has already shrunk, here is the
+real BO5 series: "C9 vs TL, Game 3 - the pool has already shrunk, here is the
 best pick."
 
 ### Run the demo locally
@@ -77,12 +77,12 @@ data terms.
 
 ## Tooling
 
-- **Junie CLI (AI Coding Agent)** — two independent code reviews of the
+- **Junie CLI (AI Coding Agent)** - two independent code reviews of the
   finished build (pipeline + frontend, 8 Dec 2026): 40 findings, 9 High,
   with safe fixes applied and reproduction tests. Reports in
   `.junie/reviews/`. Junie reviewed the build; it did not write the
   pipeline, the model, or the app.
-- **JetBrains IDE project structure** — the repo is a structured
+- **JetBrains IDE project structure** - the repo is a structured
   PyCharm/WebStorm project (`.idea/` run configurations for aggregate
   build, model training, pytest, and demo server). JetBrains Air was not
   used in this build.

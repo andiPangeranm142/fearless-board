@@ -1,4 +1,4 @@
-# Junie Guidelines — FEARLESS BOARD
+# Junie Guidelines - FEARLESS BOARD
 
 FEARLESS BOARD is the Cloud9 x JetBrains Hackathon 2026 entry for Category 2
 (League of Legends): a Fearless Draft-ready LoL draft console.
@@ -25,13 +25,13 @@ FEARLESS BOARD is the Cloud9 x JetBrains Hackathon 2026 entry for Category 2
 
 ## Repository layout
 
-- `docs/` — static demo site (GitHub Pages): `data/` aggregates, `js/` app,
+- `docs/` - static demo site (GitHub Pages): `data/` aggregates, `js/` app,
   `css/` styles.
-- `pipeline/` — Python pipeline: aggregates, model training, validation.
-- `tests/` — tests for the Fearless engine and the model.
-- `video/` — demo video notes and script only, no large media files.
-- `METHODOLOGY.md` — data, aggregates, model, Fearless rules, validation.
-- `AI_SHOWCASE.md` — Best AI-Powered Workflow Story (bonus prize).
+- `pipeline/` - Python pipeline: aggregates, model training, validation.
+- `tests/` - tests for the Fearless engine and the model.
+- `video/` - demo video notes and script only, no large media files.
+- `METHODOLOGY.md` - data, aggregates, model, Fearless rules, validation.
+- `AI_SHOWCASE.md` - Best AI-Powered Workflow Story (bonus prize).
 
 ## Tooling
 

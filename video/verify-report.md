@@ -1,4 +1,4 @@
-# FEARLESS BOARD demo video — verification report (v3, final)
+# FEARLESS BOARD demo video - verification report (v3, final)
 
 Date: 8 Dec 2026. Recorder + assembler: forza (worker). Live demo:
 https://andipangeranm142.github.io/fearless-board/ (rebuild commit ee4d242;

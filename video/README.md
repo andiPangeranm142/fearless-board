@@ -1,4 +1,4 @@
-# Video — Demo Video Notes and Script
+# Video - Demo Video Notes and Script
 
 This folder holds notes and the script for the FEARLESS BOARD demo video.
 No large media files are committed here; the rendered video is hosted
@@ -8,7 +8,7 @@ elsewhere (e.g. unlisted YouTube) and linked from the submission.
 
 - Length target: 60-90 seconds.
 - Language: English text and narration (voice clone of the author).
-- Style: product-launch quality — cinematic opening, creative transitions,
+- Style: product-launch quality - cinematic opening, creative transitions,
   motion graphics, kinetic typography, sound design, storytelling.
 - The video shows the real product running, not static mockups.
 
@@ -18,7 +18,7 @@ elsewhere (e.g. unlisted YouTube) and linked from the submission.
    champion for the whole series."
 2. **Problem (5-15s):** Coaches juggle spreadsheets while the pool shrinks
    game by game.
-3. **Simulator (15-40s):** Live BO5 walkthrough — "C9 vs TL, Game 3. The
+3. **Simulator (15-40s):** Live BO5 walkthrough - "C9 vs TL, Game 3. The
    pool has already shrunk. Here is the best pick." Show the board, the
    shrinking pool, and the win-rate panel updating live.
 4. **Opponent DNA (40-55s):** "They ban this 70% of the time in Game 1.

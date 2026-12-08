@@ -1,0 +1,14 @@
+/data/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+.env*
+node_modules/
+__pycache__/
+.junie/cache
+*.pyc
+.venv/
+venv/
+.DS_Store

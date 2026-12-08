@@ -269,7 +269,8 @@ function renderHowToWin() {
     + `<span>Rate <strong class="num">${F.fmtPct(c.rate)}</strong></span>`
     + `<span>Win-rate shift <strong class="num">${c.delta_winrate > 0 ? "+" : ""}${(c.delta_winrate * 100).toFixed(0)} pts</strong></span>`
     + `<span>95% interval <strong class="num">${c.interval ? `${(c.interval[0] * 100).toFixed(0)} to ${(c.interval[1] * 100).toFixed(0)} pts` : "n/a"}</strong></span></div>`
-    + `<p class="htw-evidence">${esc(c.evidence || "")}</p></li>`).join("")
+    + (F.formatEvidence(c) ? `<p class="htw-evidence">${esc(F.formatEvidence(c))}</p>` : "")
+    + `</li>`).join("")
     || `<li>No How to Win cards for this opponent yet.</li>`;
 }
 

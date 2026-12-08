@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import {
   DRAFT_STEPS, createSeries, currentStep, gameComplete, applyAction,
   nextGame, recordWinner, canUse, snapshot, restore,
-  predictWinRate, winRateForSeries, sigmoid,
+  predictWinRate, winRateForSeries, sigmoid, formatEvidence,
 } from "../docs/js/fearless.js";
 
 const CHAMPS = Array.from({ length: 40 }, (_, i) => `champ-${i}`);
@@ -152,4 +152,20 @@ test("winRateForSeries follows the draft as it is played", () => {
   const afterPick = winRateForSeries(model, s, null);
   assert.equal(afterPick.bluePicks, 1);
   assert.ok(afterPick.blue > before.blue);
+});
+
+test("formatEvidence: structured evidence objects render as counts, never [object Object]", () => {
+  const deny = formatEvidence({
+    n: 23, evidence: { n_denied: 11, wins_denied: 7, n_available: 12, wins_available: 5, rate_available: 0.42 },
+  });
+  assert.equal(deny, "Evidence: denied 7/11 won; open 5/12 won.");
+  const gameNo = formatEvidence({
+    n: 5, evidence: { wins: 4, game1_rate: 0.267, game1_n: 15 },
+  });
+  assert.equal(gameNo, "Evidence: 4 wins in 5 later games; Game 1 rate 26.7% (n=15).");
+  assert.equal(formatEvidence({ evidence: "Within-Fearless comparison, n=23." }),
+    "Within-Fearless comparison, n=23.");
+  assert.equal(formatEvidence({}), "");
+  assert.equal(formatEvidence({ evidence: { unknown_shape: 1 } }), "");
+  assert.ok(!deny.includes("[object Object]") && !gameNo.includes("[object Object]"));
 });

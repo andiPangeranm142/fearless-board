@@ -170,3 +170,21 @@ export function winRateForSeries(model, series, teamStrength = null) {
 export function fmtPct(x) {
   return `${(x * 100).toFixed(1)}%`;
 }
+
+// How-to-Win evidence arrives as a string in fixtures and as a structured
+// object in the real aggregates. Format it as a short factual line; never
+// let an object leak into the page as "[object Object]".
+export function formatEvidence(card) {
+  const ev = card?.evidence;
+  if (!ev) return "";
+  if (typeof ev === "string") return ev;
+  if (typeof ev === "object") {
+    if (ev.n_denied !== undefined) {
+      return `Evidence: denied ${ev.wins_denied}/${ev.n_denied} won; open ${ev.wins_available}/${ev.n_available} won.`;
+    }
+    if (ev.game1_n !== undefined) {
+      return `Evidence: ${ev.wins} wins in ${card.n} later games; Game 1 rate ${fmtPct(ev.game1_rate)} (n=${ev.game1_n}).`;
+    }
+  }
+  return "";
+}

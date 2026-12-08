@@ -1,0 +1,930 @@
+{
+ "data_version": "fixture-1",
+ "fixture": true,
+ "cards": [
+  {
+   "opponent_team_id": "1234",
+   "game": 1,
+   "title": "Ban Xin-Zhao in Game 1",
+   "body": "TL picks Xin-Zhao in 72% of Game 1 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 21,
+   "rate": 0.72,
+   "delta_winrate": -0.15,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 1 vs later games, n=26."
+  },
+  {
+   "opponent_team_id": "1234",
+   "game": 1,
+   "title": "Take the early drake line in Game 1",
+   "body": "TL secures the first drake in under half of their Game 1 games. Contest the first drake; their setup arrives late.",
+   "n": 33,
+   "rate": 0.42,
+   "delta_winrate": 0.09,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "1234",
+   "game": 2,
+   "title": "Ban Rumble in Game 2",
+   "body": "TL picks Rumble in 72% of Game 2 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 16,
+   "rate": 0.72,
+   "delta_winrate": -0.15,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 2 vs later games, n=23."
+  },
+  {
+   "opponent_team_id": "1234",
+   "game": 2,
+   "title": "Take the early drake line in Game 2",
+   "body": "TL secures the first drake in under half of their Game 2 games. Contest the first drake; their setup arrives late.",
+   "n": 19,
+   "rate": 0.43,
+   "delta_winrate": 0.12,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "1234",
+   "game": 3,
+   "title": "Ban Sejuani in Game 3",
+   "body": "TL picks Sejuani in 72% of Game 3 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 24,
+   "rate": 0.72,
+   "delta_winrate": -0.12,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 3 vs later games, n=18."
+  },
+  {
+   "opponent_team_id": "1234",
+   "game": 3,
+   "title": "Take the early drake line in Game 3",
+   "body": "TL secures the first drake in under half of their Game 3 games. Contest the first drake; their setup arrives late.",
+   "n": 20,
+   "rate": 0.35,
+   "delta_winrate": 0.09,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "5678",
+   "game": 1,
+   "title": "Ban Xin-Zhao in Game 1",
+   "body": "T1 picks Xin-Zhao in 59% of Game 1 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 22,
+   "rate": 0.59,
+   "delta_winrate": -0.18,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 1 vs later games, n=27."
+  },
+  {
+   "opponent_team_id": "5678",
+   "game": 1,
+   "title": "Take the early drake line in Game 1",
+   "body": "T1 secures the first drake in under half of their Game 1 games. Contest the first drake; their setup arrives late.",
+   "n": 30,
+   "rate": 0.46,
+   "delta_winrate": 0.06,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "5678",
+   "game": 2,
+   "title": "Ban Kalista in Game 2",
+   "body": "T1 picks Kalista in 64% of Game 2 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 18,
+   "rate": 0.64,
+   "delta_winrate": -0.13,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 2 vs later games, n=20."
+  },
+  {
+   "opponent_team_id": "5678",
+   "game": 2,
+   "title": "Take the early drake line in Game 2",
+   "body": "T1 secures the first drake in under half of their Game 2 games. Contest the first drake; their setup arrives late.",
+   "n": 32,
+   "rate": 0.41,
+   "delta_winrate": 0.1,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "5678",
+   "game": 3,
+   "title": "Ban Kalista in Game 3",
+   "body": "T1 picks Kalista in 76% of Game 3 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 22,
+   "rate": 0.76,
+   "delta_winrate": -0.08,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 3 vs later games, n=17."
+  },
+  {
+   "opponent_team_id": "5678",
+   "game": 3,
+   "title": "Take the early drake line in Game 3",
+   "body": "T1 secures the first drake in under half of their Game 3 games. Contest the first drake; their setup arrives late.",
+   "n": 23,
+   "rate": 0.39,
+   "delta_winrate": 0.11,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "9012",
+   "game": 1,
+   "title": "Ban Kalista in Game 1",
+   "body": "GEN picks Kalista in 65% of Game 1 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 15,
+   "rate": 0.65,
+   "delta_winrate": -0.11,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 1 vs later games, n=22."
+  },
+  {
+   "opponent_team_id": "9012",
+   "game": 1,
+   "title": "Take the early drake line in Game 1",
+   "body": "GEN secures the first drake in under half of their Game 1 games. Contest the first drake; their setup arrives late.",
+   "n": 31,
+   "rate": 0.38,
+   "delta_winrate": 0.1,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "9012",
+   "game": 2,
+   "title": "Ban Azir in Game 2",
+   "body": "GEN picks Azir in 70% of Game 2 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 29,
+   "rate": 0.7,
+   "delta_winrate": -0.17,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 2 vs later games, n=19."
+  },
+  {
+   "opponent_team_id": "9012",
+   "game": 2,
+   "title": "Take the early drake line in Game 2",
+   "body": "GEN secures the first drake in under half of their Game 2 games. Contest the first drake; their setup arrives late.",
+   "n": 29,
+   "rate": 0.46,
+   "delta_winrate": 0.06,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "9012",
+   "game": 3,
+   "title": "Ban Rumble in Game 3",
+   "body": "GEN picks Rumble in 57% of Game 3 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 23,
+   "rate": 0.58,
+   "delta_winrate": -0.15,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 3 vs later games, n=25."
+  },
+  {
+   "opponent_team_id": "9012",
+   "game": 3,
+   "title": "Take the early drake line in Game 3",
+   "body": "GEN secures the first drake in under half of their Game 3 games. Contest the first drake; their setup arrives late.",
+   "n": 32,
+   "rate": 0.48,
+   "delta_winrate": 0.06,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "3456",
+   "game": 1,
+   "title": "Ban Kalista in Game 1",
+   "body": "G2 picks Kalista in 59% of Game 1 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 28,
+   "rate": 0.59,
+   "delta_winrate": -0.16,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 1 vs later games, n=19."
+  },
+  {
+   "opponent_team_id": "3456",
+   "game": 1,
+   "title": "Take the early drake line in Game 1",
+   "body": "G2 secures the first drake in under half of their Game 1 games. Contest the first drake; their setup arrives late.",
+   "n": 15,
+   "rate": 0.38,
+   "delta_winrate": 0.1,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "3456",
+   "game": 2,
+   "title": "Ban Kalista in Game 2",
+   "body": "G2 picks Kalista in 69% of Game 2 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 16,
+   "rate": 0.69,
+   "delta_winrate": -0.12,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 2 vs later games, n=28."
+  },
+  {
+   "opponent_team_id": "3456",
+   "game": 2,
+   "title": "Take the early drake line in Game 2",
+   "body": "G2 secures the first drake in under half of their Game 2 games. Contest the first drake; their setup arrives late.",
+   "n": 31,
+   "rate": 0.36,
+   "delta_winrate": 0.09,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "3456",
+   "game": 3,
+   "title": "Ban Kalista in Game 3",
+   "body": "G2 picks Kalista in 60% of Game 3 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 28,
+   "rate": 0.6,
+   "delta_winrate": -0.16,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 3 vs later games, n=17."
+  },
+  {
+   "opponent_team_id": "3456",
+   "game": 3,
+   "title": "Take the early drake line in Game 3",
+   "body": "G2 secures the first drake in under half of their Game 3 games. Contest the first drake; their setup arrives late.",
+   "n": 18,
+   "rate": 0.44,
+   "delta_winrate": 0.09,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "7890",
+   "game": 1,
+   "title": "Ban Kalista in Game 1",
+   "body": "FNC picks Kalista in 60% of Game 1 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 16,
+   "rate": 0.6,
+   "delta_winrate": -0.13,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 1 vs later games, n=25."
+  },
+  {
+   "opponent_team_id": "7890",
+   "game": 1,
+   "title": "Take the early drake line in Game 1",
+   "body": "FNC secures the first drake in under half of their Game 1 games. Contest the first drake; their setup arrives late.",
+   "n": 21,
+   "rate": 0.39,
+   "delta_winrate": 0.12,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "7890",
+   "game": 2,
+   "title": "Ban Azir in Game 2",
+   "body": "FNC picks Azir in 62% of Game 2 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 28,
+   "rate": 0.62,
+   "delta_winrate": -0.08,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 2 vs later games, n=27."
+  },
+  {
+   "opponent_team_id": "7890",
+   "game": 2,
+   "title": "Take the early drake line in Game 2",
+   "body": "FNC secures the first drake in under half of their Game 2 games. Contest the first drake; their setup arrives late.",
+   "n": 29,
+   "rate": 0.39,
+   "delta_winrate": 0.1,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "7890",
+   "game": 3,
+   "title": "Ban Rumble in Game 3",
+   "body": "FNC picks Rumble in 55% of Game 3 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 20,
+   "rate": 0.55,
+   "delta_winrate": -0.11,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 3 vs later games, n=21."
+  },
+  {
+   "opponent_team_id": "7890",
+   "game": 3,
+   "title": "Take the early drake line in Game 3",
+   "body": "FNC secures the first drake in under half of their Game 3 games. Contest the first drake; their setup arrives late.",
+   "n": 21,
+   "rate": 0.47,
+   "delta_winrate": 0.09,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "2468",
+   "game": 1,
+   "title": "Ban Sejuani in Game 1",
+   "body": "KOI picks Sejuani in 56% of Game 1 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 25,
+   "rate": 0.56,
+   "delta_winrate": -0.17,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 1 vs later games, n=27."
+  },
+  {
+   "opponent_team_id": "2468",
+   "game": 1,
+   "title": "Take the early drake line in Game 1",
+   "body": "KOI secures the first drake in under half of their Game 1 games. Contest the first drake; their setup arrives late.",
+   "n": 20,
+   "rate": 0.45,
+   "delta_winrate": 0.11,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "2468",
+   "game": 2,
+   "title": "Ban Xin-Zhao in Game 2",
+   "body": "KOI picks Xin-Zhao in 64% of Game 2 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 17,
+   "rate": 0.64,
+   "delta_winrate": -0.12,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 2 vs later games, n=24."
+  },
+  {
+   "opponent_team_id": "2468",
+   "game": 2,
+   "title": "Take the early drake line in Game 2",
+   "body": "KOI secures the first drake in under half of their Game 2 games. Contest the first drake; their setup arrives late.",
+   "n": 33,
+   "rate": 0.38,
+   "delta_winrate": 0.11,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "2468",
+   "game": 3,
+   "title": "Ban Sejuani in Game 3",
+   "body": "KOI picks Sejuani in 60% of Game 3 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 20,
+   "rate": 0.6,
+   "delta_winrate": -0.17,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 3 vs later games, n=24."
+  },
+  {
+   "opponent_team_id": "2468",
+   "game": 3,
+   "title": "Take the early drake line in Game 3",
+   "body": "KOI secures the first drake in under half of their Game 3 games. Contest the first drake; their setup arrives late.",
+   "n": 18,
+   "rate": 0.44,
+   "delta_winrate": 0.09,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "1357",
+   "game": 1,
+   "title": "Ban Xin-Zhao in Game 1",
+   "body": "DRX picks Xin-Zhao in 60% of Game 1 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 16,
+   "rate": 0.6,
+   "delta_winrate": -0.11,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 1 vs later games, n=22."
+  },
+  {
+   "opponent_team_id": "1357",
+   "game": 1,
+   "title": "Take the early drake line in Game 1",
+   "body": "DRX secures the first drake in under half of their Game 1 games. Contest the first drake; their setup arrives late.",
+   "n": 15,
+   "rate": 0.43,
+   "delta_winrate": 0.09,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "1357",
+   "game": 2,
+   "title": "Ban Kalista in Game 2",
+   "body": "DRX picks Kalista in 56% of Game 2 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 27,
+   "rate": 0.57,
+   "delta_winrate": -0.16,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 2 vs later games, n=26."
+  },
+  {
+   "opponent_team_id": "1357",
+   "game": 2,
+   "title": "Take the early drake line in Game 2",
+   "body": "DRX secures the first drake in under half of their Game 2 games. Contest the first drake; their setup arrives late.",
+   "n": 24,
+   "rate": 0.46,
+   "delta_winrate": 0.09,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "1357",
+   "game": 3,
+   "title": "Ban Kalista in Game 3",
+   "body": "DRX picks Kalista in 65% of Game 3 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 14,
+   "rate": 0.65,
+   "delta_winrate": -0.09,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 3 vs later games, n=22."
+  },
+  {
+   "opponent_team_id": "1357",
+   "game": 3,
+   "title": "Take the early drake line in Game 3",
+   "body": "DRX secures the first drake in under half of their Game 3 games. Contest the first drake; their setup arrives late.",
+   "n": 23,
+   "rate": 0.47,
+   "delta_winrate": 0.05,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "1122",
+   "game": 1,
+   "title": "Ban Rumble in Game 1",
+   "body": "KT picks Rumble in 57% of Game 1 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 26,
+   "rate": 0.58,
+   "delta_winrate": -0.14,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 1 vs later games, n=17."
+  },
+  {
+   "opponent_team_id": "1122",
+   "game": 1,
+   "title": "Take the early drake line in Game 1",
+   "body": "KT secures the first drake in under half of their Game 1 games. Contest the first drake; their setup arrives late.",
+   "n": 30,
+   "rate": 0.45,
+   "delta_winrate": 0.07,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "1122",
+   "game": 2,
+   "title": "Ban Sejuani in Game 2",
+   "body": "KT picks Sejuani in 56% of Game 2 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 23,
+   "rate": 0.57,
+   "delta_winrate": -0.16,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 2 vs later games, n=27."
+  },
+  {
+   "opponent_team_id": "1122",
+   "game": 2,
+   "title": "Take the early drake line in Game 2",
+   "body": "KT secures the first drake in under half of their Game 2 games. Contest the first drake; their setup arrives late.",
+   "n": 28,
+   "rate": 0.4,
+   "delta_winrate": 0.09,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "1122",
+   "game": 3,
+   "title": "Ban Rumble in Game 3",
+   "body": "KT picks Rumble in 74% of Game 3 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 20,
+   "rate": 0.74,
+   "delta_winrate": -0.09,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 3 vs later games, n=28."
+  },
+  {
+   "opponent_team_id": "1122",
+   "game": 3,
+   "title": "Take the early drake line in Game 3",
+   "body": "KT secures the first drake in under half of their Game 3 games. Contest the first drake; their setup arrives late.",
+   "n": 25,
+   "rate": 0.4,
+   "delta_winrate": 0.11,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "3344",
+   "game": 1,
+   "title": "Ban Rumble in Game 1",
+   "body": "HLE picks Rumble in 56% of Game 1 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 15,
+   "rate": 0.57,
+   "delta_winrate": -0.11,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 1 vs later games, n=27."
+  },
+  {
+   "opponent_team_id": "3344",
+   "game": 1,
+   "title": "Take the early drake line in Game 1",
+   "body": "HLE secures the first drake in under half of their Game 1 games. Contest the first drake; their setup arrives late.",
+   "n": 22,
+   "rate": 0.43,
+   "delta_winrate": 0.07,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "3344",
+   "game": 2,
+   "title": "Ban Azir in Game 2",
+   "body": "HLE picks Azir in 70% of Game 2 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 15,
+   "rate": 0.7,
+   "delta_winrate": -0.08,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 2 vs later games, n=27."
+  },
+  {
+   "opponent_team_id": "3344",
+   "game": 2,
+   "title": "Take the early drake line in Game 2",
+   "body": "HLE secures the first drake in under half of their Game 2 games. Contest the first drake; their setup arrives late.",
+   "n": 32,
+   "rate": 0.43,
+   "delta_winrate": 0.09,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "3344",
+   "game": 3,
+   "title": "Ban Kalista in Game 3",
+   "body": "HLE picks Kalista in 67% of Game 3 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 24,
+   "rate": 0.67,
+   "delta_winrate": -0.18,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 3 vs later games, n=15."
+  },
+  {
+   "opponent_team_id": "3344",
+   "game": 3,
+   "title": "Take the early drake line in Game 3",
+   "body": "HLE secures the first drake in under half of their Game 3 games. Contest the first drake; their setup arrives late.",
+   "n": 33,
+   "rate": 0.46,
+   "delta_winrate": 0.09,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "5566",
+   "game": 1,
+   "title": "Ban Sejuani in Game 1",
+   "body": "FLY picks Sejuani in 68% of Game 1 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 15,
+   "rate": 0.68,
+   "delta_winrate": -0.08,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 1 vs later games, n=19."
+  },
+  {
+   "opponent_team_id": "5566",
+   "game": 1,
+   "title": "Take the early drake line in Game 1",
+   "body": "FLY secures the first drake in under half of their Game 1 games. Contest the first drake; their setup arrives late.",
+   "n": 26,
+   "rate": 0.43,
+   "delta_winrate": 0.1,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "5566",
+   "game": 2,
+   "title": "Ban Kalista in Game 2",
+   "body": "FLY picks Kalista in 65% of Game 2 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 24,
+   "rate": 0.65,
+   "delta_winrate": -0.11,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 2 vs later games, n=13."
+  },
+  {
+   "opponent_team_id": "5566",
+   "game": 2,
+   "title": "Take the early drake line in Game 2",
+   "body": "FLY secures the first drake in under half of their Game 2 games. Contest the first drake; their setup arrives late.",
+   "n": 26,
+   "rate": 0.43,
+   "delta_winrate": 0.08,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "5566",
+   "game": 3,
+   "title": "Ban Azir in Game 3",
+   "body": "FLY picks Azir in 68% of Game 3 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 28,
+   "rate": 0.68,
+   "delta_winrate": -0.18,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 3 vs later games, n=24."
+  },
+  {
+   "opponent_team_id": "5566",
+   "game": 3,
+   "title": "Take the early drake line in Game 3",
+   "body": "FLY secures the first drake in under half of their Game 3 games. Contest the first drake; their setup arrives late.",
+   "n": 35,
+   "rate": 0.45,
+   "delta_winrate": 0.08,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "7788",
+   "game": 1,
+   "title": "Ban Sejuani in Game 1",
+   "body": "SR picks Sejuani in 60% of Game 1 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 17,
+   "rate": 0.6,
+   "delta_winrate": -0.18,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 1 vs later games, n=22."
+  },
+  {
+   "opponent_team_id": "7788",
+   "game": 1,
+   "title": "Take the early drake line in Game 1",
+   "body": "SR secures the first drake in under half of their Game 1 games. Contest the first drake; their setup arrives late.",
+   "n": 18,
+   "rate": 0.39,
+   "delta_winrate": 0.08,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "7788",
+   "game": 2,
+   "title": "Ban Sejuani in Game 2",
+   "body": "SR picks Sejuani in 72% of Game 2 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 20,
+   "rate": 0.72,
+   "delta_winrate": -0.14,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 2 vs later games, n=23."
+  },
+  {
+   "opponent_team_id": "7788",
+   "game": 2,
+   "title": "Take the early drake line in Game 2",
+   "body": "SR secures the first drake in under half of their Game 2 games. Contest the first drake; their setup arrives late.",
+   "n": 26,
+   "rate": 0.48,
+   "delta_winrate": 0.07,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  },
+  {
+   "opponent_team_id": "7788",
+   "game": 3,
+   "title": "Ban Azir in Game 3",
+   "body": "SR picks Azir in 73% of Game 3 drafts. Banning it forces them off their comfort line and into a pool they win less with.",
+   "n": 22,
+   "rate": 0.73,
+   "delta_winrate": -0.13,
+   "interval": [
+    -0.24,
+    -0.06
+   ],
+   "evidence": "Within-Fearless comparison, Game 3 vs later games, n=20."
+  },
+  {
+   "opponent_team_id": "7788",
+   "game": 3,
+   "title": "Take the early drake line in Game 3",
+   "body": "SR secures the first drake in under half of their Game 3 games. Contest the first drake; their setup arrives late.",
+   "n": 20,
+   "rate": 0.38,
+   "delta_winrate": 0.1,
+   "interval": [
+    0.01,
+    0.18
+   ],
+   "evidence": "First-drake secure rate vs league median 0.52."
+  }
+ ]
+}

@@ -1,0 +1,4326 @@
+{
+ "data_version": "fixture-1",
+ "fixture": true,
+ "rows": [
+  {
+   "game_id": "fixture-g0000",
+   "patch": "16.11",
+   "game_number": 1,
+   "blue_team": "2468",
+   "red_team": "1357",
+   "blue_picks": [
+    "ziggs",
+    "jayce",
+    "ashe",
+    "senna",
+    "azir"
+   ],
+   "red_picks": [
+    "maokai",
+    "corki",
+    "nautilus",
+    "lucian",
+    "xin-zhao"
+   ],
+   "blue_bans": [
+    "viktor",
+    "kalista",
+    "gwen",
+    "nocturne",
+    "ambessa"
+   ],
+   "red_bans": [
+    "jax",
+    "sejuani",
+    "ksante",
+    "yone",
+    "darius"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0001",
+   "patch": "16.2",
+   "game_number": 4,
+   "blue_team": "7890",
+   "red_team": "3344",
+   "blue_picks": [
+    "jayce",
+    "viktor",
+    "ambessa",
+    "nautilus",
+    "orianna"
+   ],
+   "red_picks": [
+    "miss-fortune",
+    "talon",
+    "ashe",
+    "bard",
+    "maokai"
+   ],
+   "blue_bans": [
+    "sejuani",
+    "ksante",
+    "xin-zhao",
+    "azir",
+    "ziggs"
+   ],
+   "red_bans": [
+    "corki",
+    "hecarim",
+    "jinx",
+    "kalista",
+    "thresh"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0002",
+   "patch": "15.6",
+   "game_number": 4,
+   "blue_team": "7788",
+   "red_team": "3344",
+   "blue_picks": [
+    "gwen",
+    "ezreal",
+    "skarner",
+    "ziggs",
+    "renekton"
+   ],
+   "red_picks": [
+    "rammus",
+    "talon",
+    "thresh",
+    "jayce",
+    "orianna"
+   ],
+   "blue_bans": [
+    "sejuani",
+    "yone",
+    "lucian",
+    "singed",
+    "jinx"
+   ],
+   "red_bans": [
+    "ambessa",
+    "kaisa",
+    "aurora",
+    "maokai",
+    "viktor"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0003",
+   "patch": "16.3",
+   "game_number": 1,
+   "blue_team": "3456",
+   "red_team": "9012",
+   "blue_picks": [
+    "kalista",
+    "leona",
+    "aurora",
+    "maokai",
+    "ziggs"
+   ],
+   "red_picks": [
+    "azir",
+    "ashe",
+    "gwen",
+    "orianna",
+    "yone"
+   ],
+   "blue_bans": [
+    "varus",
+    "ezreal",
+    "jinx",
+    "corki",
+    "hecarim"
+   ],
+   "red_bans": [
+    "nocturne",
+    "kaisa",
+    "singed",
+    "rammus",
+    "sejuani"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0004",
+   "patch": "16.9",
+   "game_number": 2,
+   "blue_team": "1234",
+   "red_team": "1122",
+   "blue_picks": [
+    "rumble",
+    "azir",
+    "renekton",
+    "singed",
+    "jax"
+   ],
+   "red_picks": [
+    "orianna",
+    "ashe",
+    "corki",
+    "xin-zhao",
+    "ziggs"
+   ],
+   "blue_bans": [
+    "yone",
+    "jinx",
+    "nocturne",
+    "viktor",
+    "kalista"
+   ],
+   "red_bans": [
+    "syndra",
+    "bard",
+    "rammus",
+    "darius",
+    "ksante"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0005",
+   "patch": "15.8",
+   "game_number": 2,
+   "blue_team": "1357",
+   "red_team": "7890",
+   "blue_picks": [
+    "viktor",
+    "orianna",
+    "aurora",
+    "leona",
+    "rumble"
+   ],
+   "red_picks": [
+    "yone",
+    "ashe",
+    "talon",
+    "sejuani",
+    "nocturne"
+   ],
+   "blue_bans": [
+    "jinx",
+    "ambessa",
+    "ksante",
+    "corki",
+    "renekton"
+   ],
+   "red_bans": [
+    "lucian",
+    "xin-zhao",
+    "syndra",
+    "varus",
+    "miss-fortune"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0006",
+   "patch": "15.1",
+   "game_number": 1,
+   "blue_team": "47351",
+   "red_team": "2468",
+   "blue_picks": [
+    "maokai",
+    "jayce",
+    "thresh",
+    "corki",
+    "senna"
+   ],
+   "red_picks": [
+    "yone",
+    "darius",
+    "jax",
+    "vi",
+    "azir"
+   ],
+   "blue_bans": [
+    "singed",
+    "xin-zhao",
+    "rumble",
+    "jinx",
+    "varus"
+   ],
+   "red_bans": [
+    "nocturne",
+    "miss-fortune",
+    "rell",
+    "ziggs",
+    "ksante"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0007",
+   "patch": "15.9",
+   "game_number": 1,
+   "blue_team": "1234",
+   "red_team": "9012",
+   "blue_picks": [
+    "rell",
+    "azir",
+    "ashe",
+    "ksante",
+    "leona"
+   ],
+   "red_picks": [
+    "kalista",
+    "ezreal",
+    "vi",
+    "bard",
+    "viktor"
+   ],
+   "blue_bans": [
+    "syndra",
+    "ziggs",
+    "rammus",
+    "thresh",
+    "miss-fortune"
+   ],
+   "red_bans": [
+    "jinx",
+    "jayce",
+    "renekton",
+    "talon",
+    "hecarim"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0008",
+   "patch": "16.10",
+   "game_number": 5,
+   "blue_team": "1357",
+   "red_team": "1234",
+   "blue_picks": [
+    "kaisa",
+    "miss-fortune",
+    "xin-zhao",
+    "rammus",
+    "singed"
+   ],
+   "red_picks": [
+    "kalista",
+    "maokai",
+    "varus",
+    "skarner",
+    "ambessa"
+   ],
+   "blue_bans": [
+    "renekton",
+    "thresh",
+    "ashe",
+    "ezreal",
+    "corki"
+   ],
+   "red_bans": [
+    "leona",
+    "hecarim",
+    "aurora",
+    "nocturne",
+    "senna"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0009",
+   "patch": "16.3",
+   "game_number": 5,
+   "blue_team": "7788",
+   "red_team": "9012",
+   "blue_picks": [
+    "varus",
+    "ksante",
+    "lucian",
+    "kaisa",
+    "singed"
+   ],
+   "red_picks": [
+    "sejuani",
+    "rammus",
+    "rell",
+    "hecarim",
+    "maokai"
+   ],
+   "blue_bans": [
+    "ezreal",
+    "jayce",
+    "xin-zhao",
+    "nautilus",
+    "nocturne"
+   ],
+   "red_bans": [
+    "orianna",
+    "talon",
+    "ambessa",
+    "thresh",
+    "jinx"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0010",
+   "patch": "16.1",
+   "game_number": 3,
+   "blue_team": "7788",
+   "red_team": "3344",
+   "blue_picks": [
+    "ashe",
+    "rumble",
+    "nocturne",
+    "yone",
+    "ambessa"
+   ],
+   "red_picks": [
+    "ziggs",
+    "vi",
+    "ksante",
+    "azir",
+    "leona"
+   ],
+   "blue_bans": [
+    "aurora",
+    "hecarim",
+    "kalista",
+    "miss-fortune",
+    "viktor"
+   ],
+   "red_bans": [
+    "rammus",
+    "jayce",
+    "maokai",
+    "ezreal",
+    "varus"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0011",
+   "patch": "15.15",
+   "game_number": 2,
+   "blue_team": "2468",
+   "red_team": "1122",
+   "blue_picks": [
+    "aurora",
+    "kaisa",
+    "ezreal",
+    "senna",
+    "darius"
+   ],
+   "red_picks": [
+    "jax",
+    "rumble",
+    "kalista",
+    "singed",
+    "varus"
+   ],
+   "blue_bans": [
+    "viktor",
+    "rammus",
+    "corki",
+    "nocturne",
+    "orianna"
+   ],
+   "red_bans": [
+    "miss-fortune",
+    "syndra",
+    "gwen",
+    "bard",
+    "jinx"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0012",
+   "patch": "15.14",
+   "game_number": 2,
+   "blue_team": "7788",
+   "red_team": "1357",
+   "blue_picks": [
+    "xin-zhao",
+    "azir",
+    "vi",
+    "rell",
+    "corki"
+   ],
+   "red_picks": [
+    "jayce",
+    "aurora",
+    "miss-fortune",
+    "viktor",
+    "kalista"
+   ],
+   "blue_bans": [
+    "nautilus",
+    "darius",
+    "gwen",
+    "syndra",
+    "nocturne"
+   ],
+   "red_bans": [
+    "leona",
+    "ashe",
+    "rammus",
+    "skarner",
+    "talon"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0013",
+   "patch": "16.16",
+   "game_number": 4,
+   "blue_team": "2468",
+   "red_team": "5678",
+   "blue_picks": [
+    "kalista",
+    "nautilus",
+    "miss-fortune",
+    "lucian",
+    "ambessa"
+   ],
+   "red_picks": [
+    "jax",
+    "jinx",
+    "jayce",
+    "kaisa",
+    "maokai"
+   ],
+   "blue_bans": [
+    "ezreal",
+    "rell",
+    "ashe",
+    "skarner",
+    "ziggs"
+   ],
+   "red_bans": [
+    "rammus",
+    "singed",
+    "thresh",
+    "vi",
+    "bard"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0014",
+   "patch": "15.7",
+   "game_number": 2,
+   "blue_team": "1357",
+   "red_team": "9012",
+   "blue_picks": [
+    "singed",
+    "nautilus",
+    "skarner",
+    "ambessa",
+    "lucian"
+   ],
+   "red_picks": [
+    "nocturne",
+    "leona",
+    "rell",
+    "aurora",
+    "thresh"
+   ],
+   "blue_bans": [
+    "ziggs",
+    "miss-fortune",
+    "kalista",
+    "talon",
+    "rammus"
+   ],
+   "red_bans": [
+    "darius",
+    "ezreal",
+    "ashe",
+    "azir",
+    "syndra"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0015",
+   "patch": "15.11",
+   "game_number": 3,
+   "blue_team": "9012",
+   "red_team": "2468",
+   "blue_picks": [
+    "xin-zhao",
+    "jinx",
+    "hecarim",
+    "vi",
+    "rammus"
+   ],
+   "red_picks": [
+    "renekton",
+    "thresh",
+    "darius",
+    "nautilus",
+    "gwen"
+   ],
+   "blue_bans": [
+    "leona",
+    "jax",
+    "ambessa",
+    "corki",
+    "ashe"
+   ],
+   "red_bans": [
+    "ezreal",
+    "skarner",
+    "varus",
+    "orianna",
+    "yone"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0016",
+   "patch": "16.6",
+   "game_number": 2,
+   "blue_team": "9012",
+   "red_team": "3344",
+   "blue_picks": [
+    "hecarim",
+    "corki",
+    "singed",
+    "nautilus",
+    "kalista"
+   ],
+   "red_picks": [
+    "aurora",
+    "syndra",
+    "ezreal",
+    "thresh",
+    "rumble"
+   ],
+   "blue_bans": [
+    "vi",
+    "orianna",
+    "renekton",
+    "yone",
+    "miss-fortune"
+   ],
+   "red_bans": [
+    "senna",
+    "jax",
+    "gwen",
+    "viktor",
+    "jayce"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0017",
+   "patch": "16.14",
+   "game_number": 1,
+   "blue_team": "3456",
+   "red_team": "2468",
+   "blue_picks": [
+    "yone",
+    "skarner",
+    "singed",
+    "rammus",
+    "bard"
+   ],
+   "red_picks": [
+    "ksante",
+    "lucian",
+    "ashe",
+    "vi",
+    "rell"
+   ],
+   "blue_bans": [
+    "maokai",
+    "ziggs",
+    "miss-fortune",
+    "renekton",
+    "jayce"
+   ],
+   "red_bans": [
+    "darius",
+    "nautilus",
+    "senna",
+    "kaisa",
+    "thresh"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0018",
+   "patch": "15.8",
+   "game_number": 3,
+   "blue_team": "2468",
+   "red_team": "5678",
+   "blue_picks": [
+    "gwen",
+    "talon",
+    "sejuani",
+    "aurora",
+    "jayce"
+   ],
+   "red_picks": [
+    "renekton",
+    "hecarim",
+    "xin-zhao",
+    "miss-fortune",
+    "syndra"
+   ],
+   "blue_bans": [
+    "rumble",
+    "azir",
+    "corki",
+    "jinx",
+    "orianna"
+   ],
+   "red_bans": [
+    "jax",
+    "darius",
+    "senna",
+    "varus",
+    "lucian"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0019",
+   "patch": "16.17",
+   "game_number": 2,
+   "blue_team": "3344",
+   "red_team": "1234",
+   "blue_picks": [
+    "viktor",
+    "rell",
+    "vi",
+    "miss-fortune",
+    "jinx"
+   ],
+   "red_picks": [
+    "yone",
+    "senna",
+    "varus",
+    "ashe",
+    "kalista"
+   ],
+   "blue_bans": [
+    "rumble",
+    "orianna",
+    "skarner",
+    "syndra",
+    "maokai"
+   ],
+   "red_bans": [
+    "leona",
+    "aurora",
+    "talon",
+    "hecarim",
+    "renekton"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0020",
+   "patch": "15.6",
+   "game_number": 2,
+   "blue_team": "3344",
+   "red_team": "47351",
+   "blue_picks": [
+    "ziggs",
+    "skarner",
+    "singed",
+    "yone",
+    "aurora"
+   ],
+   "red_picks": [
+    "azir",
+    "darius",
+    "rumble",
+    "ambessa",
+    "syndra"
+   ],
+   "blue_bans": [
+    "talon",
+    "orianna",
+    "senna",
+    "ksante",
+    "xin-zhao"
+   ],
+   "red_bans": [
+    "corki",
+    "ashe",
+    "nocturne",
+    "ezreal",
+    "gwen"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0021",
+   "patch": "16.1",
+   "game_number": 4,
+   "blue_team": "1234",
+   "red_team": "47351",
+   "blue_picks": [
+    "singed",
+    "lucian",
+    "senna",
+    "aurora",
+    "vi"
+   ],
+   "red_picks": [
+    "maokai",
+    "talon",
+    "renekton",
+    "rammus",
+    "jax"
+   ],
+   "blue_bans": [
+    "syndra",
+    "yone",
+    "miss-fortune",
+    "darius",
+    "rell"
+   ],
+   "red_bans": [
+    "kalista",
+    "thresh",
+    "rumble",
+    "ashe",
+    "jayce"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0022",
+   "patch": "16.9",
+   "game_number": 4,
+   "blue_team": "7788",
+   "red_team": "7890",
+   "blue_picks": [
+    "rumble",
+    "lucian",
+    "yone",
+    "senna",
+    "aurora"
+   ],
+   "red_picks": [
+    "ziggs",
+    "darius",
+    "vi",
+    "maokai",
+    "gwen"
+   ],
+   "blue_bans": [
+    "kalista",
+    "rammus",
+    "viktor",
+    "xin-zhao",
+    "singed"
+   ],
+   "red_bans": [
+    "ashe",
+    "ezreal",
+    "orianna",
+    "varus",
+    "corki"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0023",
+   "patch": "15.14",
+   "game_number": 5,
+   "blue_team": "1357",
+   "red_team": "1234",
+   "blue_picks": [
+    "lucian",
+    "vi",
+    "rammus",
+    "nocturne",
+    "skarner"
+   ],
+   "red_picks": [
+    "hecarim",
+    "renekton",
+    "senna",
+    "yone",
+    "darius"
+   ],
+   "blue_bans": [
+    "miss-fortune",
+    "jax",
+    "viktor",
+    "nautilus",
+    "azir"
+   ],
+   "red_bans": [
+    "talon",
+    "thresh",
+    "syndra",
+    "rumble",
+    "ksante"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0024",
+   "patch": "16.9",
+   "game_number": 4,
+   "blue_team": "7788",
+   "red_team": "3456",
+   "blue_picks": [
+    "leona",
+    "thresh",
+    "yone",
+    "orianna",
+    "maokai"
+   ],
+   "red_picks": [
+    "aurora",
+    "kalista",
+    "rell",
+    "skarner",
+    "ksante"
+   ],
+   "blue_bans": [
+    "kaisa",
+    "vi",
+    "xin-zhao",
+    "viktor",
+    "nocturne"
+   ],
+   "red_bans": [
+    "ambessa",
+    "talon",
+    "lucian",
+    "varus",
+    "ashe"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0025",
+   "patch": "16.6",
+   "game_number": 3,
+   "blue_team": "9012",
+   "red_team": "1234",
+   "blue_picks": [
+    "viktor",
+    "maokai",
+    "vi",
+    "skarner",
+    "jax"
+   ],
+   "red_picks": [
+    "varus",
+    "azir",
+    "singed",
+    "nautilus",
+    "orianna"
+   ],
+   "blue_bans": [
+    "syndra",
+    "leona",
+    "miss-fortune",
+    "corki",
+    "rell"
+   ],
+   "red_bans": [
+    "ezreal",
+    "ksante",
+    "ziggs",
+    "lucian",
+    "renekton"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0026",
+   "patch": "15.17",
+   "game_number": 1,
+   "blue_team": "9012",
+   "red_team": "1234",
+   "blue_picks": [
+    "kaisa",
+    "singed",
+    "gwen",
+    "xin-zhao",
+    "ambessa"
+   ],
+   "red_picks": [
+    "azir",
+    "nocturne",
+    "jayce",
+    "thresh",
+    "vi"
+   ],
+   "blue_bans": [
+    "rell",
+    "jinx",
+    "ashe",
+    "senna",
+    "nautilus"
+   ],
+   "red_bans": [
+    "ksante",
+    "hecarim",
+    "maokai",
+    "renekton",
+    "darius"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0027",
+   "patch": "16.10",
+   "game_number": 4,
+   "blue_team": "1357",
+   "red_team": "3456",
+   "blue_picks": [
+    "kaisa",
+    "sejuani",
+    "ziggs",
+    "ashe",
+    "vi"
+   ],
+   "red_picks": [
+    "maokai",
+    "leona",
+    "talon",
+    "ezreal",
+    "singed"
+   ],
+   "blue_bans": [
+    "rell",
+    "hecarim",
+    "orianna",
+    "azir",
+    "miss-fortune"
+   ],
+   "red_bans": [
+    "bard",
+    "jinx",
+    "nautilus",
+    "syndra",
+    "viktor"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0028",
+   "patch": "16.3",
+   "game_number": 3,
+   "blue_team": "2468",
+   "red_team": "1234",
+   "blue_picks": [
+    "jax",
+    "sejuani",
+    "jayce",
+    "ashe",
+    "corki"
+   ],
+   "red_picks": [
+    "kalista",
+    "gwen",
+    "orianna",
+    "singed",
+    "rell"
+   ],
+   "blue_bans": [
+    "xin-zhao",
+    "rammus",
+    "ziggs",
+    "varus",
+    "ambessa"
+   ],
+   "red_bans": [
+    "syndra",
+    "thresh",
+    "talon",
+    "nocturne",
+    "hecarim"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0029",
+   "patch": "16.11",
+   "game_number": 5,
+   "blue_team": "47351",
+   "red_team": "7890",
+   "blue_picks": [
+    "rell",
+    "syndra",
+    "rammus",
+    "ksante",
+    "viktor"
+   ],
+   "red_picks": [
+    "hecarim",
+    "corki",
+    "talon",
+    "senna",
+    "jayce"
+   ],
+   "blue_bans": [
+    "darius",
+    "skarner",
+    "ambessa",
+    "orianna",
+    "kaisa"
+   ],
+   "red_bans": [
+    "kalista",
+    "yone",
+    "leona",
+    "lucian",
+    "maokai"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0030",
+   "patch": "15.6",
+   "game_number": 2,
+   "blue_team": "9012",
+   "red_team": "47351",
+   "blue_picks": [
+    "sejuani",
+    "singed",
+    "nautilus",
+    "leona",
+    "corki"
+   ],
+   "red_picks": [
+    "yone",
+    "darius",
+    "syndra",
+    "ashe",
+    "azir"
+   ],
+   "blue_bans": [
+    "skarner",
+    "talon",
+    "renekton",
+    "varus",
+    "rammus"
+   ],
+   "red_bans": [
+    "jax",
+    "viktor",
+    "maokai",
+    "lucian",
+    "kaisa"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0031",
+   "patch": "16.6",
+   "game_number": 4,
+   "blue_team": "3344",
+   "red_team": "7788",
+   "blue_picks": [
+    "vi",
+    "ambessa",
+    "lucian",
+    "miss-fortune",
+    "singed"
+   ],
+   "red_picks": [
+    "skarner",
+    "senna",
+    "nautilus",
+    "ziggs",
+    "jinx"
+   ],
+   "blue_bans": [
+    "jayce",
+    "xin-zhao",
+    "corki",
+    "ezreal",
+    "aurora"
+   ],
+   "red_bans": [
+    "maokai",
+    "syndra",
+    "darius",
+    "rell",
+    "rumble"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0032",
+   "patch": "16.16",
+   "game_number": 5,
+   "blue_team": "2468",
+   "red_team": "1122",
+   "blue_picks": [
+    "ksante",
+    "bard",
+    "miss-fortune",
+    "singed",
+    "orianna"
+   ],
+   "red_picks": [
+    "vi",
+    "jax",
+    "sejuani",
+    "yone",
+    "talon"
+   ],
+   "blue_bans": [
+    "ezreal",
+    "renekton",
+    "nocturne",
+    "gwen",
+    "maokai"
+   ],
+   "red_bans": [
+    "rammus",
+    "viktor",
+    "aurora",
+    "senna",
+    "xin-zhao"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0033",
+   "patch": "16.17",
+   "game_number": 1,
+   "blue_team": "1122",
+   "red_team": "3456",
+   "blue_picks": [
+    "azir",
+    "senna",
+    "bard",
+    "maokai",
+    "yone"
+   ],
+   "red_picks": [
+    "kalista",
+    "sejuani",
+    "jayce",
+    "xin-zhao",
+    "orianna"
+   ],
+   "blue_bans": [
+    "jinx",
+    "varus",
+    "skarner",
+    "ezreal",
+    "ksante"
+   ],
+   "red_bans": [
+    "thresh",
+    "ashe",
+    "vi",
+    "rell",
+    "viktor"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0034",
+   "patch": "16.3",
+   "game_number": 3,
+   "blue_team": "1357",
+   "red_team": "7890",
+   "blue_picks": [
+    "yone",
+    "jinx",
+    "ambessa",
+    "hecarim",
+    "maokai"
+   ],
+   "red_picks": [
+    "miss-fortune",
+    "orianna",
+    "xin-zhao",
+    "varus",
+    "jax"
+   ],
+   "blue_bans": [
+    "ezreal",
+    "talon",
+    "lucian",
+    "syndra",
+    "rell"
+   ],
+   "red_bans": [
+    "senna",
+    "nautilus",
+    "singed",
+    "ksante",
+    "thresh"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0035",
+   "patch": "15.3",
+   "game_number": 3,
+   "blue_team": "2468",
+   "red_team": "1357",
+   "blue_picks": [
+    "ksante",
+    "ezreal",
+    "kalista",
+    "rell",
+    "sejuani"
+   ],
+   "red_picks": [
+    "singed",
+    "ziggs",
+    "miss-fortune",
+    "nautilus",
+    "talon"
+   ],
+   "blue_bans": [
+    "skarner",
+    "senna",
+    "renekton",
+    "kaisa",
+    "corki"
+   ],
+   "red_bans": [
+    "vi",
+    "varus",
+    "hecarim",
+    "syndra",
+    "leona"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0036",
+   "patch": "16.4",
+   "game_number": 1,
+   "blue_team": "3456",
+   "red_team": "1234",
+   "blue_picks": [
+    "sejuani",
+    "maokai",
+    "jayce",
+    "azir",
+    "aurora"
+   ],
+   "red_picks": [
+    "kalista",
+    "nautilus",
+    "bard",
+    "rell",
+    "orianna"
+   ],
+   "blue_bans": [
+    "syndra",
+    "skarner",
+    "ashe",
+    "senna",
+    "ambessa"
+   ],
+   "red_bans": [
+    "jax",
+    "xin-zhao",
+    "renekton",
+    "leona",
+    "ezreal"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0037",
+   "patch": "15.6",
+   "game_number": 5,
+   "blue_team": "3344",
+   "red_team": "1357",
+   "blue_picks": [
+    "azir",
+    "jax",
+    "skarner",
+    "hecarim",
+    "aurora"
+   ],
+   "red_picks": [
+    "miss-fortune",
+    "varus",
+    "kaisa",
+    "xin-zhao",
+    "viktor"
+   ],
+   "blue_bans": [
+    "ambessa",
+    "rell",
+    "ksante",
+    "syndra",
+    "nocturne"
+   ],
+   "red_bans": [
+    "yone",
+    "leona",
+    "renekton",
+    "bard",
+    "ziggs"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0038",
+   "patch": "15.1",
+   "game_number": 5,
+   "blue_team": "5678",
+   "red_team": "3456",
+   "blue_picks": [
+    "gwen",
+    "ziggs",
+    "syndra",
+    "aurora",
+    "lucian"
+   ],
+   "red_picks": [
+    "ksante",
+    "corki",
+    "leona",
+    "talon",
+    "darius"
+   ],
+   "blue_bans": [
+    "yone",
+    "ashe",
+    "jinx",
+    "orianna",
+    "thresh"
+   ],
+   "red_bans": [
+    "rammus",
+    "renekton",
+    "ambessa",
+    "hecarim",
+    "nautilus"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0039",
+   "patch": "16.8",
+   "game_number": 1,
+   "blue_team": "9012",
+   "red_team": "3456",
+   "blue_picks": [
+    "viktor",
+    "sejuani",
+    "singed",
+    "gwen",
+    "aurora"
+   ],
+   "red_picks": [
+    "corki",
+    "nautilus",
+    "ziggs",
+    "orianna",
+    "senna"
+   ],
+   "blue_bans": [
+    "ksante",
+    "ambessa",
+    "ashe",
+    "maokai",
+    "jax"
+   ],
+   "red_bans": [
+    "jayce",
+    "rell",
+    "talon",
+    "darius",
+    "bard"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0040",
+   "patch": "16.10",
+   "game_number": 1,
+   "blue_team": "5566",
+   "red_team": "1122",
+   "blue_picks": [
+    "darius",
+    "kaisa",
+    "skarner",
+    "azir",
+    "kalista"
+   ],
+   "red_picks": [
+    "yone",
+    "rell",
+    "corki",
+    "talon",
+    "gwen"
+   ],
+   "blue_bans": [
+    "maokai",
+    "bard",
+    "xin-zhao",
+    "ambessa",
+    "orianna"
+   ],
+   "red_bans": [
+    "nautilus",
+    "lucian",
+    "sejuani",
+    "rammus",
+    "senna"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0041",
+   "patch": "15.16",
+   "game_number": 1,
+   "blue_team": "5678",
+   "red_team": "1122",
+   "blue_picks": [
+    "xin-zhao",
+    "nocturne",
+    "rell",
+    "nautilus",
+    "maokai"
+   ],
+   "red_picks": [
+    "singed",
+    "aurora",
+    "bard",
+    "corki",
+    "vi"
+   ],
+   "blue_bans": [
+    "yone",
+    "darius",
+    "lucian",
+    "gwen",
+    "orianna"
+   ],
+   "red_bans": [
+    "jax",
+    "leona",
+    "viktor",
+    "azir",
+    "kalista"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0042",
+   "patch": "16.3",
+   "game_number": 1,
+   "blue_team": "3456",
+   "red_team": "5566",
+   "blue_picks": [
+    "vi",
+    "singed",
+    "leona",
+    "hecarim",
+    "yone"
+   ],
+   "red_picks": [
+    "rammus",
+    "aurora",
+    "nocturne",
+    "viktor",
+    "kaisa"
+   ],
+   "blue_bans": [
+    "rell",
+    "ambessa",
+    "miss-fortune",
+    "ksante",
+    "xin-zhao"
+   ],
+   "red_bans": [
+    "bard",
+    "maokai",
+    "jinx",
+    "talon",
+    "jayce"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0043",
+   "patch": "15.3",
+   "game_number": 5,
+   "blue_team": "1357",
+   "red_team": "9012",
+   "blue_picks": [
+    "nocturne",
+    "vi",
+    "corki",
+    "talon",
+    "xin-zhao"
+   ],
+   "red_picks": [
+    "senna",
+    "singed",
+    "jax",
+    "rammus",
+    "viktor"
+   ],
+   "blue_bans": [
+    "rumble",
+    "ashe",
+    "bard",
+    "orianna",
+    "yone"
+   ],
+   "red_bans": [
+    "ziggs",
+    "aurora",
+    "ezreal",
+    "ksante",
+    "ambessa"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0044",
+   "patch": "15.7",
+   "game_number": 3,
+   "blue_team": "1357",
+   "red_team": "5678",
+   "blue_picks": [
+    "darius",
+    "yone",
+    "vi",
+    "xin-zhao",
+    "sejuani"
+   ],
+   "red_picks": [
+    "ambessa",
+    "aurora",
+    "syndra",
+    "renekton",
+    "nautilus"
+   ],
+   "blue_bans": [
+    "rell",
+    "ashe",
+    "varus",
+    "lucian",
+    "ksante"
+   ],
+   "red_bans": [
+    "thresh",
+    "jayce",
+    "azir",
+    "hecarim",
+    "maokai"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0045",
+   "patch": "16.2",
+   "game_number": 2,
+   "blue_team": "1357",
+   "red_team": "1122",
+   "blue_picks": [
+    "xin-zhao",
+    "talon",
+    "rell",
+    "yone",
+    "ziggs"
+   ],
+   "red_picks": [
+    "corki",
+    "leona",
+    "orianna",
+    "vi",
+    "darius"
+   ],
+   "blue_bans": [
+    "lucian",
+    "ezreal",
+    "viktor",
+    "renekton",
+    "sejuani"
+   ],
+   "red_bans": [
+    "rammus",
+    "syndra",
+    "varus",
+    "ksante",
+    "hecarim"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0046",
+   "patch": "15.18",
+   "game_number": 4,
+   "blue_team": "7788",
+   "red_team": "47351",
+   "blue_picks": [
+    "rammus",
+    "jinx",
+    "singed",
+    "viktor",
+    "yone"
+   ],
+   "red_picks": [
+    "ksante",
+    "rumble",
+    "leona",
+    "miss-fortune",
+    "darius"
+   ],
+   "blue_bans": [
+    "talon",
+    "xin-zhao",
+    "maokai",
+    "orianna",
+    "jayce"
+   ],
+   "red_bans": [
+    "corki",
+    "gwen",
+    "ziggs",
+    "jax",
+    "senna"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0047",
+   "patch": "16.10",
+   "game_number": 5,
+   "blue_team": "7788",
+   "red_team": "1234",
+   "blue_picks": [
+    "ziggs",
+    "vi",
+    "skarner",
+    "nautilus",
+    "kalista"
+   ],
+   "red_picks": [
+    "leona",
+    "bard",
+    "rell",
+    "aurora",
+    "kaisa"
+   ],
+   "blue_bans": [
+    "senna",
+    "corki",
+    "gwen",
+    "sejuani",
+    "orianna"
+   ],
+   "red_bans": [
+    "miss-fortune",
+    "maokai",
+    "talon",
+    "viktor",
+    "singed"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0048",
+   "patch": "16.10",
+   "game_number": 2,
+   "blue_team": "1122",
+   "red_team": "3456",
+   "blue_picks": [
+    "rell",
+    "bard",
+    "sejuani",
+    "ashe",
+    "yone"
+   ],
+   "red_picks": [
+    "leona",
+    "renekton",
+    "ezreal",
+    "jax",
+    "varus"
+   ],
+   "blue_bans": [
+    "nocturne",
+    "skarner",
+    "kaisa",
+    "xin-zhao",
+    "nautilus"
+   ],
+   "red_bans": [
+    "jayce",
+    "azir",
+    "corki",
+    "hecarim",
+    "singed"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0049",
+   "patch": "15.9",
+   "game_number": 3,
+   "blue_team": "7788",
+   "red_team": "7890",
+   "blue_picks": [
+    "jax",
+    "nautilus",
+    "orianna",
+    "corki",
+    "jinx"
+   ],
+   "red_picks": [
+    "vi",
+    "azir",
+    "kaisa",
+    "viktor",
+    "ziggs"
+   ],
+   "blue_bans": [
+    "ashe",
+    "miss-fortune",
+    "renekton",
+    "varus",
+    "leona"
+   ],
+   "red_bans": [
+    "aurora",
+    "rumble",
+    "yone",
+    "xin-zhao",
+    "gwen"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0050",
+   "patch": "16.7",
+   "game_number": 3,
+   "blue_team": "3344",
+   "red_team": "1122",
+   "blue_picks": [
+    "aurora",
+    "lucian",
+    "ksante",
+    "nautilus",
+    "miss-fortune"
+   ],
+   "red_picks": [
+    "ambessa",
+    "syndra",
+    "darius",
+    "singed",
+    "talon"
+   ],
+   "blue_bans": [
+    "corki",
+    "renekton",
+    "xin-zhao",
+    "jax",
+    "jinx"
+   ],
+   "red_bans": [
+    "yone",
+    "ashe",
+    "kalista",
+    "bard",
+    "nocturne"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0051",
+   "patch": "16.14",
+   "game_number": 2,
+   "blue_team": "7788",
+   "red_team": "1357",
+   "blue_picks": [
+    "aurora",
+    "jayce",
+    "bard",
+    "singed",
+    "skarner"
+   ],
+   "red_picks": [
+    "yone",
+    "sejuani",
+    "viktor",
+    "ezreal",
+    "ashe"
+   ],
+   "blue_bans": [
+    "miss-fortune",
+    "vi",
+    "talon",
+    "nocturne",
+    "azir"
+   ],
+   "red_bans": [
+    "corki",
+    "renekton",
+    "jinx",
+    "kaisa",
+    "ambessa"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0052",
+   "patch": "15.14",
+   "game_number": 1,
+   "blue_team": "7788",
+   "red_team": "5678",
+   "blue_picks": [
+    "ezreal",
+    "viktor",
+    "rell",
+    "darius",
+    "syndra"
+   ],
+   "red_picks": [
+    "ambessa",
+    "rammus",
+    "nautilus",
+    "jinx",
+    "sejuani"
+   ],
+   "blue_bans": [
+    "nocturne",
+    "aurora",
+    "corki",
+    "kaisa",
+    "jax"
+   ],
+   "red_bans": [
+    "thresh",
+    "xin-zhao",
+    "yone",
+    "vi",
+    "jayce"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0053",
+   "patch": "16.1",
+   "game_number": 5,
+   "blue_team": "47351",
+   "red_team": "1122",
+   "blue_picks": [
+    "rell",
+    "rammus",
+    "vi",
+    "maokai",
+    "jinx"
+   ],
+   "red_picks": [
+    "azir",
+    "leona",
+    "orianna",
+    "bard",
+    "darius"
+   ],
+   "blue_bans": [
+    "kaisa",
+    "renekton",
+    "kalista",
+    "talon",
+    "sejuani"
+   ],
+   "red_bans": [
+    "yone",
+    "ksante",
+    "xin-zhao",
+    "nautilus",
+    "gwen"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0054",
+   "patch": "15.6",
+   "game_number": 1,
+   "blue_team": "9012",
+   "red_team": "1122",
+   "blue_picks": [
+    "ambessa",
+    "ashe",
+    "ziggs",
+    "aurora",
+    "syndra"
+   ],
+   "red_picks": [
+    "yone",
+    "leona",
+    "kalista",
+    "ezreal",
+    "nocturne"
+   ],
+   "blue_bans": [
+    "sejuani",
+    "rell",
+    "rumble",
+    "thresh",
+    "skarner"
+   ],
+   "red_bans": [
+    "kaisa",
+    "viktor",
+    "corki",
+    "senna",
+    "varus"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0055",
+   "patch": "16.17",
+   "game_number": 5,
+   "blue_team": "1122",
+   "red_team": "5566",
+   "blue_picks": [
+    "lucian",
+    "hecarim",
+    "kaisa",
+    "skarner",
+    "syndra"
+   ],
+   "red_picks": [
+    "aurora",
+    "sejuani",
+    "renekton",
+    "ambessa",
+    "talon"
+   ],
+   "blue_bans": [
+    "rumble",
+    "nautilus",
+    "maokai",
+    "xin-zhao",
+    "jayce"
+   ],
+   "red_bans": [
+    "miss-fortune",
+    "bard",
+    "rell",
+    "viktor",
+    "ezreal"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0056",
+   "patch": "15.16",
+   "game_number": 2,
+   "blue_team": "7788",
+   "red_team": "2468",
+   "blue_picks": [
+    "singed",
+    "varus",
+    "lucian",
+    "syndra",
+    "jayce"
+   ],
+   "red_picks": [
+    "vi",
+    "kalista",
+    "talon",
+    "ambessa",
+    "ashe"
+   ],
+   "blue_bans": [
+    "rammus",
+    "nautilus",
+    "senna",
+    "gwen",
+    "jinx"
+   ],
+   "red_bans": [
+    "rell",
+    "azir",
+    "ziggs",
+    "yone",
+    "bard"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0057",
+   "patch": "16.8",
+   "game_number": 4,
+   "blue_team": "9012",
+   "red_team": "1357",
+   "blue_picks": [
+    "skarner",
+    "vi",
+    "miss-fortune",
+    "renekton",
+    "rell"
+   ],
+   "red_picks": [
+    "gwen",
+    "ashe",
+    "jax",
+    "rumble",
+    "talon"
+   ],
+   "blue_bans": [
+    "yone",
+    "lucian",
+    "syndra",
+    "aurora",
+    "thresh"
+   ],
+   "red_bans": [
+    "orianna",
+    "sejuani",
+    "corki",
+    "ksante",
+    "kaisa"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0058",
+   "patch": "16.17",
+   "game_number": 1,
+   "blue_team": "1122",
+   "red_team": "7890",
+   "blue_picks": [
+    "senna",
+    "viktor",
+    "xin-zhao",
+    "lucian",
+    "ksante"
+   ],
+   "red_picks": [
+    "nautilus",
+    "ezreal",
+    "leona",
+    "rumble",
+    "corki"
+   ],
+   "blue_bans": [
+    "miss-fortune",
+    "ashe",
+    "jinx",
+    "yone",
+    "kalista"
+   ],
+   "red_bans": [
+    "jayce",
+    "maokai",
+    "vi",
+    "azir",
+    "rell"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0059",
+   "patch": "16.16",
+   "game_number": 4,
+   "blue_team": "1234",
+   "red_team": "1122",
+   "blue_picks": [
+    "viktor",
+    "orianna",
+    "gwen",
+    "thresh",
+    "leona"
+   ],
+   "red_picks": [
+    "jax",
+    "hecarim",
+    "maokai",
+    "miss-fortune",
+    "aurora"
+   ],
+   "blue_bans": [
+    "rumble",
+    "talon",
+    "renekton",
+    "sejuani",
+    "darius"
+   ],
+   "red_bans": [
+    "nautilus",
+    "azir",
+    "xin-zhao",
+    "ezreal",
+    "ashe"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0060",
+   "patch": "16.7",
+   "game_number": 3,
+   "blue_team": "7890",
+   "red_team": "1234",
+   "blue_picks": [
+    "xin-zhao",
+    "ashe",
+    "rumble",
+    "nautilus",
+    "singed"
+   ],
+   "red_picks": [
+    "miss-fortune",
+    "darius",
+    "jax",
+    "aurora",
+    "renekton"
+   ],
+   "blue_bans": [
+    "vi",
+    "lucian",
+    "jinx",
+    "gwen",
+    "skarner"
+   ],
+   "red_bans": [
+    "talon",
+    "viktor",
+    "ksante",
+    "leona",
+    "jayce"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0061",
+   "patch": "15.11",
+   "game_number": 1,
+   "blue_team": "5566",
+   "red_team": "7890",
+   "blue_picks": [
+    "hecarim",
+    "skarner",
+    "ezreal",
+    "lucian",
+    "sejuani"
+   ],
+   "red_picks": [
+    "ashe",
+    "vi",
+    "bard",
+    "rammus",
+    "rell"
+   ],
+   "blue_bans": [
+    "gwen",
+    "thresh",
+    "jayce",
+    "darius",
+    "maokai"
+   ],
+   "red_bans": [
+    "kalista",
+    "aurora",
+    "azir",
+    "miss-fortune",
+    "jax"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0062",
+   "patch": "16.7",
+   "game_number": 3,
+   "blue_team": "1357",
+   "red_team": "2468",
+   "blue_picks": [
+    "sejuani",
+    "kaisa",
+    "singed",
+    "thresh",
+    "orianna"
+   ],
+   "red_picks": [
+    "azir",
+    "yone",
+    "jinx",
+    "ziggs",
+    "leona"
+   ],
+   "blue_bans": [
+    "ezreal",
+    "ashe",
+    "skarner",
+    "ksante",
+    "maokai"
+   ],
+   "red_bans": [
+    "talon",
+    "jax",
+    "ambessa",
+    "darius",
+    "hecarim"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0063",
+   "patch": "16.17",
+   "game_number": 1,
+   "blue_team": "47351",
+   "red_team": "9012",
+   "blue_picks": [
+    "kalista",
+    "singed",
+    "darius",
+    "syndra",
+    "vi"
+   ],
+   "red_picks": [
+    "nocturne",
+    "gwen",
+    "ashe",
+    "nautilus",
+    "skarner"
+   ],
+   "blue_bans": [
+    "jax",
+    "thresh",
+    "varus",
+    "ambessa",
+    "orianna"
+   ],
+   "red_bans": [
+    "maokai",
+    "bard",
+    "viktor",
+    "ezreal",
+    "rell"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0064",
+   "patch": "16.10",
+   "game_number": 2,
+   "blue_team": "5678",
+   "red_team": "1234",
+   "blue_picks": [
+    "syndra",
+    "orianna",
+    "viktor",
+    "yone",
+    "corki"
+   ],
+   "red_picks": [
+    "rammus",
+    "darius",
+    "miss-fortune",
+    "jax",
+    "senna"
+   ],
+   "blue_bans": [
+    "skarner",
+    "gwen",
+    "bard",
+    "talon",
+    "nocturne"
+   ],
+   "red_bans": [
+    "ziggs",
+    "rell",
+    "leona",
+    "rumble",
+    "maokai"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0065",
+   "patch": "16.11",
+   "game_number": 5,
+   "blue_team": "1357",
+   "red_team": "5678",
+   "blue_picks": [
+    "rumble",
+    "nautilus",
+    "hecarim",
+    "corki",
+    "ksante"
+   ],
+   "red_picks": [
+    "yone",
+    "syndra",
+    "jayce",
+    "ezreal",
+    "rell"
+   ],
+   "blue_bans": [
+    "ziggs",
+    "sejuani",
+    "skarner",
+    "ashe",
+    "xin-zhao"
+   ],
+   "red_bans": [
+    "jinx",
+    "darius",
+    "kalista",
+    "nocturne",
+    "varus"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0066",
+   "patch": "16.6",
+   "game_number": 5,
+   "blue_team": "7788",
+   "red_team": "3456",
+   "blue_picks": [
+    "orianna",
+    "darius",
+    "jax",
+    "thresh",
+    "xin-zhao"
+   ],
+   "red_picks": [
+    "ambessa",
+    "viktor",
+    "leona",
+    "azir",
+    "corki"
+   ],
+   "blue_bans": [
+    "nautilus",
+    "maokai",
+    "sejuani",
+    "hecarim",
+    "rumble"
+   ],
+   "red_bans": [
+    "kaisa",
+    "talon",
+    "gwen",
+    "singed",
+    "vi"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0067",
+   "patch": "15.15",
+   "game_number": 4,
+   "blue_team": "1357",
+   "red_team": "7788",
+   "blue_picks": [
+    "ashe",
+    "nautilus",
+    "leona",
+    "aurora",
+    "skarner"
+   ],
+   "red_picks": [
+    "lucian",
+    "renekton",
+    "sejuani",
+    "varus",
+    "orianna"
+   ],
+   "blue_bans": [
+    "rammus",
+    "rumble",
+    "viktor",
+    "ziggs",
+    "ksante"
+   ],
+   "red_bans": [
+    "bard",
+    "vi",
+    "senna",
+    "corki",
+    "gwen"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0068",
+   "patch": "16.4",
+   "game_number": 2,
+   "blue_team": "3456",
+   "red_team": "9012",
+   "blue_picks": [
+    "leona",
+    "corki",
+    "hecarim",
+    "nautilus",
+    "rell"
+   ],
+   "red_picks": [
+    "kaisa",
+    "yone",
+    "skarner",
+    "thresh",
+    "rammus"
+   ],
+   "blue_bans": [
+    "xin-zhao",
+    "miss-fortune",
+    "ashe",
+    "viktor",
+    "singed"
+   ],
+   "red_bans": [
+    "ksante",
+    "azir",
+    "kalista",
+    "maokai",
+    "rumble"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0069",
+   "patch": "15.7",
+   "game_number": 1,
+   "blue_team": "7788",
+   "red_team": "7890",
+   "blue_picks": [
+    "kalista",
+    "aurora",
+    "skarner",
+    "gwen",
+    "ezreal"
+   ],
+   "red_picks": [
+    "maokai",
+    "corki",
+    "azir",
+    "singed",
+    "yone"
+   ],
+   "blue_bans": [
+    "ashe",
+    "xin-zhao",
+    "ziggs",
+    "jinx",
+    "ambessa"
+   ],
+   "red_bans": [
+    "thresh",
+    "rell",
+    "jax",
+    "nocturne",
+    "hecarim"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0070",
+   "patch": "15.7",
+   "game_number": 2,
+   "blue_team": "5566",
+   "red_team": "7788",
+   "blue_picks": [
+    "darius",
+    "jinx",
+    "ksante",
+    "sejuani",
+    "rumble"
+   ],
+   "red_picks": [
+    "thresh",
+    "syndra",
+    "corki",
+    "jax",
+    "jayce"
+   ],
+   "blue_bans": [
+    "yone",
+    "renekton",
+    "ambessa",
+    "azir",
+    "lucian"
+   ],
+   "red_bans": [
+    "senna",
+    "skarner",
+    "gwen",
+    "ashe",
+    "rell"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0071",
+   "patch": "16.17",
+   "game_number": 1,
+   "blue_team": "3456",
+   "red_team": "1122",
+   "blue_picks": [
+    "thresh",
+    "viktor",
+    "jax",
+    "ziggs",
+    "hecarim"
+   ],
+   "red_picks": [
+    "jinx",
+    "ezreal",
+    "renekton",
+    "varus",
+    "ashe"
+   ],
+   "blue_bans": [
+    "darius",
+    "corki",
+    "skarner",
+    "rammus",
+    "nautilus"
+   ],
+   "red_bans": [
+    "singed",
+    "ksante",
+    "xin-zhao",
+    "yone",
+    "nocturne"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0072",
+   "patch": "16.6",
+   "game_number": 4,
+   "blue_team": "5678",
+   "red_team": "1234",
+   "blue_picks": [
+    "ksante",
+    "renekton",
+    "kaisa",
+    "leona",
+    "ziggs"
+   ],
+   "red_picks": [
+    "rell",
+    "azir",
+    "jax",
+    "nautilus",
+    "darius"
+   ],
+   "blue_bans": [
+    "ezreal",
+    "yone",
+    "jinx",
+    "maokai",
+    "ambessa"
+   ],
+   "red_bans": [
+    "ashe",
+    "rammus",
+    "nocturne",
+    "singed",
+    "syndra"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0073",
+   "patch": "16.11",
+   "game_number": 2,
+   "blue_team": "5566",
+   "red_team": "47351",
+   "blue_picks": [
+    "hecarim",
+    "ziggs",
+    "rammus",
+    "darius",
+    "nocturne"
+   ],
+   "red_picks": [
+    "viktor",
+    "jinx",
+    "nautilus",
+    "gwen",
+    "jax"
+   ],
+   "blue_bans": [
+    "rell",
+    "ezreal",
+    "thresh",
+    "ashe",
+    "aurora"
+   ],
+   "red_bans": [
+    "kaisa",
+    "leona",
+    "maokai",
+    "rumble",
+    "vi"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0074",
+   "patch": "15.17",
+   "game_number": 4,
+   "blue_team": "7788",
+   "red_team": "1234",
+   "blue_picks": [
+    "sejuani",
+    "ksante",
+    "ziggs",
+    "singed",
+    "leona"
+   ],
+   "red_picks": [
+    "orianna",
+    "azir",
+    "aurora",
+    "renekton",
+    "maokai"
+   ],
+   "blue_bans": [
+    "thresh",
+    "ezreal",
+    "kalista",
+    "kaisa",
+    "nautilus"
+   ],
+   "red_bans": [
+    "vi",
+    "hecarim",
+    "skarner",
+    "corki",
+    "viktor"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0075",
+   "patch": "16.14",
+   "game_number": 4,
+   "blue_team": "47351",
+   "red_team": "3344",
+   "blue_picks": [
+    "rammus",
+    "jax",
+    "azir",
+    "kaisa",
+    "lucian"
+   ],
+   "red_picks": [
+    "syndra",
+    "ashe",
+    "maokai",
+    "viktor",
+    "ziggs"
+   ],
+   "blue_bans": [
+    "aurora",
+    "rumble",
+    "hecarim",
+    "skarner",
+    "ambessa"
+   ],
+   "red_bans": [
+    "yone",
+    "jinx",
+    "leona",
+    "kalista",
+    "orianna"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0076",
+   "patch": "15.9",
+   "game_number": 3,
+   "blue_team": "2468",
+   "red_team": "1122",
+   "blue_picks": [
+    "hecarim",
+    "nautilus",
+    "orianna",
+    "jayce",
+    "corki"
+   ],
+   "red_picks": [
+    "kalista",
+    "rumble",
+    "jinx",
+    "ambessa",
+    "ziggs"
+   ],
+   "blue_bans": [
+    "thresh",
+    "yone",
+    "azir",
+    "ksante",
+    "leona"
+   ],
+   "red_bans": [
+    "talon",
+    "skarner",
+    "aurora",
+    "bard",
+    "rammus"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0077",
+   "patch": "16.15",
+   "game_number": 5,
+   "blue_team": "47351",
+   "red_team": "1122",
+   "blue_picks": [
+    "corki",
+    "skarner",
+    "nautilus",
+    "jax",
+    "ambessa"
+   ],
+   "red_picks": [
+    "rell",
+    "ashe",
+    "darius",
+    "vi",
+    "syndra"
+   ],
+   "blue_bans": [
+    "kaisa",
+    "hecarim",
+    "orianna",
+    "maokai",
+    "yone"
+   ],
+   "red_bans": [
+    "bard",
+    "ziggs",
+    "varus",
+    "renekton",
+    "aurora"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0078",
+   "patch": "16.8",
+   "game_number": 4,
+   "blue_team": "1357",
+   "red_team": "5678",
+   "blue_picks": [
+    "azir",
+    "bard",
+    "nocturne",
+    "sejuani",
+    "kaisa"
+   ],
+   "red_picks": [
+    "hecarim",
+    "xin-zhao",
+    "miss-fortune",
+    "jinx",
+    "maokai"
+   ],
+   "blue_bans": [
+    "syndra",
+    "ashe",
+    "skarner",
+    "vi",
+    "nautilus"
+   ],
+   "red_bans": [
+    "ambessa",
+    "jayce",
+    "singed",
+    "gwen",
+    "rumble"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0079",
+   "patch": "16.8",
+   "game_number": 4,
+   "blue_team": "7788",
+   "red_team": "1357",
+   "blue_picks": [
+    "ezreal",
+    "jayce",
+    "rell",
+    "darius",
+    "maokai"
+   ],
+   "red_picks": [
+    "miss-fortune",
+    "thresh",
+    "varus",
+    "rammus",
+    "kalista"
+   ],
+   "blue_bans": [
+    "orianna",
+    "singed",
+    "xin-zhao",
+    "aurora",
+    "gwen"
+   ],
+   "red_bans": [
+    "ambessa",
+    "rumble",
+    "ashe",
+    "nautilus",
+    "skarner"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0080",
+   "patch": "16.10",
+   "game_number": 5,
+   "blue_team": "5566",
+   "red_team": "3456",
+   "blue_picks": [
+    "darius",
+    "talon",
+    "maokai",
+    "nautilus",
+    "senna"
+   ],
+   "red_picks": [
+    "jax",
+    "yone",
+    "miss-fortune",
+    "jinx",
+    "orianna"
+   ],
+   "blue_bans": [
+    "jayce",
+    "skarner",
+    "ambessa",
+    "hecarim",
+    "kalista"
+   ],
+   "red_bans": [
+    "aurora",
+    "rell",
+    "gwen",
+    "bard",
+    "ziggs"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0081",
+   "patch": "15.6",
+   "game_number": 2,
+   "blue_team": "1122",
+   "red_team": "2468",
+   "blue_picks": [
+    "skarner",
+    "ksante",
+    "rumble",
+    "nocturne",
+    "darius"
+   ],
+   "red_picks": [
+    "sejuani",
+    "syndra",
+    "lucian",
+    "jinx",
+    "gwen"
+   ],
+   "blue_bans": [
+    "talon",
+    "orianna",
+    "ezreal",
+    "rammus",
+    "jayce"
+   ],
+   "red_bans": [
+    "ambessa",
+    "miss-fortune",
+    "rell",
+    "bard",
+    "kaisa"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0082",
+   "patch": "15.7",
+   "game_number": 3,
+   "blue_team": "47351",
+   "red_team": "7788",
+   "blue_picks": [
+    "yone",
+    "talon",
+    "renekton",
+    "darius",
+    "rammus"
+   ],
+   "red_picks": [
+    "xin-zhao",
+    "nautilus",
+    "kalista",
+    "bard",
+    "ambessa"
+   ],
+   "blue_bans": [
+    "leona",
+    "lucian",
+    "orianna",
+    "miss-fortune",
+    "syndra"
+   ],
+   "red_bans": [
+    "ziggs",
+    "senna",
+    "sejuani",
+    "rumble",
+    "ezreal"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0083",
+   "patch": "16.3",
+   "game_number": 1,
+   "blue_team": "1234",
+   "red_team": "5678",
+   "blue_picks": [
+    "jax",
+    "leona",
+    "gwen",
+    "nautilus",
+    "kalista"
+   ],
+   "red_picks": [
+    "renekton",
+    "jayce",
+    "corki",
+    "vi",
+    "viktor"
+   ],
+   "blue_bans": [
+    "darius",
+    "aurora",
+    "jinx",
+    "ksante",
+    "lucian"
+   ],
+   "red_bans": [
+    "varus",
+    "singed",
+    "yone",
+    "kaisa",
+    "miss-fortune"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0084",
+   "patch": "16.1",
+   "game_number": 3,
+   "blue_team": "7788",
+   "red_team": "5678",
+   "blue_picks": [
+    "varus",
+    "syndra",
+    "leona",
+    "kaisa",
+    "jayce"
+   ],
+   "red_picks": [
+    "skarner",
+    "rumble",
+    "vi",
+    "xin-zhao",
+    "sejuani"
+   ],
+   "blue_bans": [
+    "ezreal",
+    "nautilus",
+    "orianna",
+    "rammus",
+    "nocturne"
+   ],
+   "red_bans": [
+    "ksante",
+    "renekton",
+    "jax",
+    "corki",
+    "bard"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0085",
+   "patch": "15.7",
+   "game_number": 3,
+   "blue_team": "1234",
+   "red_team": "7788",
+   "blue_picks": [
+    "kalista",
+    "ashe",
+    "ambessa",
+    "rell",
+    "maokai"
+   ],
+   "red_picks": [
+    "ziggs",
+    "thresh",
+    "kaisa",
+    "corki",
+    "jax"
+   ],
+   "blue_bans": [
+    "ezreal",
+    "nocturne",
+    "skarner",
+    "renekton",
+    "xin-zhao"
+   ],
+   "red_bans": [
+    "senna",
+    "vi",
+    "yone",
+    "rammus",
+    "jinx"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0086",
+   "patch": "15.8",
+   "game_number": 3,
+   "blue_team": "1357",
+   "red_team": "5678",
+   "blue_picks": [
+    "miss-fortune",
+    "skarner",
+    "azir",
+    "vi",
+    "hecarim"
+   ],
+   "red_picks": [
+    "varus",
+    "renekton",
+    "viktor",
+    "gwen",
+    "rumble"
+   ],
+   "blue_bans": [
+    "ambessa",
+    "corki",
+    "jax",
+    "nautilus",
+    "leona"
+   ],
+   "red_bans": [
+    "syndra",
+    "singed",
+    "talon",
+    "ziggs",
+    "maokai"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0087",
+   "patch": "16.3",
+   "game_number": 2,
+   "blue_team": "47351",
+   "red_team": "1122",
+   "blue_picks": [
+    "miss-fortune",
+    "gwen",
+    "lucian",
+    "ezreal",
+    "yone"
+   ],
+   "red_picks": [
+    "singed",
+    "rammus",
+    "senna",
+    "nocturne",
+    "xin-zhao"
+   ],
+   "blue_bans": [
+    "viktor",
+    "kaisa",
+    "renekton",
+    "rell",
+    "bard"
+   ],
+   "red_bans": [
+    "skarner",
+    "leona",
+    "thresh",
+    "rumble",
+    "darius"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0088",
+   "patch": "15.17",
+   "game_number": 2,
+   "blue_team": "2468",
+   "red_team": "1122",
+   "blue_picks": [
+    "hecarim",
+    "yone",
+    "jayce",
+    "rumble",
+    "kaisa"
+   ],
+   "red_picks": [
+    "leona",
+    "aurora",
+    "ksante",
+    "jax",
+    "syndra"
+   ],
+   "blue_bans": [
+    "sejuani",
+    "corki",
+    "varus",
+    "vi",
+    "darius"
+   ],
+   "red_bans": [
+    "maokai",
+    "ziggs",
+    "nautilus",
+    "lucian",
+    "thresh"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0089",
+   "patch": "16.6",
+   "game_number": 3,
+   "blue_team": "2468",
+   "red_team": "9012",
+   "blue_picks": [
+    "miss-fortune",
+    "rell",
+    "aurora",
+    "rammus",
+    "ksante"
+   ],
+   "red_picks": [
+    "hecarim",
+    "jayce",
+    "varus",
+    "gwen",
+    "jinx"
+   ],
+   "blue_bans": [
+    "lucian",
+    "kaisa",
+    "ambessa",
+    "nautilus",
+    "vi"
+   ],
+   "red_bans": [
+    "sejuani",
+    "ashe",
+    "orianna",
+    "corki",
+    "ziggs"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0090",
+   "patch": "16.9",
+   "game_number": 3,
+   "blue_team": "1234",
+   "red_team": "9012",
+   "blue_picks": [
+    "azir",
+    "thresh",
+    "leona",
+    "ezreal",
+    "jinx"
+   ],
+   "red_picks": [
+    "ambessa",
+    "orianna",
+    "jax",
+    "lucian",
+    "rammus"
+   ],
+   "blue_bans": [
+    "kalista",
+    "xin-zhao",
+    "skarner",
+    "yone",
+    "maokai"
+   ],
+   "red_bans": [
+    "aurora",
+    "talon",
+    "miss-fortune",
+    "ziggs",
+    "jayce"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0091",
+   "patch": "15.3",
+   "game_number": 5,
+   "blue_team": "3344",
+   "red_team": "5566",
+   "blue_picks": [
+    "sejuani",
+    "kaisa",
+    "yone",
+    "xin-zhao",
+    "jax"
+   ],
+   "red_picks": [
+    "varus",
+    "maokai",
+    "rammus",
+    "aurora",
+    "skarner"
+   ],
+   "blue_bans": [
+    "ziggs",
+    "jayce",
+    "thresh",
+    "leona",
+    "singed"
+   ],
+   "red_bans": [
+    "miss-fortune",
+    "azir",
+    "vi",
+    "ashe",
+    "bard"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0092",
+   "patch": "16.15",
+   "game_number": 5,
+   "blue_team": "47351",
+   "red_team": "5566",
+   "blue_picks": [
+    "nautilus",
+    "kaisa",
+    "rell",
+    "corki",
+    "vi"
+   ],
+   "red_picks": [
+    "gwen",
+    "ezreal",
+    "ambessa",
+    "orianna",
+    "viktor"
+   ],
+   "blue_bans": [
+    "skarner",
+    "ziggs",
+    "yone",
+    "rammus",
+    "ashe"
+   ],
+   "red_bans": [
+    "jinx",
+    "talon",
+    "jayce",
+    "xin-zhao",
+    "varus"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0093",
+   "patch": "15.3",
+   "game_number": 5,
+   "blue_team": "7890",
+   "red_team": "2468",
+   "blue_picks": [
+    "renekton",
+    "ziggs",
+    "viktor",
+    "rammus",
+    "ezreal"
+   ],
+   "red_picks": [
+    "nocturne",
+    "lucian",
+    "corki",
+    "singed",
+    "rumble"
+   ],
+   "blue_bans": [
+    "skarner",
+    "kaisa",
+    "ksante",
+    "maokai",
+    "senna"
+   ],
+   "red_bans": [
+    "jax",
+    "gwen",
+    "kalista",
+    "ashe",
+    "varus"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0094",
+   "patch": "15.3",
+   "game_number": 2,
+   "blue_team": "9012",
+   "red_team": "5678",
+   "blue_picks": [
+    "vi",
+    "nocturne",
+    "corki",
+    "rammus",
+    "ambessa"
+   ],
+   "red_picks": [
+    "senna",
+    "syndra",
+    "viktor",
+    "darius",
+    "yone"
+   ],
+   "blue_bans": [
+    "xin-zhao",
+    "leona",
+    "rumble",
+    "maokai",
+    "skarner"
+   ],
+   "red_bans": [
+    "sejuani",
+    "aurora",
+    "gwen",
+    "bard",
+    "jax"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0095",
+   "patch": "15.7",
+   "game_number": 3,
+   "blue_team": "1357",
+   "red_team": "1234",
+   "blue_picks": [
+    "maokai",
+    "xin-zhao",
+    "corki",
+    "varus",
+    "ezreal"
+   ],
+   "red_picks": [
+    "leona",
+    "ksante",
+    "hecarim",
+    "yone",
+    "kaisa"
+   ],
+   "blue_bans": [
+    "aurora",
+    "vi",
+    "thresh",
+    "syndra",
+    "ambessa"
+   ],
+   "red_bans": [
+    "ashe",
+    "bard",
+    "miss-fortune",
+    "sejuani",
+    "orianna"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0096",
+   "patch": "16.4",
+   "game_number": 2,
+   "blue_team": "1234",
+   "red_team": "7890",
+   "blue_picks": [
+    "bard",
+    "darius",
+    "thresh",
+    "yone",
+    "senna"
+   ],
+   "red_picks": [
+    "lucian",
+    "varus",
+    "maokai",
+    "syndra",
+    "ziggs"
+   ],
+   "blue_bans": [
+    "miss-fortune",
+    "renekton",
+    "nautilus",
+    "aurora",
+    "viktor"
+   ],
+   "red_bans": [
+    "ezreal",
+    "leona",
+    "nocturne",
+    "rell",
+    "jinx"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0097",
+   "patch": "15.7",
+   "game_number": 5,
+   "blue_team": "1357",
+   "red_team": "5566",
+   "blue_picks": [
+    "azir",
+    "vi",
+    "corki",
+    "jayce",
+    "xin-zhao"
+   ],
+   "red_picks": [
+    "aurora",
+    "maokai",
+    "thresh",
+    "varus",
+    "gwen"
+   ],
+   "blue_bans": [
+    "ksante",
+    "ashe",
+    "sejuani",
+    "syndra",
+    "singed"
+   ],
+   "red_bans": [
+    "nocturne",
+    "darius",
+    "ambessa",
+    "ziggs",
+    "bard"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0098",
+   "patch": "15.10",
+   "game_number": 1,
+   "blue_team": "1234",
+   "red_team": "7788",
+   "blue_picks": [
+    "viktor",
+    "ashe",
+    "hecarim",
+    "singed",
+    "thresh"
+   ],
+   "red_picks": [
+    "bard",
+    "jayce",
+    "orianna",
+    "azir",
+    "ambessa"
+   ],
+   "blue_bans": [
+    "aurora",
+    "ksante",
+    "renekton",
+    "miss-fortune",
+    "gwen"
+   ],
+   "red_bans": [
+    "vi",
+    "senna",
+    "corki",
+    "skarner",
+    "talon"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0099",
+   "patch": "15.6",
+   "game_number": 1,
+   "blue_team": "3456",
+   "red_team": "7890",
+   "blue_picks": [
+    "miss-fortune",
+    "aurora",
+    "rumble",
+    "orianna",
+    "senna"
+   ],
+   "red_picks": [
+    "jinx",
+    "rammus",
+    "ambessa",
+    "viktor",
+    "ksante"
+   ],
+   "blue_bans": [
+    "kalista",
+    "ziggs",
+    "sejuani",
+    "skarner",
+    "varus"
+   ],
+   "red_bans": [
+    "thresh",
+    "singed",
+    "jax",
+    "ezreal",
+    "darius"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0100",
+   "patch": "16.4",
+   "game_number": 1,
+   "blue_team": "9012",
+   "red_team": "1234",
+   "blue_picks": [
+    "nautilus",
+    "rell",
+    "ziggs",
+    "rammus",
+    "miss-fortune"
+   ],
+   "red_picks": [
+    "kaisa",
+    "lucian",
+    "gwen",
+    "jinx",
+    "ksante"
+   ],
+   "blue_bans": [
+    "thresh",
+    "rumble",
+    "darius",
+    "viktor",
+    "corki"
+   ],
+   "red_bans": [
+    "jayce",
+    "skarner",
+    "ezreal",
+    "orianna",
+    "ashe"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0101",
+   "patch": "16.17",
+   "game_number": 2,
+   "blue_team": "1357",
+   "red_team": "3456",
+   "blue_picks": [
+    "ashe",
+    "nocturne",
+    "rammus",
+    "ksante",
+    "aurora"
+   ],
+   "red_picks": [
+    "syndra",
+    "kalista",
+    "miss-fortune",
+    "darius",
+    "jax"
+   ],
+   "blue_bans": [
+    "orianna",
+    "nautilus",
+    "leona",
+    "vi",
+    "xin-zhao"
+   ],
+   "red_bans": [
+    "azir",
+    "yone",
+    "singed",
+    "gwen",
+    "jinx"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0102",
+   "patch": "16.2",
+   "game_number": 5,
+   "blue_team": "3344",
+   "red_team": "7890",
+   "blue_picks": [
+    "kaisa",
+    "azir",
+    "leona",
+    "miss-fortune",
+    "jax"
+   ],
+   "red_picks": [
+    "maokai",
+    "rell",
+    "xin-zhao",
+    "syndra",
+    "jinx"
+   ],
+   "blue_bans": [
+    "kalista",
+    "rumble",
+    "yone",
+    "jayce",
+    "lucian"
+   ],
+   "red_bans": [
+    "skarner",
+    "sejuani",
+    "senna",
+    "nocturne",
+    "ezreal"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0103",
+   "patch": "16.9",
+   "game_number": 4,
+   "blue_team": "1122",
+   "red_team": "3456",
+   "blue_picks": [
+    "vi",
+    "kalista",
+    "orianna",
+    "yone",
+    "ezreal"
+   ],
+   "red_picks": [
+    "rumble",
+    "jax",
+    "aurora",
+    "lucian",
+    "bard"
+   ],
+   "blue_bans": [
+    "viktor",
+    "jinx",
+    "ksante",
+    "skarner",
+    "rell"
+   ],
+   "red_bans": [
+    "gwen",
+    "ambessa",
+    "singed",
+    "rammus",
+    "kaisa"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0104",
+   "patch": "15.10",
+   "game_number": 5,
+   "blue_team": "1357",
+   "red_team": "47351",
+   "blue_picks": [
+    "hecarim",
+    "renekton",
+    "xin-zhao",
+    "talon",
+    "ambessa"
+   ],
+   "red_picks": [
+    "rammus",
+    "lucian",
+    "syndra",
+    "viktor",
+    "ziggs"
+   ],
+   "blue_bans": [
+    "thresh",
+    "kaisa",
+    "vi",
+    "nautilus",
+    "rumble"
+   ],
+   "red_bans": [
+    "ksante",
+    "varus",
+    "leona",
+    "maokai",
+    "ashe"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0105",
+   "patch": "15.2",
+   "game_number": 5,
+   "blue_team": "3456",
+   "red_team": "9012",
+   "blue_picks": [
+    "hecarim",
+    "jayce",
+    "skarner",
+    "rell",
+    "singed"
+   ],
+   "red_picks": [
+    "yone",
+    "kaisa",
+    "nocturne",
+    "senna",
+    "lucian"
+   ],
+   "blue_bans": [
+    "ksante",
+    "leona",
+    "bard",
+    "thresh",
+    "kalista"
+   ],
+   "red_bans": [
+    "aurora",
+    "ambessa",
+    "renekton",
+    "jax",
+    "ashe"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0106",
+   "patch": "15.14",
+   "game_number": 1,
+   "blue_team": "3456",
+   "red_team": "1357",
+   "blue_picks": [
+    "nocturne",
+    "yone",
+    "nautilus",
+    "renekton",
+    "gwen"
+   ],
+   "red_picks": [
+    "hecarim",
+    "ambessa",
+    "viktor",
+    "xin-zhao",
+    "maokai"
+   ],
+   "blue_bans": [
+    "lucian",
+    "darius",
+    "skarner",
+    "aurora",
+    "kaisa"
+   ],
+   "red_bans": [
+    "jayce",
+    "orianna",
+    "rammus",
+    "jinx",
+    "sejuani"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0107",
+   "patch": "16.14",
+   "game_number": 5,
+   "blue_team": "1122",
+   "red_team": "5566",
+   "blue_picks": [
+    "xin-zhao",
+    "renekton",
+    "ezreal",
+    "jayce",
+    "ziggs"
+   ],
+   "red_picks": [
+    "sejuani",
+    "skarner",
+    "gwen",
+    "hecarim",
+    "rumble"
+   ],
+   "blue_bans": [
+    "kaisa",
+    "aurora",
+    "orianna",
+    "syndra",
+    "corki"
+   ],
+   "red_bans": [
+    "ksante",
+    "kalista",
+    "leona",
+    "jax",
+    "varus"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0108",
+   "patch": "15.14",
+   "game_number": 2,
+   "blue_team": "3456",
+   "red_team": "3344",
+   "blue_picks": [
+    "skarner",
+    "aurora",
+    "sejuani",
+    "rell",
+    "nautilus"
+   ],
+   "red_picks": [
+    "ksante",
+    "talon",
+    "ziggs",
+    "ezreal",
+    "syndra"
+   ],
+   "blue_bans": [
+    "nocturne",
+    "varus",
+    "miss-fortune",
+    "maokai",
+    "orianna"
+   ],
+   "red_bans": [
+    "jinx",
+    "jax",
+    "hecarim",
+    "azir",
+    "ashe"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0109",
+   "patch": "16.1",
+   "game_number": 3,
+   "blue_team": "5678",
+   "red_team": "1122",
+   "blue_picks": [
+    "kaisa",
+    "bard",
+    "viktor",
+    "rell",
+    "varus"
+   ],
+   "red_picks": [
+    "sejuani",
+    "orianna",
+    "ashe",
+    "hecarim",
+    "skarner"
+   ],
+   "blue_bans": [
+    "jayce",
+    "darius",
+    "nocturne",
+    "thresh",
+    "jax"
+   ],
+   "red_bans": [
+    "renekton",
+    "ksante",
+    "ambessa",
+    "talon",
+    "corki"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0110",
+   "patch": "15.7",
+   "game_number": 4,
+   "blue_team": "47351",
+   "red_team": "2468",
+   "blue_picks": [
+    "renekton",
+    "talon",
+    "nautilus",
+    "darius",
+    "rumble"
+   ],
+   "red_picks": [
+    "ezreal",
+    "vi",
+    "ksante",
+    "sejuani",
+    "kaisa"
+   ],
+   "blue_bans": [
+    "syndra",
+    "miss-fortune",
+    "singed",
+    "jax",
+    "kalista"
+   ],
+   "red_bans": [
+    "yone",
+    "senna",
+    "orianna",
+    "jinx",
+    "ashe"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0111",
+   "patch": "16.11",
+   "game_number": 4,
+   "blue_team": "5678",
+   "red_team": "1122",
+   "blue_picks": [
+    "renekton",
+    "senna",
+    "corki",
+    "skarner",
+    "aurora"
+   ],
+   "red_picks": [
+    "viktor",
+    "singed",
+    "jax",
+    "syndra",
+    "azir"
+   ],
+   "blue_bans": [
+    "ksante",
+    "vi",
+    "rammus",
+    "thresh",
+    "talon"
+   ],
+   "red_bans": [
+    "lucian",
+    "bard",
+    "rumble",
+    "miss-fortune",
+    "darius"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0112",
+   "patch": "15.2",
+   "game_number": 1,
+   "blue_team": "1357",
+   "red_team": "2468",
+   "blue_picks": [
+    "ashe",
+    "sejuani",
+    "ambessa",
+    "xin-zhao",
+    "vi"
+   ],
+   "red_picks": [
+    "kalista",
+    "viktor",
+    "skarner",
+    "rumble",
+    "miss-fortune"
+   ],
+   "blue_bans": [
+    "thresh",
+    "lucian",
+    "ksante",
+    "rammus",
+    "jayce"
+   ],
+   "red_bans": [
+    "varus",
+    "yone",
+    "nautilus",
+    "ezreal",
+    "renekton"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0113",
+   "patch": "15.9",
+   "game_number": 4,
+   "blue_team": "7788",
+   "red_team": "1122",
+   "blue_picks": [
+    "rammus",
+    "orianna",
+    "miss-fortune",
+    "kalista",
+    "maokai"
+   ],
+   "red_picks": [
+    "ziggs",
+    "jinx",
+    "yone",
+    "vi",
+    "sejuani"
+   ],
+   "blue_bans": [
+    "darius",
+    "xin-zhao",
+    "skarner",
+    "azir",
+    "gwen"
+   ],
+   "red_bans": [
+    "lucian",
+    "syndra",
+    "jayce",
+    "leona",
+    "singed"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0114",
+   "patch": "15.2",
+   "game_number": 5,
+   "blue_team": "3344",
+   "red_team": "3456",
+   "blue_picks": [
+    "ziggs",
+    "ksante",
+    "bard",
+    "vi",
+    "hecarim"
+   ],
+   "red_picks": [
+    "ambessa",
+    "thresh",
+    "nautilus",
+    "yone",
+    "senna"
+   ],
+   "blue_bans": [
+    "kalista",
+    "syndra",
+    "azir",
+    "xin-zhao",
+    "miss-fortune"
+   ],
+   "red_bans": [
+    "talon",
+    "skarner",
+    "renekton",
+    "kaisa",
+    "rumble"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0115",
+   "patch": "16.11",
+   "game_number": 5,
+   "blue_team": "7890",
+   "red_team": "5566",
+   "blue_picks": [
+    "ezreal",
+    "talon",
+    "viktor",
+    "renekton",
+    "aurora"
+   ],
+   "red_picks": [
+    "xin-zhao",
+    "rell",
+    "darius",
+    "bard",
+    "kalista"
+   ],
+   "blue_bans": [
+    "varus",
+    "lucian",
+    "vi",
+    "hecarim",
+    "ziggs"
+   ],
+   "red_bans": [
+    "nautilus",
+    "azir",
+    "yone",
+    "senna",
+    "ksante"
+   ],
+   "winner": "red"
+  },
+  {
+   "game_id": "fixture-g0116",
+   "patch": "15.2",
+   "game_number": 1,
+   "blue_team": "2468",
+   "red_team": "1234",
+   "blue_picks": [
+    "renekton",
+    "viktor",
+    "aurora",
+    "ambessa",
+    "rammus"
+   ],
+   "red_picks": [
+    "azir",
+    "syndra",
+    "thresh",
+    "rell",
+    "bard"
+   ],
+   "blue_bans": [
+    "jinx",
+    "nautilus",
+    "jax",
+    "leona",
+    "skarner"
+   ],
+   "red_bans": [
+    "gwen",
+    "kalista",
+    "orianna",
+    "varus",
+    "vi"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0117",
+   "patch": "16.14",
+   "game_number": 3,
+   "blue_team": "1234",
+   "red_team": "1357",
+   "blue_picks": [
+    "ashe",
+    "ksante",
+    "vi",
+    "orianna",
+    "kaisa"
+   ],
+   "red_picks": [
+    "varus",
+    "aurora",
+    "yone",
+    "rell",
+    "nautilus"
+   ],
+   "blue_bans": [
+    "maokai",
+    "ambessa",
+    "nocturne",
+    "ezreal",
+    "rumble"
+   ],
+   "red_bans": [
+    "jinx",
+    "jayce",
+    "skarner",
+    "corki",
+    "bard"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0118",
+   "patch": "16.8",
+   "game_number": 1,
+   "blue_team": "3344",
+   "red_team": "47351",
+   "blue_picks": [
+    "miss-fortune",
+    "kaisa",
+    "ksante",
+    "thresh",
+    "singed"
+   ],
+   "red_picks": [
+    "sejuani",
+    "ashe",
+    "ziggs",
+    "gwen",
+    "senna"
+   ],
+   "blue_bans": [
+    "renekton",
+    "rell",
+    "viktor",
+    "yone",
+    "vi"
+   ],
+   "red_bans": [
+    "skarner",
+    "talon",
+    "darius",
+    "leona",
+    "ezreal"
+   ],
+   "winner": "blue"
+  },
+  {
+   "game_id": "fixture-g0119",
+   "patch": "16.8",
+   "game_number": 4,
+   "blue_team": "1357",
+   "red_team": "2468",
+   "blue_picks": [
+    "ezreal",
+    "viktor",
+    "xin-zhao",
+    "hecarim",
+    "darius"
+   ],
+   "red_picks": [
+    "nocturne",
+    "ksante",
+    "rammus",
+    "ashe",
+    "lucian"
+   ],
+   "blue_bans": [
+    "kaisa",
+    "leona",
+    "maokai",
+    "singed",
+    "jax"
+   ],
+   "red_bans": [
+    "aurora",
+    "vi",
+    "renekton",
+    "yone",
+    "azir"
+   ],
+   "winner": "blue"
+  }
+ ]
+}

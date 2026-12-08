@@ -1,0 +1,155 @@
+// FEARLESS BOARD — unit tests for the pure draft engine + win-rate model.
+// Run: node --test tests/fearless.test.mjs  (from the repo root)
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  DRAFT_STEPS, createSeries, currentStep, gameComplete, applyAction,
+  nextGame, recordWinner, canUse, snapshot, restore,
+  predictWinRate, winRateForSeries, sigmoid,
+} from "../docs/js/fearless.js";
+
+const CHAMPS = Array.from({ length: 40 }, (_, i) => `champ-${i}`);
+
+test("draft order is BBBBBBPPPPPPBBBBPPPP with the standard snake", () => {
+  assert.equal(DRAFT_STEPS.length, 20);
+  const seq = DRAFT_STEPS.map((s) => s.type[0].toUpperCase()).join("");
+  assert.equal(seq, "BBBBBBPPPPPPBBBBPPPP");
+  assert.deepEqual(DRAFT_STEPS.slice(0, 6).map((s) => s.team),
+    ["blue", "red", "blue", "red", "blue", "red"]);
+  assert.deepEqual(DRAFT_STEPS.slice(6, 12).map((s) => s.team),
+    ["blue", "red", "red", "blue", "blue", "red"]);
+  assert.deepEqual(DRAFT_STEPS.slice(12, 16).map((s) => s.team),
+    ["red", "blue", "red", "blue"]);
+  assert.deepEqual(DRAFT_STEPS.slice(16).map((s) => s.team),
+    ["red", "blue", "blue", "red"]);
+});
+
+test("a full game accepts 20 actions then reports complete", () => {
+  const s = createSeries({ format: "BO5", blueTeam: "A", redTeam: "B" });
+  for (let i = 0; i < 20; i++) {
+    const step = currentStep(s);
+    assert.ok(step, `step ${i} exists`);
+    const res = applyAction(s, CHAMPS[i]);
+    assert.ok(res.ok, `step ${i}: ${res.reason || "ok"}`);
+    assert.equal(res.step.type, DRAFT_STEPS[i].type);
+    assert.equal(res.step.team, DRAFT_STEPS[i].team);
+  }
+  assert.equal(gameComplete(s), true);
+  assert.equal(currentStep(s), null);
+  assert.equal(applyAction(s, CHAMPS[20]).ok, false);
+});
+
+test("Fearless lock: picks from a finished game cannot be picked again", () => {
+  // Series A: a locked pick may still be BANNED in the next game.
+  const a = createSeries({ format: "BO5", blueTeam: "A", redTeam: "B" });
+  for (let i = 0; i < 20; i++) applyAction(a, CHAMPS[i]);
+  assert.equal(recordWinner(a, "blue").ok, true);
+  assert.equal(nextGame(a).ok, true);
+  // champ-6 was the first pick (blue, step 7). Step 1 of game 2 is a ban,
+  // and bans reset every game, so banning it must work.
+  assert.equal(applyAction(a, CHAMPS[6]).ok, true);
+  assert.equal(currentStep(a).type, "ban");
+
+  // Series B: the same locked pick cannot be PICKED in the next game.
+  const b = createSeries({ format: "BO5", blueTeam: "A", redTeam: "B" });
+  for (let i = 0; i < 20; i++) applyAction(b, CHAMPS[i]);
+  assert.equal(recordWinner(b, "blue").ok, true);
+  assert.equal(nextGame(b).ok, true);
+  for (let i = 0; i < 6; i++) assert.equal(applyAction(b, `fresh-ban-${i}`).ok, true);
+  assert.equal(currentStep(b).type, "pick");
+  const check = canUse(b, CHAMPS[6]);
+  assert.equal(check.ok, false);
+  assert.match(check.reason, /locked/i);
+  // ...but a champion never picked in game 1 is free to pick.
+  assert.equal(canUse(b, "fresh-pick-0").ok, true);
+});
+
+test("a champion cannot be used twice in the same game", () => {
+  const s = createSeries({ format: "BO3", blueTeam: "A", redTeam: "B" });
+  assert.equal(applyAction(s, CHAMPS[0]).ok, true); // blue ban
+  assert.equal(applyAction(s, CHAMPS[0]).ok, false); // red ban, same champ
+  assert.match(applyAction(s, CHAMPS[0]).reason, /already used/i);
+});
+
+test("series ends at first-to-2 in BO3 and first-to-3 in BO5", () => {
+  const s3 = createSeries({ format: "BO3", blueTeam: "A", redTeam: "B" });
+  let n = 0;
+  for (let g = 0; g < 2; g++) {
+    for (let i = 0; i < 20; i++) {
+      const id = `g${g}-c${i}`;
+      assert.equal(applyAction(s3, id).ok, true, `game ${g + 1} step ${i}`);
+      n += 1;
+    }
+    assert.equal(recordWinner(s3, "blue").ok, true);
+    if (g === 0) assert.equal(nextGame(s3).ok, true);
+  }
+  assert.equal(s3.seriesWinner, "blue");
+  assert.equal(s3.score.blue, 2);
+  assert.equal(n, 40);
+  assert.equal(nextGame(s3).ok, false);
+  assert.equal(canUse(s3, "anything").ok, false);
+
+  const s5 = createSeries({ format: "BO5", blueTeam: "A", redTeam: "B" });
+  for (let g = 0; g < 3; g++) {
+    for (let i = 0; i < 20; i++) assert.equal(applyAction(s5, `g${g}-c${i}`).ok, true);
+    assert.equal(recordWinner(s5, "red").ok, true);
+    if (g < 2) assert.equal(nextGame(s5).ok, true);
+  }
+  assert.equal(s5.seriesWinner, "red");
+});
+
+test("nextGame refuses an unfinished game; winner needs a finished game", () => {
+  const s = createSeries({ format: "BO5", blueTeam: "A", redTeam: "B" });
+  assert.equal(nextGame(s).ok, false);
+  assert.equal(recordWinner(s, "blue").ok, false);
+  applyAction(s, CHAMPS[0]);
+  assert.equal(nextGame(s).ok, false);
+});
+
+test("snapshot / restore round-trips the whole series", () => {
+  const s = createSeries({ format: "BO5", blueTeam: "A", redTeam: "B" });
+  applyAction(s, CHAMPS[0]);
+  applyAction(s, CHAMPS[1]);
+  const snap = snapshot(s);
+  const copy = restore(snap);
+  assert.deepEqual(copy, s);
+  assert.throws(() => restore({ nope: true }), /invalid scenario/);
+});
+
+test("win-rate model: empty draft is the blue baseline, picks move it", () => {
+  const model = {
+    intercept: -0.09, blue_side: 0.11, team_strength: 0.34,
+    champion_contrib: { "xin-zhao": 0.18, "kalista": -0.19 },
+  };
+  const base = predictWinRate(model, { bluePicks: [], redPicks: [] });
+  assert.ok(Math.abs(base - sigmoid(0.02)) < 1e-9);
+  assert.ok(base > 0.5, "blue side starts above 50%");
+  const withPick = predictWinRate(model, { bluePicks: ["xin-zhao"], redPicks: [] });
+  assert.ok(withPick > base, "a strong blue pick raises blue win rate");
+  const withCounter = predictWinRate(model, { bluePicks: [], redPicks: ["xin-zhao"] });
+  assert.ok(withCounter < base, "the same pick on red lowers blue win rate");
+  const team = predictWinRate(model, {
+    bluePicks: [], redPicks: [], blueTeam: "A", redTeam: "B",
+    teamStrength: { A: 0.13, B: -0.05 },
+  });
+  assert.ok(team > base, "stronger blue team raises blue win rate");
+});
+
+test("winRateForSeries follows the draft as it is played", () => {
+  const model = {
+    intercept: -0.09, blue_side: 0.11, team_strength: 0,
+    champion_contrib: { "xin-zhao": 0.18 },
+  };
+  const s = createSeries({ format: "BO5", blueTeam: "A", redTeam: "B" });
+  const before = winRateForSeries(model, s, null);
+  assert.equal(before.bluePicks, 0);
+  // 6 bans first; bans do not change the pick-based model.
+  for (let i = 0; i < 6; i++) applyAction(s, `ban-${i}`);
+  const afterBans = winRateForSeries(model, s, null);
+  assert.ok(Math.abs(afterBans.blue - before.blue) < 1e-9);
+  // Step 7 is a blue pick: Xin Zhao.
+  applyAction(s, "xin-zhao");
+  const afterPick = winRateForSeries(model, s, null);
+  assert.equal(afterPick.bluePicks, 1);
+  assert.ok(afterPick.blue > before.blue);
+});

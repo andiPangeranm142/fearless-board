@@ -1,0 +1,124 @@
+{
+ "data_version": "fixture-1",
+ "fixture": true,
+ "type": "logistic-regression",
+ "features": "20 draft slots (champion id) + patch + side + historical team strength",
+ "intercept": -0.09,
+ "blue_side": 0.11,
+ "team_strength": 0.34,
+ "champion_contrib": {
+  "xin-zhao": 0.18,
+  "rumble": 0.16,
+  "ezreal": 0.007,
+  "corki": 0.126,
+  "azir": 0.14,
+  "skarner": 0.098,
+  "ksante": -0.017,
+  "yone": 0.128,
+  "viktor": -0.082,
+  "sejuani": 0.11,
+  "leona": 0.119,
+  "miss-fortune": 0.087,
+  "rell": -0.128,
+  "jayce": -0.022,
+  "ashe": 0.026,
+  "kalista": -0.19,
+  "varus": 0.034,
+  "aurora": -0.164,
+  "ziggs": 0.195,
+  "ambessa": -0.216,
+  "kaisa": 0.137,
+  "jax": 0.147,
+  "talon": -0.21,
+  "hecarim": -0.036,
+  "singed": 0.082,
+  "rammus": -0.043,
+  "darius": 0.123,
+  "nautilus": 0.017,
+  "thresh": -0.077,
+  "renekton": -0.21,
+  "orianna": 0.126,
+  "vi": 0.186,
+  "jinx": -0.152,
+  "senna": 0.199,
+  "maokai": -0.075,
+  "syndra": 0.057,
+  "gwen": 0.045,
+  "bard": 0.047,
+  "lucian": 0.161,
+  "nocturne": 0.211
+ },
+ "validation": {
+  "method": "Time-based out-of-sample: train on patches up to 15.17, test on 16.x",
+  "n_train": 1180,
+  "n_test": 515,
+  "games_clean": 1695,
+  "accuracy": 0.612,
+  "log_loss": 0.668,
+  "baseline_accuracy_blue_only": 0.528,
+  "interval_95": 0.09,
+  "calibration": [
+   {
+    "decile": 1,
+    "predicted": 0.15,
+    "observed": 0.11,
+    "n": 52
+   },
+   {
+    "decile": 2,
+    "predicted": 0.25,
+    "observed": 0.2,
+    "n": 52
+   },
+   {
+    "decile": 3,
+    "predicted": 0.35,
+    "observed": 0.31,
+    "n": 43
+   },
+   {
+    "decile": 4,
+    "predicted": 0.45,
+    "observed": 0.43,
+    "n": 54
+   },
+   {
+    "decile": 5,
+    "predicted": 0.55,
+    "observed": 0.57,
+    "n": 49
+   },
+   {
+    "decile": 6,
+    "predicted": 0.65,
+    "observed": 0.6,
+    "n": 43
+   },
+   {
+    "decile": 7,
+    "predicted": 0.75,
+    "observed": 0.77,
+    "n": 45
+   },
+   {
+    "decile": 8,
+    "predicted": 0.85,
+    "observed": 0.79,
+    "n": 59
+   },
+   {
+    "decile": 9,
+    "predicted": 0.95,
+    "observed": 0.95,
+    "n": 45
+   },
+   {
+    "decile": 10,
+    "predicted": 1.05,
+    "observed": 0.98,
+    "n": 52
+   }
+  ]
+ },
+ "note": "Decision support, not a prediction oracle. Interval is the 95% calibration band on the held-out set."
+}

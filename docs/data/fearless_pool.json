@@ -1,0 +1,2738 @@
+{
+ "data_version": "fixture-1",
+ "fixture": true,
+ "teams": {
+  "47351": {
+   "locked_after_game": {
+    "1": [
+     "hecarim",
+     "jayce",
+     "leona",
+     "miss-fortune",
+     "nocturne",
+     "sejuani",
+     "skarner",
+     "talon",
+     "yone",
+     "ziggs"
+    ],
+    "2": [
+     "ashe",
+     "bard",
+     "hecarim",
+     "jayce",
+     "leona",
+     "lucian",
+     "miss-fortune",
+     "nautilus",
+     "nocturne",
+     "orianna",
+     "rammus",
+     "sejuani",
+     "senna",
+     "skarner",
+     "syndra",
+     "talon",
+     "viktor",
+     "xin-zhao",
+     "yone",
+     "ziggs"
+    ]
+   },
+   "transitions": [
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "gwen",
+     "next_pick": "rumble",
+     "n": 8,
+     "rate": 0.2
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "gwen",
+     "next_pick": "ziggs",
+     "n": 3,
+     "rate": 0.35
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "gwen",
+     "next_pick": "yone",
+     "n": 4,
+     "rate": 0.09
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "miss-fortune",
+     "next_pick": "renekton",
+     "n": 11,
+     "rate": 0.29
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "miss-fortune",
+     "next_pick": "orianna",
+     "n": 7,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "miss-fortune",
+     "next_pick": "aurora",
+     "n": 12,
+     "rate": 0.28
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "darius",
+     "next_pick": "thresh",
+     "n": 4,
+     "rate": 0.15
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "darius",
+     "next_pick": "kaisa",
+     "n": 2,
+     "rate": 0.34
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "darius",
+     "next_pick": "gwen",
+     "n": 6,
+     "rate": 0.18
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "azir",
+     "next_pick": "corki",
+     "n": 11,
+     "rate": 0.2
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "azir",
+     "next_pick": "syndra",
+     "n": 8,
+     "rate": 0.16
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "kalista",
+     "next_pick": "rammus",
+     "n": 2,
+     "rate": 0.35
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "kalista",
+     "next_pick": "skarner",
+     "n": 4,
+     "rate": 0.2
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "vi",
+     "next_pick": "rammus",
+     "n": 3,
+     "rate": 0.18
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "vi",
+     "next_pick": "ziggs",
+     "n": 8,
+     "rate": 0.32
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "vi",
+     "next_pick": "sejuani",
+     "n": 6,
+     "rate": 0.37
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ksante",
+     "next_pick": "lucian",
+     "n": 12,
+     "rate": 0.11
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ksante",
+     "next_pick": "viktor",
+     "n": 7,
+     "rate": 0.24
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ksante",
+     "next_pick": "talon",
+     "n": 9,
+     "rate": 0.22
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jax",
+     "next_pick": "singed",
+     "n": 11,
+     "rate": 0.27
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jax",
+     "next_pick": "orianna",
+     "n": 3,
+     "rate": 0.32
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jax",
+     "next_pick": "aurora",
+     "n": 7,
+     "rate": 0.28
+    }
+   ],
+   "note": "Picks lock for both teams after each game; bans reset every game."
+  },
+  "1234": {
+   "locked_after_game": {
+    "1": [
+     "ashe",
+     "ezreal",
+     "jax",
+     "jinx",
+     "nautilus",
+     "nocturne",
+     "renekton",
+     "sejuani",
+     "senna",
+     "skarner"
+    ],
+    "2": [
+     "ambessa",
+     "ashe",
+     "aurora",
+     "bard",
+     "corki",
+     "ezreal",
+     "gwen",
+     "jax",
+     "jinx",
+     "kaisa",
+     "nautilus",
+     "nocturne",
+     "rammus",
+     "rell",
+     "renekton",
+     "sejuani",
+     "senna",
+     "skarner",
+     "vi",
+     "ziggs"
+    ]
+   },
+   "transitions": [
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "orianna",
+     "next_pick": "ziggs",
+     "n": 10,
+     "rate": 0.1
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "orianna",
+     "next_pick": "gwen",
+     "n": 2,
+     "rate": 0.24
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "orianna",
+     "next_pick": "corki",
+     "n": 10,
+     "rate": 0.22
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ambessa",
+     "next_pick": "ksante",
+     "n": 6,
+     "rate": 0.19
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ambessa",
+     "next_pick": "renekton",
+     "n": 11,
+     "rate": 0.11
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ambessa",
+     "next_pick": "gwen",
+     "n": 10,
+     "rate": 0.09
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "sejuani",
+     "next_pick": "renekton",
+     "n": 2,
+     "rate": 0.11
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "sejuani",
+     "next_pick": "miss-fortune",
+     "n": 6,
+     "rate": 0.18
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "sejuani",
+     "next_pick": "rammus",
+     "n": 9,
+     "rate": 0.32
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "viktor",
+     "next_pick": "thresh",
+     "n": 7,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "viktor",
+     "next_pick": "nocturne",
+     "n": 4,
+     "rate": 0.15
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "viktor",
+     "next_pick": "varus",
+     "n": 3,
+     "rate": 0.32
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "lucian",
+     "next_pick": "varus",
+     "n": 8,
+     "rate": 0.25
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "lucian",
+     "next_pick": "ksante",
+     "n": 2,
+     "rate": 0.21
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "kalista",
+     "next_pick": "xin-zhao",
+     "n": 9,
+     "rate": 0.3
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "kalista",
+     "next_pick": "leona",
+     "n": 12,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "kalista",
+     "next_pick": "orianna",
+     "n": 11,
+     "rate": 0.31
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "senna",
+     "next_pick": "ambessa",
+     "n": 12,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "senna",
+     "next_pick": "nocturne",
+     "n": 12,
+     "rate": 0.21
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "senna",
+     "next_pick": "hecarim",
+     "n": 6,
+     "rate": 0.11
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "nautilus",
+     "next_pick": "viktor",
+     "n": 3,
+     "rate": 0.34
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "nautilus",
+     "next_pick": "xin-zhao",
+     "n": 5,
+     "rate": 0.35
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "nautilus",
+     "next_pick": "rell",
+     "n": 5,
+     "rate": 0.23
+    }
+   ],
+   "note": "Picks lock for both teams after each game; bans reset every game."
+  },
+  "5678": {
+   "locked_after_game": {
+    "1": [
+     "ambessa",
+     "kalista",
+     "lucian",
+     "maokai",
+     "nautilus",
+     "nocturne",
+     "rell",
+     "renekton",
+     "sejuani",
+     "skarner"
+    ],
+    "2": [
+     "ambessa",
+     "aurora",
+     "azir",
+     "corki",
+     "darius",
+     "kaisa",
+     "kalista",
+     "ksante",
+     "lucian",
+     "maokai",
+     "nautilus",
+     "nocturne",
+     "orianna",
+     "rell",
+     "renekton",
+     "sejuani",
+     "skarner",
+     "thresh",
+     "xin-zhao",
+     "ziggs"
+    ]
+   },
+   "transitions": [
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rumble",
+     "next_pick": "jax",
+     "n": 12,
+     "rate": 0.35
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rumble",
+     "next_pick": "xin-zhao",
+     "n": 8,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rumble",
+     "next_pick": "ksante",
+     "n": 9,
+     "rate": 0.32
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "thresh",
+     "next_pick": "lucian",
+     "n": 2,
+     "rate": 0.24
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "thresh",
+     "next_pick": "syndra",
+     "n": 9,
+     "rate": 0.24
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "thresh",
+     "next_pick": "ziggs",
+     "n": 11,
+     "rate": 0.38
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "bard",
+     "next_pick": "vi",
+     "n": 10,
+     "rate": 0.09
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "bard",
+     "next_pick": "ashe",
+     "n": 11,
+     "rate": 0.18
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "bard",
+     "next_pick": "corki",
+     "n": 3,
+     "rate": 0.17
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "kalista",
+     "next_pick": "darius",
+     "n": 9,
+     "rate": 0.28
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "kalista",
+     "next_pick": "orianna",
+     "n": 12,
+     "rate": 0.19
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "kalista",
+     "next_pick": "yone",
+     "n": 8,
+     "rate": 0.09
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rell",
+     "next_pick": "ziggs",
+     "n": 7,
+     "rate": 0.22
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rell",
+     "next_pick": "orianna",
+     "n": 10,
+     "rate": 0.15
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ziggs",
+     "next_pick": "jax",
+     "n": 4,
+     "rate": 0.36
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ziggs",
+     "next_pick": "lucian",
+     "n": 8,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ziggs",
+     "next_pick": "renekton",
+     "n": 12,
+     "rate": 0.29
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "hecarim",
+     "n": 11,
+     "rate": 0.15
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "orianna",
+     "n": 3,
+     "rate": 0.29
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "leona",
+     "n": 4,
+     "rate": 0.14
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "corki",
+     "next_pick": "leona",
+     "n": 3,
+     "rate": 0.33
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "corki",
+     "next_pick": "lucian",
+     "n": 9,
+     "rate": 0.18
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "corki",
+     "next_pick": "vi",
+     "n": 5,
+     "rate": 0.26
+    }
+   ],
+   "note": "Picks lock for both teams after each game; bans reset every game."
+  },
+  "9012": {
+   "locked_after_game": {
+    "1": [
+     "azir",
+     "ezreal",
+     "jinx",
+     "leona",
+     "lucian",
+     "miss-fortune",
+     "rumble",
+     "syndra",
+     "talon",
+     "varus"
+    ],
+    "2": [
+     "ambessa",
+     "azir",
+     "bard",
+     "darius",
+     "ezreal",
+     "jax",
+     "jayce",
+     "jinx",
+     "kalista",
+     "ksante",
+     "leona",
+     "lucian",
+     "maokai",
+     "miss-fortune",
+     "rell",
+     "rumble",
+     "singed",
+     "syndra",
+     "talon",
+     "varus"
+    ]
+   },
+   "transitions": [
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "talon",
+     "next_pick": "thresh",
+     "n": 3,
+     "rate": 0.33
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "talon",
+     "next_pick": "renekton",
+     "n": 11,
+     "rate": 0.33
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "talon",
+     "next_pick": "yone",
+     "n": 3,
+     "rate": 0.34
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ezreal",
+     "next_pick": "jinx",
+     "n": 4,
+     "rate": 0.28
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ezreal",
+     "next_pick": "ksante",
+     "n": 5,
+     "rate": 0.37
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "syndra",
+     "next_pick": "leona",
+     "n": 10,
+     "rate": 0.24
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "syndra",
+     "next_pick": "ziggs",
+     "n": 3,
+     "rate": 0.13
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "syndra",
+     "next_pick": "thresh",
+     "n": 7,
+     "rate": 0.19
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "aurora",
+     "next_pick": "viktor",
+     "n": 9,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "aurora",
+     "next_pick": "yone",
+     "n": 2,
+     "rate": 0.16
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "aurora",
+     "next_pick": "rell",
+     "n": 9,
+     "rate": 0.19
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "sejuani",
+     "next_pick": "jinx",
+     "n": 6,
+     "rate": 0.2
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "sejuani",
+     "next_pick": "leona",
+     "n": 8,
+     "rate": 0.2
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "sejuani",
+     "next_pick": "skarner",
+     "n": 12,
+     "rate": 0.16
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jinx",
+     "next_pick": "senna",
+     "n": 4,
+     "rate": 0.34
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jinx",
+     "next_pick": "darius",
+     "n": 8,
+     "rate": 0.37
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jinx",
+     "next_pick": "ashe",
+     "n": 9,
+     "rate": 0.38
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ksante",
+     "next_pick": "senna",
+     "n": 9,
+     "rate": 0.13
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ksante",
+     "next_pick": "hecarim",
+     "n": 2,
+     "rate": 0.31
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ksante",
+     "next_pick": "rumble",
+     "n": 10,
+     "rate": 0.38
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "corki",
+     "next_pick": "skarner",
+     "n": 8,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "corki",
+     "next_pick": "jax",
+     "n": 4,
+     "rate": 0.22
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "corki",
+     "next_pick": "kaisa",
+     "n": 8,
+     "rate": 0.32
+    }
+   ],
+   "note": "Picks lock for both teams after each game; bans reset every game."
+  },
+  "3456": {
+   "locked_after_game": {
+    "1": [
+     "ambessa",
+     "corki",
+     "darius",
+     "gwen",
+     "kaisa",
+     "rammus",
+     "renekton",
+     "sejuani",
+     "senna",
+     "ziggs"
+    ],
+    "2": [
+     "ambessa",
+     "ashe",
+     "corki",
+     "darius",
+     "gwen",
+     "jax",
+     "jayce",
+     "kaisa",
+     "leona",
+     "orianna",
+     "rammus",
+     "renekton",
+     "sejuani",
+     "senna",
+     "singed",
+     "skarner",
+     "syndra",
+     "varus",
+     "xin-zhao",
+     "ziggs"
+    ]
+   },
+   "transitions": [
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "ezreal",
+     "n": 8,
+     "rate": 0.31
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "maokai",
+     "n": 4,
+     "rate": 0.25
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "jax",
+     "n": 10,
+     "rate": 0.17
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "maokai",
+     "next_pick": "skarner",
+     "n": 6,
+     "rate": 0.25
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "maokai",
+     "next_pick": "jinx",
+     "n": 12,
+     "rate": 0.13
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "maokai",
+     "next_pick": "syndra",
+     "n": 2,
+     "rate": 0.36
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "thresh",
+     "next_pick": "maokai",
+     "n": 5,
+     "rate": 0.35
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "thresh",
+     "next_pick": "bard",
+     "n": 6,
+     "rate": 0.31
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "thresh",
+     "next_pick": "varus",
+     "n": 10,
+     "rate": 0.12
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "talon",
+     "next_pick": "corki",
+     "n": 12,
+     "rate": 0.24
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "talon",
+     "next_pick": "hecarim",
+     "n": 3,
+     "rate": 0.1
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "talon",
+     "next_pick": "varus",
+     "n": 12,
+     "rate": 0.38
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "thresh",
+     "n": 2,
+     "rate": 0.23
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "ambessa",
+     "n": 5,
+     "rate": 0.34
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "gwen",
+     "n": 11,
+     "rate": 0.26
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rell",
+     "next_pick": "maokai",
+     "n": 7,
+     "rate": 0.18
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rell",
+     "next_pick": "lucian",
+     "n": 12,
+     "rate": 0.33
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rell",
+     "next_pick": "ashe",
+     "n": 11,
+     "rate": 0.3
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ambessa",
+     "next_pick": "singed",
+     "n": 3,
+     "rate": 0.18
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ambessa",
+     "next_pick": "senna",
+     "n": 11,
+     "rate": 0.14
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ambessa",
+     "next_pick": "kalista",
+     "n": 7,
+     "rate": 0.23
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "skarner",
+     "next_pick": "sejuani",
+     "n": 3,
+     "rate": 0.11
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "skarner",
+     "next_pick": "nautilus",
+     "n": 8,
+     "rate": 0.36
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "skarner",
+     "next_pick": "darius",
+     "n": 9,
+     "rate": 0.15
+    }
+   ],
+   "note": "Picks lock for both teams after each game; bans reset every game."
+  },
+  "7890": {
+   "locked_after_game": {
+    "1": [
+     "azir",
+     "bard",
+     "gwen",
+     "hecarim",
+     "kaisa",
+     "rammus",
+     "senna",
+     "syndra",
+     "varus",
+     "vi"
+    ],
+    "2": [
+     "ashe",
+     "aurora",
+     "azir",
+     "bard",
+     "gwen",
+     "hecarim",
+     "kaisa",
+     "kalista",
+     "ksante",
+     "maokai",
+     "nautilus",
+     "nocturne",
+     "rammus",
+     "senna",
+     "skarner",
+     "syndra",
+     "thresh",
+     "varus",
+     "vi",
+     "ziggs"
+    ]
+   },
+   "transitions": [
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "vi",
+     "next_pick": "orianna",
+     "n": 10,
+     "rate": 0.2
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "vi",
+     "next_pick": "ezreal",
+     "n": 3,
+     "rate": 0.27
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "vi",
+     "next_pick": "leona",
+     "n": 8,
+     "rate": 0.12
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "renekton",
+     "next_pick": "hecarim",
+     "n": 2,
+     "rate": 0.25
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "renekton",
+     "next_pick": "gwen",
+     "n": 3,
+     "rate": 0.2
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "renekton",
+     "next_pick": "ziggs",
+     "n": 7,
+     "rate": 0.18
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "viktor",
+     "next_pick": "vi",
+     "n": 4,
+     "rate": 0.33
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "viktor",
+     "next_pick": "rumble",
+     "n": 8,
+     "rate": 0.1
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "viktor",
+     "next_pick": "sejuani",
+     "n": 6,
+     "rate": 0.36
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jinx",
+     "next_pick": "jayce",
+     "n": 2,
+     "rate": 0.12
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jinx",
+     "next_pick": "miss-fortune",
+     "n": 7,
+     "rate": 0.1
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jinx",
+     "next_pick": "vi",
+     "n": 2,
+     "rate": 0.21
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "senna",
+     "next_pick": "gwen",
+     "n": 7,
+     "rate": 0.33
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "senna",
+     "next_pick": "ambessa",
+     "n": 9,
+     "rate": 0.35
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "senna",
+     "next_pick": "thresh",
+     "n": 11,
+     "rate": 0.12
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "yone",
+     "next_pick": "viktor",
+     "n": 9,
+     "rate": 0.29
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "yone",
+     "next_pick": "jinx",
+     "n": 4,
+     "rate": 0.36
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "yone",
+     "next_pick": "renekton",
+     "n": 7,
+     "rate": 0.11
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "nocturne",
+     "n": 5,
+     "rate": 0.37
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "darius",
+     "n": 7,
+     "rate": 0.25
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "singed",
+     "n": 12,
+     "rate": 0.36
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "lucian",
+     "next_pick": "aurora",
+     "n": 2,
+     "rate": 0.26
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "lucian",
+     "next_pick": "skarner",
+     "n": 6,
+     "rate": 0.26
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "lucian",
+     "next_pick": "leona",
+     "n": 3,
+     "rate": 0.29
+    }
+   ],
+   "note": "Picks lock for both teams after each game; bans reset every game."
+  },
+  "2468": {
+   "locked_after_game": {
+    "1": [
+     "corki",
+     "gwen",
+     "lucian",
+     "maokai",
+     "orianna",
+     "rell",
+     "rumble",
+     "senna",
+     "skarner",
+     "syndra"
+    ],
+    "2": [
+     "corki",
+     "darius",
+     "gwen",
+     "jax",
+     "leona",
+     "lucian",
+     "maokai",
+     "miss-fortune",
+     "orianna",
+     "rammus",
+     "rell",
+     "rumble",
+     "sejuani",
+     "senna",
+     "skarner",
+     "syndra",
+     "talon",
+     "viktor",
+     "xin-zhao",
+     "ziggs"
+    ]
+   },
+   "transitions": [
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "skarner",
+     "next_pick": "nautilus",
+     "n": 2,
+     "rate": 0.36
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "skarner",
+     "next_pick": "miss-fortune",
+     "n": 7,
+     "rate": 0.2
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "skarner",
+     "next_pick": "darius",
+     "n": 3,
+     "rate": 0.12
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "maokai",
+     "next_pick": "ksante",
+     "n": 6,
+     "rate": 0.13
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "maokai",
+     "next_pick": "leona",
+     "n": 6,
+     "rate": 0.33
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "kaisa",
+     "next_pick": "sejuani",
+     "n": 12,
+     "rate": 0.13
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "kaisa",
+     "next_pick": "ambessa",
+     "n": 11,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "kaisa",
+     "next_pick": "darius",
+     "n": 4,
+     "rate": 0.09
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "corki",
+     "n": 3,
+     "rate": 0.18
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "ambessa",
+     "n": 8,
+     "rate": 0.37
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "singed",
+     "n": 6,
+     "rate": 0.2
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ezreal",
+     "next_pick": "yone",
+     "n": 5,
+     "rate": 0.32
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ezreal",
+     "next_pick": "corki",
+     "n": 11,
+     "rate": 0.16
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ezreal",
+     "next_pick": "rell",
+     "n": 10,
+     "rate": 0.32
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "vi",
+     "next_pick": "singed",
+     "n": 2,
+     "rate": 0.18
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "vi",
+     "next_pick": "yone",
+     "n": 10,
+     "rate": 0.21
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "vi",
+     "next_pick": "aurora",
+     "n": 9,
+     "rate": 0.09
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rumble",
+     "next_pick": "ashe",
+     "n": 10,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rumble",
+     "next_pick": "aurora",
+     "n": 12,
+     "rate": 0.11
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jax",
+     "next_pick": "syndra",
+     "n": 11,
+     "rate": 0.21
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jax",
+     "next_pick": "viktor",
+     "n": 3,
+     "rate": 0.35
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jax",
+     "next_pick": "ambessa",
+     "n": 10,
+     "rate": 0.15
+    }
+   ],
+   "note": "Picks lock for both teams after each game; bans reset every game."
+  },
+  "1357": {
+   "locked_after_game": {
+    "1": [
+     "bard",
+     "ezreal",
+     "hecarim",
+     "kalista",
+     "leona",
+     "maokai",
+     "nautilus",
+     "sejuani",
+     "thresh",
+     "xin-zhao"
+    ],
+    "2": [
+     "ambessa",
+     "bard",
+     "corki",
+     "darius",
+     "ezreal",
+     "hecarim",
+     "jayce",
+     "kaisa",
+     "kalista",
+     "leona",
+     "maokai",
+     "nautilus",
+     "nocturne",
+     "rammus",
+     "rumble",
+     "sejuani",
+     "syndra",
+     "thresh",
+     "xin-zhao",
+     "yone"
+    ]
+   },
+   "transitions": [
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "aurora",
+     "next_pick": "ezreal",
+     "n": 11,
+     "rate": 0.1
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "aurora",
+     "next_pick": "leona",
+     "n": 3,
+     "rate": 0.21
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "aurora",
+     "next_pick": "maokai",
+     "n": 3,
+     "rate": 0.35
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "lucian",
+     "next_pick": "syndra",
+     "n": 5,
+     "rate": 0.28
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "lucian",
+     "next_pick": "aurora",
+     "n": 7,
+     "rate": 0.36
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "lucian",
+     "next_pick": "nautilus",
+     "n": 7,
+     "rate": 0.28
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "varus",
+     "next_pick": "thresh",
+     "n": 12,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "varus",
+     "next_pick": "aurora",
+     "n": 7,
+     "rate": 0.15
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "varus",
+     "next_pick": "kalista",
+     "n": 11,
+     "rate": 0.19
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "singed",
+     "next_pick": "viktor",
+     "n": 9,
+     "rate": 0.08
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "singed",
+     "next_pick": "xin-zhao",
+     "n": 2,
+     "rate": 0.3
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "singed",
+     "next_pick": "lucian",
+     "n": 8,
+     "rate": 0.26
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "talon",
+     "next_pick": "vi",
+     "n": 3,
+     "rate": 0.33
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "talon",
+     "next_pick": "rammus",
+     "n": 12,
+     "rate": 0.29
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "talon",
+     "next_pick": "maokai",
+     "n": 10,
+     "rate": 0.09
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "thresh",
+     "n": 8,
+     "rate": 0.34
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "yone",
+     "n": 7,
+     "rate": 0.2
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "talon",
+     "n": 2,
+     "rate": 0.12
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jinx",
+     "next_pick": "hecarim",
+     "n": 2,
+     "rate": 0.15
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jinx",
+     "next_pick": "rell",
+     "n": 2,
+     "rate": 0.32
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jinx",
+     "next_pick": "thresh",
+     "n": 12,
+     "rate": 0.37
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ziggs",
+     "next_pick": "talon",
+     "n": 11,
+     "rate": 0.28
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ziggs",
+     "next_pick": "rell",
+     "n": 5,
+     "rate": 0.15
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ziggs",
+     "next_pick": "skarner",
+     "n": 9,
+     "rate": 0.39
+    }
+   ],
+   "note": "Picks lock for both teams after each game; bans reset every game."
+  },
+  "1122": {
+   "locked_after_game": {
+    "1": [
+     "aurora",
+     "ezreal",
+     "jayce",
+     "lucian",
+     "rammus",
+     "rell",
+     "vi",
+     "xin-zhao",
+     "yone",
+     "ziggs"
+    ],
+    "2": [
+     "aurora",
+     "darius",
+     "ezreal",
+     "hecarim",
+     "jayce",
+     "jinx",
+     "lucian",
+     "nautilus",
+     "rammus",
+     "rell",
+     "renekton",
+     "sejuani",
+     "senna",
+     "singed",
+     "talon",
+     "vi",
+     "viktor",
+     "xin-zhao",
+     "yone",
+     "ziggs"
+    ]
+   },
+   "transitions": [
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "gwen",
+     "next_pick": "senna",
+     "n": 12,
+     "rate": 0.09
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "gwen",
+     "next_pick": "aurora",
+     "n": 12,
+     "rate": 0.25
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "gwen",
+     "next_pick": "rell",
+     "n": 6,
+     "rate": 0.3
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "miss-fortune",
+     "next_pick": "renekton",
+     "n": 12,
+     "rate": 0.3
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "miss-fortune",
+     "next_pick": "xin-zhao",
+     "n": 12,
+     "rate": 0.1
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "miss-fortune",
+     "next_pick": "nautilus",
+     "n": 7,
+     "rate": 0.22
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "azir",
+     "next_pick": "darius",
+     "n": 12,
+     "rate": 0.25
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "azir",
+     "next_pick": "aurora",
+     "n": 9,
+     "rate": 0.2
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "azir",
+     "next_pick": "yone",
+     "n": 2,
+     "rate": 0.36
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "viktor",
+     "next_pick": "ashe",
+     "n": 8,
+     "rate": 0.25
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "viktor",
+     "next_pick": "corki",
+     "n": 7,
+     "rate": 0.08
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "viktor",
+     "next_pick": "aurora",
+     "n": 5,
+     "rate": 0.19
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "bard",
+     "next_pick": "gwen",
+     "n": 8,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "bard",
+     "next_pick": "rumble",
+     "n": 5,
+     "rate": 0.14
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "bard",
+     "next_pick": "ashe",
+     "n": 7,
+     "rate": 0.18
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "nocturne",
+     "next_pick": "ksante",
+     "n": 8,
+     "rate": 0.34
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "nocturne",
+     "next_pick": "rumble",
+     "n": 11,
+     "rate": 0.34
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "nocturne",
+     "next_pick": "orianna",
+     "n": 7,
+     "rate": 0.35
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "varus",
+     "next_pick": "kalista",
+     "n": 5,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "varus",
+     "next_pick": "ksante",
+     "n": 2,
+     "rate": 0.34
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "varus",
+     "next_pick": "orianna",
+     "n": 10,
+     "rate": 0.33
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ashe",
+     "next_pick": "azir",
+     "n": 9,
+     "rate": 0.32
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ashe",
+     "next_pick": "lucian",
+     "n": 12,
+     "rate": 0.22
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ashe",
+     "next_pick": "nocturne",
+     "n": 3,
+     "rate": 0.11
+    }
+   ],
+   "note": "Picks lock for both teams after each game; bans reset every game."
+  },
+  "3344": {
+   "locked_after_game": {
+    "1": [
+     "azir",
+     "corki",
+     "ezreal",
+     "kaisa",
+     "nocturne",
+     "sejuani",
+     "senna",
+     "singed",
+     "thresh",
+     "viktor"
+    ],
+    "2": [
+     "ashe",
+     "azir",
+     "corki",
+     "darius",
+     "ezreal",
+     "hecarim",
+     "kaisa",
+     "ksante",
+     "nautilus",
+     "nocturne",
+     "renekton",
+     "rumble",
+     "sejuani",
+     "senna",
+     "singed",
+     "skarner",
+     "thresh",
+     "vi",
+     "viktor",
+     "ziggs"
+    ]
+   },
+   "transitions": [
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "singed",
+     "next_pick": "renekton",
+     "n": 11,
+     "rate": 0.11
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "singed",
+     "next_pick": "nautilus",
+     "n": 12,
+     "rate": 0.38
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "singed",
+     "next_pick": "nocturne",
+     "n": 2,
+     "rate": 0.23
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "jax",
+     "n": 3,
+     "rate": 0.11
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "bard",
+     "n": 11,
+     "rate": 0.31
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "rell",
+     "n": 11,
+     "rate": 0.33
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ksante",
+     "next_pick": "rell",
+     "n": 12,
+     "rate": 0.24
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ksante",
+     "next_pick": "gwen",
+     "n": 7,
+     "rate": 0.21
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ksante",
+     "next_pick": "viktor",
+     "n": 11,
+     "rate": 0.22
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "darius",
+     "next_pick": "kalista",
+     "n": 2,
+     "rate": 0.12
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "darius",
+     "next_pick": "viktor",
+     "n": 11,
+     "rate": 0.22
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "darius",
+     "next_pick": "ezreal",
+     "n": 12,
+     "rate": 0.32
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ashe",
+     "next_pick": "ambessa",
+     "n": 4,
+     "rate": 0.13
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ashe",
+     "next_pick": "bard",
+     "n": 6,
+     "rate": 0.27
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ashe",
+     "next_pick": "maokai",
+     "n": 6,
+     "rate": 0.2
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "xin-zhao",
+     "next_pick": "senna",
+     "n": 12,
+     "rate": 0.3
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "xin-zhao",
+     "next_pick": "bard",
+     "n": 2,
+     "rate": 0.16
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "renekton",
+     "next_pick": "syndra",
+     "n": 7,
+     "rate": 0.14
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "renekton",
+     "next_pick": "corki",
+     "n": 5,
+     "rate": 0.28
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "renekton",
+     "next_pick": "nautilus",
+     "n": 5,
+     "rate": 0.33
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "nocturne",
+     "next_pick": "jax",
+     "n": 9,
+     "rate": 0.27
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "nocturne",
+     "next_pick": "rell",
+     "n": 7,
+     "rate": 0.35
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "nocturne",
+     "next_pick": "orianna",
+     "n": 11,
+     "rate": 0.39
+    }
+   ],
+   "note": "Picks lock for both teams after each game; bans reset every game."
+  },
+  "5566": {
+   "locked_after_game": {
+    "1": [
+     "ambessa",
+     "darius",
+     "ezreal",
+     "jax",
+     "ksante",
+     "leona",
+     "nocturne",
+     "renekton",
+     "vi",
+     "yone"
+    ],
+    "2": [
+     "ambessa",
+     "darius",
+     "ezreal",
+     "jax",
+     "ksante",
+     "leona",
+     "lucian",
+     "miss-fortune",
+     "nautilus",
+     "nocturne",
+     "orianna",
+     "rammus",
+     "renekton",
+     "sejuani",
+     "senna",
+     "syndra",
+     "vi",
+     "xin-zhao",
+     "yone",
+     "ziggs"
+    ]
+   },
+   "transitions": [
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "orianna",
+     "next_pick": "xin-zhao",
+     "n": 2,
+     "rate": 0.26
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "orianna",
+     "next_pick": "azir",
+     "n": 4,
+     "rate": 0.17
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "orianna",
+     "next_pick": "talon",
+     "n": 5,
+     "rate": 0.28
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jax",
+     "next_pick": "hecarim",
+     "n": 5,
+     "rate": 0.14
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jax",
+     "next_pick": "ezreal",
+     "n": 4,
+     "rate": 0.15
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jax",
+     "next_pick": "rumble",
+     "n": 6,
+     "rate": 0.31
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "singed",
+     "next_pick": "jax",
+     "n": 4,
+     "rate": 0.14
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "singed",
+     "next_pick": "syndra",
+     "n": 4,
+     "rate": 0.35
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "singed",
+     "next_pick": "kalista",
+     "n": 3,
+     "rate": 0.09
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "viktor",
+     "n": 7,
+     "rate": 0.38
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "singed",
+     "n": 6,
+     "rate": 0.23
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "yone",
+     "n": 7,
+     "rate": 0.34
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "leona",
+     "n": 8,
+     "rate": 0.36
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "senna",
+     "n": 3,
+     "rate": 0.12
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "nocturne",
+     "n": 4,
+     "rate": 0.33
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "miss-fortune",
+     "next_pick": "rell",
+     "n": 7,
+     "rate": 0.18
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "miss-fortune",
+     "next_pick": "maokai",
+     "n": 8,
+     "rate": 0.39
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "miss-fortune",
+     "next_pick": "singed",
+     "n": 5,
+     "rate": 0.37
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "xin-zhao",
+     "next_pick": "nocturne",
+     "n": 10,
+     "rate": 0.17
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "xin-zhao",
+     "next_pick": "bard",
+     "n": 4,
+     "rate": 0.18
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "xin-zhao",
+     "next_pick": "rell",
+     "n": 2,
+     "rate": 0.28
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "hecarim",
+     "next_pick": "aurora",
+     "n": 11,
+     "rate": 0.36
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "hecarim",
+     "next_pick": "viktor",
+     "n": 5,
+     "rate": 0.31
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "hecarim",
+     "next_pick": "jinx",
+     "n": 9,
+     "rate": 0.33
+    }
+   ],
+   "note": "Picks lock for both teams after each game; bans reset every game."
+  },
+  "7788": {
+   "locked_after_game": {
+    "1": [
+     "azir",
+     "gwen",
+     "hecarim",
+     "jinx",
+     "leona",
+     "nocturne",
+     "renekton",
+     "singed",
+     "skarner",
+     "vi"
+    ],
+    "2": [
+     "ambessa",
+     "ashe",
+     "azir",
+     "bard",
+     "gwen",
+     "hecarim",
+     "jayce",
+     "jinx",
+     "leona",
+     "miss-fortune",
+     "nautilus",
+     "nocturne",
+     "orianna",
+     "renekton",
+     "senna",
+     "singed",
+     "skarner",
+     "thresh",
+     "vi",
+     "ziggs"
+    ]
+   },
+   "transitions": [
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "bard",
+     "next_pick": "kalista",
+     "n": 6,
+     "rate": 0.22
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "bard",
+     "next_pick": "rammus",
+     "n": 8,
+     "rate": 0.26
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "bard",
+     "next_pick": "jayce",
+     "n": 7,
+     "rate": 0.16
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "skarner",
+     "n": 9,
+     "rate": 0.25
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "viktor",
+     "n": 5,
+     "rate": 0.27
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rammus",
+     "next_pick": "ziggs",
+     "n": 9,
+     "rate": 0.24
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "nocturne",
+     "next_pick": "jax",
+     "n": 9,
+     "rate": 0.22
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "nocturne",
+     "next_pick": "nautilus",
+     "n": 7,
+     "rate": 0.34
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "nocturne",
+     "next_pick": "thresh",
+     "n": 7,
+     "rate": 0.17
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ezreal",
+     "next_pick": "rumble",
+     "n": 5,
+     "rate": 0.16
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ezreal",
+     "next_pick": "miss-fortune",
+     "n": 3,
+     "rate": 0.19
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ezreal",
+     "next_pick": "thresh",
+     "n": 3,
+     "rate": 0.17
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "jinx",
+     "n": 6,
+     "rate": 0.38
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "maokai",
+     "n": 3,
+     "rate": 0.12
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "jayce",
+     "next_pick": "skarner",
+     "n": 7,
+     "rate": 0.09
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ashe",
+     "next_pick": "rell",
+     "n": 6,
+     "rate": 0.32
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ashe",
+     "next_pick": "jax",
+     "n": 12,
+     "rate": 0.35
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "ashe",
+     "next_pick": "varus",
+     "n": 5,
+     "rate": 0.31
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rell",
+     "next_pick": "viktor",
+     "n": 2,
+     "rate": 0.33
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rell",
+     "next_pick": "maokai",
+     "n": 6,
+     "rate": 0.34
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "rell",
+     "next_pick": "varus",
+     "n": 8,
+     "rate": 0.38
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "thresh",
+     "next_pick": "bard",
+     "n": 12,
+     "rate": 0.24
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "thresh",
+     "next_pick": "xin-zhao",
+     "n": 4,
+     "rate": 0.36
+    },
+    {
+     "from_game": 1,
+     "to_game": 2,
+     "if_picked": "thresh",
+     "next_pick": "orianna",
+     "n": 5,
+     "rate": 0.15
+    }
+   ],
+   "note": "Picks lock for both teams after each game; bans reset every game."
+  }
+ }
+}

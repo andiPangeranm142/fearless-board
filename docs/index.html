@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEARLESS BOARD - C9 LoL Draft Command Center</title>
+<meta name="description" content="A Fearless Draft-ready League of Legends draft console. Simulate full pick/ban phases across a best-of series, read opponent draft DNA from 1,741 pro games, and see the live win-rate impact of every pick.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a1428'/%3E%3Ctext x='32' y='46' font-family='Arial Narrow, sans-serif' font-size='40' font-weight='bold' fill='%23c9a227' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <div class="kicker">Cloud9 x JetBrains Hackathon 2026 &middot; Category 2 &middot; League of Legends</div>
+      <h1 class="wordmark">Fearless <em>Board</em></h1>
+      <div class="kicker" style="color: var(--ink-2); letter-spacing: 0.08em;">C9 LoL Draft Command Center</div>
+    </div>
+    <div class="masthead-meta" id="masthead-meta">
+      <strong>Data:</strong> <span id="meta-summary">loading aggregates&hellip;</span><br>
+      <span id="meta-note"></span>
+      <span class="fixture-flag hidden" id="fixture-flag">Sample data: fixture aggregates, not the full pipeline output yet.</span>
+    </div>
+  </div>
+</header>
+
+<div class="controls no-print" role="group" aria-label="Draft setup">
+  <div class="control">
+    <label for="opponent-select">Opponent (red side)</label>
+    <select id="opponent-select"></select>
+  </div>
+  <div class="control">
+    <label for="format-select">Series format</label>
+    <select id="format-select">
+      <option value="BO5" selected>BO5 (first to 3)</option>
+      <option value="BO3">BO3 (first to 2)</option>
+    </select>
+  </div>
+  <div class="control">
+    <label for="dna-game-select">DNA game filter</label>
+    <select id="dna-game-select">
+      <option value="all" selected>All games</option>
+      <option value="1">Game 1</option>
+      <option value="2">Game 2</option>
+      <option value="3">Game 3</option>
+      <option value="4">Game 4</option>
+      <option value="5">Game 5</option>
+    </select>
+  </div>
+  <div class="control">
+    <label for="dna-side-select">DNA side filter</label>
+    <select id="dna-side-select">
+      <option value="all" selected>Both sides</option>
+      <option value="blue">Blue side</option>
+      <option value="red">Red side</option>
+    </select>
+  </div>
+</div>
+
+<main id="main">
+  <div class="loading" id="loading">Loading draft data&hellip;</div>
+
+  <!-- 1. Draft board (the hero of this page) -->
+  <section id="board-section" aria-labelledby="board-heading" hidden>
+    <div class="section-head">
+      <span class="rule-no">01</span>
+      <h2 id="board-heading">Draft Board</h2>
+      <p>Fearless Draft simulator. Picks lock for both teams once a game ends; bans reset every game. Click a champion in the pool to play the current step.</p>
+    </div>
+
+    <div class="board" id="board" aria-describedby="board-summary">
+      <div class="team-col blue" aria-label="Blue side">
+        <div class="team-head"><h3 id="blue-team-name">Blue</h3><span class="score num" id="blue-score">0</span></div>
+        <ul class="slot-list" id="blue-picks"></ul>
+        <div class="ban-row"><h4>Bans</h4><ul class="ban-chips" id="blue-bans"></ul></div>
+      </div>
+
+      <div class="timeline" aria-label="Draft order timeline">
+        <h3>Draft order</h3>
+        <div class="game-label" id="game-label">Game 1 of 5</div>
+        <ol id="timeline-list"></ol>
+      </div>
+
+      <div class="team-col red" aria-label="Red side">
+        <div class="team-head"><h3 id="red-team-name">Red</h3><span class="score num" id="red-score">0</span></div>
+        <ul class="slot-list" id="red-picks"></ul>
+        <div class="ban-row"><h4>Bans</h4><ul class="ban-chips" id="red-bans"></ul></div>
+      </div>
+    </div>
+
+    <p id="board-summary" class="sr-only" aria-live="polite"></p>
+    <div class="sr-only" aria-live="polite" id="live-region"></div>
+
+    <div class="board-actions">
+      <button class="btn ghost" id="btn-undo" type="button">Undo</button>
+      <button class="btn ghost" id="btn-redo" type="button">Redo</button>
+      <button class="btn" id="btn-next-game" type="button" disabled>Lock picks, start next game</button>
+      <button class="btn ghost" id="btn-blue-won" type="button" disabled>Blue won this game</button>
+      <button class="btn ghost" id="btn-red-won" type="button" disabled>Red won this game</button>
+      <button class="btn gold" id="btn-save" type="button">Save scenario</button>
+      <button class="btn ghost" id="btn-reset" type="button">Reset series</button>
+      <span class="board-status" id="board-status"></span>
+    </div>
+
+    <div class="winrate" aria-label="Live draft win-rate impact">
+      <div class="winrate-top">
+        <h3>Live draft win-rate impact</h3>
+        <span class="winrate-big num"><span id="wr-blue">50.0%</span><span class="delta" id="wr-delta"></span></span>
+        <span class="num" id="wr-red-label">Red 50.0%</span>
+      </div>
+      <div class="winrate-bar" role="img" aria-label="Blue win-rate bar" id="wr-bar">
+        <div class="fill-blue" id="wr-bar-fill" style="width: 50%"></div>
+      </div>
+      <p class="winrate-note" id="wr-note">No picks yet. The model starts from the blue-side baseline.</p>
+      <details class="winrate-note">
+        <summary>How this number is calibrated (read before trusting it)</summary>
+        <div id="wr-calibration"></div>
+      </details>
+    </div>
+
+    <h3 class="subhead">Champion pool</h3>
+    <div class="pool-tools">
+      <div class="control">
+        <label for="pool-search">Search champions</label>
+        <input type="text" id="pool-search" placeholder="Type a champion name" autocomplete="off">
+      </div>
+      <div class="role-filter" role="group" aria-label="Filter by role" id="role-filter">
+        <button type="button" data-role="all" aria-pressed="true">All</button>
+        <button type="button" data-role="top" aria-pressed="false">Top</button>
+        <button type="button" data-role="jungle" aria-pressed="false">Jungle</button>
+        <button type="button" data-role="mid" aria-pressed="false">Mid</button>
+        <button type="button" data-role="adc" aria-pressed="false">ADC</button>
+        <button type="button" data-role="support" aria-pressed="false">Support</button>
+      </div>
+    </div>
+    <ul class="pool" id="pool"></ul>
+    <p class="pool-count num" id="pool-count"></p>
+
+    <h3 class="subhead">Saved scenarios</h3>
+    <ul class="scenario-list" id="scenario-list"></ul>
+  </section>
+
+  <!-- 2. Opponent Draft DNA -->
+  <section id="dna-section" aria-labelledby="dna-heading" hidden>
+    <div class="section-head">
+      <span class="rule-no">02</span>
+      <h2 id="dna-heading">Opponent Draft DNA</h2>
+      <p id="dna-intro">Pick and ban tendencies for the selected opponent, split by game number, side and patch where the data supports it.</p>
+      <span class="src" id="dna-src"></span>
+    </div>
+    <p class="tendency" id="dna-tendency"></p>
+    <div class="dna-grid">
+      <div>
+        <h3 class="subhead">Most picked</h3>
+        <div class="ledger-wrap"><table class="ledger" id="dna-picks">
+          <thead><tr><th>Champion</th><th class="num">Games picked</th><th class="num">Pick rate</th><th class="num">Win rate</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3 class="subhead">Most banned</h3>
+        <div class="ledger-wrap"><table class="ledger" id="dna-bans">
+          <thead><tr><th>Champion</th><th class="num">Games banned</th><th class="num">Ban rate</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+    </div>
+    <h3 class="subhead">Comfort picks per player</h3>
+    <div class="ledger-wrap"><table class="ledger" id="dna-comfort">
+      <thead><tr><th>Player</th><th>Role</th><th>Champion</th><th class="num">Games</th><th class="num">Win rate</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <!-- 3. How to Win -->
+  <section id="htw-section" aria-labelledby="htw-heading" hidden>
+    <div class="section-head">
+      <span class="rule-no">03</span>
+      <h2 id="htw-heading">How to Win</h2>
+      <p>Data-driven counter-strategy cards for the selected opponent. Every card shows its sample size and interval; within-Fearless comparisons only, there is no standard-draft baseline in this dataset.</p>
+    </div>
+    <ul class="htw-list" id="htw-list"></ul>
+  </section>
+
+  <!-- 4. Macro context -->
+  <section id="macro-section" aria-labelledby="macro-heading" hidden>
+    <div class="section-head">
+      <span class="rule-no">04</span>
+      <h2 id="macro-heading">Macro Context</h2>
+      <p>Jungle first-clear archetypes and early-game objective setups for the selected opponent. Positions are coarse waypoints from event-driven samples, not second-by-second replays.</p>
+    </div>
+    <div class="macro-grid">
+      <div class="map-box">
+        <h3 class="subhead" style="margin-top:0">Jungle first-clear routes</h3>
+        <div id="jungle-map"></div>
+        <p class="map-legend" id="jungle-legend"></p>
+      </div>
+      <div>
+        <h3 class="subhead" style="margin-top:0">Early objective setup</h3>
+        <div class="ledger-wrap"><table class="ledger" id="obj-table">
+          <thead><tr><th>Objective</th><th class="num">Median</th><th class="num">P25 - P75</th><th class="num">Secure rate</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="tendency" id="obj-note" style="margin-top:8px"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Prep sheet -->
+  <section id="prep" aria-labelledby="prep-heading" hidden>
+    <div class="section-head">
+      <span class="rule-no">05</span>
+      <h2 id="prep-heading">Draft Prep Sheet</h2>
+      <p>One page: priority ban and pick plan, opponent DNA, macro notes. Print it or save it as PDF.</p>
+    </div>
+    <div class="prep-sheet" id="prep-sheet"></div>
+    <div class="board-actions no-print">
+      <button class="btn" id="btn-print" type="button">Print / save as PDF</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <p><strong>FEARLESS BOARD.</strong> Cloud9 x JetBrains Hackathon 2026, Category 2 (League of Legends). Second entry by the same author; the first entry (SIGHTLINE, Category 1 VALORANT) is a separate project.</p>
+    <p id="foot-method">Method: logistic regression over 20 draft slots plus patch, side and historical team strength, trained on 1,695 clean games and validated out-of-sample by time (train up to patch 15.17, test on 16.x). 44 games from 18 invalid series are quarantined and excluded. The dataset is 100% Fearless Draft (570/570 multi-game series, zero pick overlap), so all comparisons are within Fearless; there is no standard-draft baseline.</p>
+    <p>Data: GRID LoL, 745 series / 1,741 games, 15 Jan 2025 - 13 Oct 2026, patches 15.1 - 16.17. Champion roles are a curated manual mapping; the raw data carries no role field. Gold has no discrete event in the feed; position samples are event-driven (about 1 per 4 seconds in the first 10 minutes), so jungle routes are coarse archetypes.</p>
+    <p>All interface text is in English. No external requests are made by this page: fonts are self-hosted, data is local JSON.</p>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

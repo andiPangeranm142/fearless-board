@@ -1,0 +1,167 @@
+// FEARLESS BOARD - data loader.
+// Loads the 10 aggregate files from docs/data/ per DATA_SPEC section 6.1
+// and normalizes them into a single `Data` object. The loader tolerates
+// field-name variants so the real pipeline aggregates (same contract, minor
+// naming differences) drop in without a code change. Fixture files carry
+// "fixture": true and are labelled as sample data in the UI.
+import { createSeries } from "./fearless.js";
+
+const FILES = [
+  "meta.json", "draft_dna.json", "pickban_rates.json", "fearless_pool.json",
+  "model.json", "model_rows.json", "jungle_routes.json", "objectives.json",
+  "how_to_win.json", "series_index.json",
+];
+
+function pick(obj, ...keys) {
+  for (const k of keys) {
+    if (obj && obj[k] !== undefined && obj[k] !== null) return obj[k];
+  }
+  return undefined;
+}
+
+export async function loadData(base = "data/") {
+  const out = { loaded: {}, failed: [], fixture: false };
+  for (const f of FILES) {
+    try {
+      const res = await fetch(base + f, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      out.loaded[f] = await res.json();
+    } catch (err) {
+      out.failed.push({ file: f, error: String(err) });
+    }
+  }
+  if (out.failed.length) {
+    throw new Error(`Failed to load: ${out.failed.map((x) => x.file).join(", ")}`);
+  }
+  return normalize(out.loaded);
+}
+
+function normalize(raw) {
+  const meta = raw["meta.json"] || {};
+  const dna = raw["draft_dna.json"] || {};
+  const rates = raw["pickban_rates.json"] || {};
+  const pool = raw["fearless_pool.json"] || {};
+  const model = raw["model.json"] || {};
+  const modelRows = raw["model_rows.json"] || {};
+  const jungle = raw["jungle_routes.json"] || {};
+  const objectives = raw["objectives.json"] || {};
+  const howToWin = raw["how_to_win.json"] || {};
+  const seriesIndex = raw["series_index.json"] || {};
+
+  const teams = pick(meta, "teams") || [];
+  const champions = pick(meta, "champions") || [];
+  const players = pick(meta, "players") || [];
+
+  const teamById = new Map(teams.map((t) => [String(t.id), t]));
+  const champById = new Map(champions.map((c) => [String(c.id), c]));
+
+  const teamStrength = {};
+  for (const t of teams) {
+    const g = t.games || 0;
+    const w = t.wins || 0;
+    teamStrength[String(t.id)] = g > 0 ? w / g - 0.5 : 0;
+  }
+
+  const fixture = Boolean(meta.fixture) || Boolean(model.fixture);
+  const data = {
+    fixture,
+    dataVersion: pick(meta, "data_version", "version") || "unknown",
+    meta,
+    teams, champions, players, teamById, champById, teamStrength,
+    dna: pick(dna, "teams") || {},
+    rates: pick(rates, "rates") || [],
+    pool: pick(pool, "teams") || {},
+    model,
+    modelRows: pick(modelRows, "rows") || [],
+    jungleArchetypes: pick(jungle, "archetypes") || {},
+    jungleTraces: pick(jungle, "raw_traces", "traces") || {},
+    objectives: pick(objectives, "teams") || {},
+    c9Timeline: pick(objectives, "c9_timeline", "timeline") || [],
+    howToWinCards: pick(howToWin, "cards") || [],
+    series: pick(seriesIndex, "series") || [],
+    demoHighlight: pick(seriesIndex, "demo_highlight") || null,
+    quarantine: pick(meta, "quarantine") || { series: [], games: 0 },
+    baselineBlue: meta.baseline_blue_winrate ?? 0.528,
+  };
+  return data;
+}
+
+// --- Lookups ---------------------------------------------------------------
+
+export function teamName(data, id) {
+  const t = data.teamById.get(String(id));
+  return t ? t.name : String(id);
+}
+
+export function teamTag(data, id) {
+  const t = data.teamById.get(String(id));
+  return t ? (t.tag || t.name) : String(id);
+}
+
+export function champName(data, id) {
+  const c = data.champById.get(String(id));
+  return c ? c.name : String(id);
+}
+
+export function champRole(data, id) {
+  const c = data.champById.get(String(id));
+  return c ? (c.role || "unknown") : "unknown";
+}
+
+// Opponent Draft DNA: rows for one team, optionally filtered by game number
+// and side. Returns { picks, bans, comfort, tendencies } with n and wins.
+export function dnaFor(data, teamId, { game = null, side = null } = {}) {
+  const entry = data.dna[String(teamId)] || { picks: [], bans: [], comfort: [], tendencies: {} };
+  const match = (r) => (game === null || r.game === game) && (side === null || r.side === side);
+  const agg = (rows) => {
+    const byChamp = new Map();
+    for (const r of rows) {
+      if (!match(r)) continue;
+      const cur = byChamp.get(r.champion) || { champion: r.champion, n: 0, wins: 0 };
+      cur.n += r.n || 0;
+      cur.wins += r.wins || 0;
+      byChamp.set(r.champion, cur);
+    }
+    return [...byChamp.values()].sort((a, b) => b.n - a.n);
+  };
+  return {
+    picks: agg(entry.picks || []),
+    bans: agg(entry.bans || []),
+    comfort: entry.comfort || [],
+    tendencies: entry.tendencies || {},
+    games: entry.tendencies?.games ?? 0,
+  };
+}
+
+// Global pick/ban rates for one champion (all games/sides/patches summed).
+export function ratesFor(data, champId) {
+  let pickN = 0, banN = 0, games = 0;
+  for (const r of data.rates) {
+    if (r.champion !== champId) continue;
+    pickN += r.pick_n || 0;
+    banN += r.ban_n || 0;
+    games += r.games || 0;
+  }
+  return { pickN, banN, games };
+}
+
+// How-to-win cards for one opponent and game number.
+export function cardsFor(data, teamId, game = null) {
+  return data.howToWinCards.filter(
+    (c) => String(c.opponent_team_id) === String(teamId) && (game === null || c.game === game),
+  );
+}
+
+// Jungle archetypes for one team.
+export function archetypesFor(data, teamId) {
+  return data.jungleArchetypes[String(teamId)] || [];
+}
+
+// Objective medians for one team and game number.
+export function objectivesFor(data, teamId, game = 1) {
+  const entry = data.objectives[String(teamId)];
+  if (!entry) return null;
+  return (entry.by_game && entry.by_game[String(game)]) || null;
+}
+
+export { createSeries };

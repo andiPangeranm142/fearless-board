@@ -1,0 +1,758 @@
+{
+ "data_version": "fixture-1",
+ "fixture": true,
+ "source": "GRID LoL (fixture sample built from DATA_SPEC v1; replace with pipeline aggregates)",
+ "games_total": 1741,
+ "games_clean": 1695,
+ "series_total": 745,
+ "games_fixture_sample": 96,
+ "date_range": [
+  "2025-01-15",
+  "2026-10-13"
+ ],
+ "patches": [
+  "15.1",
+  "15.2",
+  "15.3",
+  "15.6",
+  "15.7",
+  "15.8",
+  "15.9",
+  "15.10",
+  "15.11",
+  "15.14",
+  "15.15",
+  "15.16",
+  "15.17",
+  "15.18",
+  "16.1",
+  "16.2",
+  "16.3",
+  "16.4",
+  "16.6",
+  "16.7",
+  "16.8",
+  "16.9",
+  "16.10",
+  "16.11",
+  "16.14",
+  "16.15",
+  "16.16",
+  "16.17"
+ ],
+ "tournaments": [
+  "LCK Cup 2025",
+  "LCK Split 2 2025",
+  "LCK Split 3 2025",
+  "LEC Winter 2025",
+  "LEC Spring 2025",
+  "LEC Summer 2025",
+  "LEC Spring 2026",
+  "LEC Versus 2026",
+  "LTA North Split 2 2025",
+  "LTA North Split 3 2025",
+  "LCS Split 1 2026",
+  "LCS Split 2 2026",
+  "LCS Split 3 2026"
+ ],
+ "teams": [
+  {
+   "id": "47351",
+   "name": "Cloud9 Kia",
+   "tag": "C9",
+   "league": "LCS",
+   "games": 142,
+   "wins": 90,
+   "losses": 52
+  },
+  {
+   "id": "1234",
+   "name": "Team Liquid",
+   "tag": "TL",
+   "league": "LCS",
+   "games": 138,
+   "wins": 81,
+   "losses": 57
+  },
+  {
+   "id": "5678",
+   "name": "T1",
+   "tag": "T1",
+   "league": "LCK",
+   "games": 152,
+   "wins": 104,
+   "losses": 48
+  },
+  {
+   "id": "9012",
+   "name": "Gen.G",
+   "tag": "GEN",
+   "league": "LCK",
+   "games": 148,
+   "wins": 109,
+   "losses": 39
+  },
+  {
+   "id": "3456",
+   "name": "G2 Esports",
+   "tag": "G2",
+   "league": "LEC",
+   "games": 141,
+   "wins": 88,
+   "losses": 53
+  },
+  {
+   "id": "7890",
+   "name": "Fnatic",
+   "tag": "FNC",
+   "league": "LEC",
+   "games": 139,
+   "wins": 76,
+   "losses": 63
+  },
+  {
+   "id": "2468",
+   "name": "KOI",
+   "tag": "KOI",
+   "league": "LEC",
+   "games": 121,
+   "wins": 55,
+   "losses": 66
+  },
+  {
+   "id": "1357",
+   "name": "DRX",
+   "tag": "DRX",
+   "league": "LCK",
+   "games": 118,
+   "wins": 49,
+   "losses": 69
+  },
+  {
+   "id": "1122",
+   "name": "KT Rolster",
+   "tag": "KT",
+   "league": "LCK",
+   "games": 124,
+   "wins": 61,
+   "losses": 63
+  },
+  {
+   "id": "3344",
+   "name": "Hanwha Life",
+   "tag": "HLE",
+   "league": "LCK",
+   "games": 131,
+   "wins": 84,
+   "losses": 47
+  },
+  {
+   "id": "5566",
+   "name": "FlyQuest",
+   "tag": "FLY",
+   "league": "LCS",
+   "games": 129,
+   "wins": 74,
+   "losses": 55
+  },
+  {
+   "id": "7788",
+   "name": "Shopify Rebellion",
+   "tag": "SR",
+   "league": "LCS",
+   "games": 96,
+   "wins": 38,
+   "losses": 58
+  }
+ ],
+ "players": [
+  {
+   "id": "p-47351-0",
+   "name": "Thanatos",
+   "team_id": "47351",
+   "role": "top"
+  },
+  {
+   "id": "p-47351-1",
+   "name": "Blaber",
+   "team_id": "47351",
+   "role": "jungle"
+  },
+  {
+   "id": "p-47351-2",
+   "name": "Loki",
+   "team_id": "47351",
+   "role": "mid"
+  },
+  {
+   "id": "p-47351-3",
+   "name": "Zven",
+   "team_id": "47351",
+   "role": "adc"
+  },
+  {
+   "id": "p-47351-4",
+   "name": "Vulcan",
+   "team_id": "47351",
+   "role": "support"
+  },
+  {
+   "id": "p-1234-0",
+   "name": "Impact",
+   "team_id": "1234",
+   "role": "top"
+  },
+  {
+   "id": "p-1234-1",
+   "name": "UmTi",
+   "team_id": "1234",
+   "role": "jungle"
+  },
+  {
+   "id": "p-1234-2",
+   "name": "APA",
+   "team_id": "1234",
+   "role": "mid"
+  },
+  {
+   "id": "p-1234-3",
+   "name": "Yeon",
+   "team_id": "1234",
+   "role": "adc"
+  },
+  {
+   "id": "p-1234-4",
+   "name": "CoreJJ",
+   "team_id": "1234",
+   "role": "support"
+  },
+  {
+   "id": "p-5678-0",
+   "name": "Zeus",
+   "team_id": "5678",
+   "role": "top"
+  },
+  {
+   "id": "p-5678-1",
+   "name": "Oner",
+   "team_id": "5678",
+   "role": "jungle"
+  },
+  {
+   "id": "p-5678-2",
+   "name": "Faker",
+   "team_id": "5678",
+   "role": "mid"
+  },
+  {
+   "id": "p-5678-3",
+   "name": "Gumayusi",
+   "team_id": "5678",
+   "role": "adc"
+  },
+  {
+   "id": "p-5678-4",
+   "name": "Keria",
+   "team_id": "5678",
+   "role": "support"
+  },
+  {
+   "id": "p-9012-0",
+   "name": "Kiin",
+   "team_id": "9012",
+   "role": "top"
+  },
+  {
+   "id": "p-9012-1",
+   "name": "Canyon",
+   "team_id": "9012",
+   "role": "jungle"
+  },
+  {
+   "id": "p-9012-2",
+   "name": "Chovy",
+   "team_id": "9012",
+   "role": "mid"
+  },
+  {
+   "id": "p-9012-3",
+   "name": "Ruler",
+   "team_id": "9012",
+   "role": "adc"
+  },
+  {
+   "id": "p-9012-4",
+   "name": "Duro",
+   "team_id": "9012",
+   "role": "support"
+  },
+  {
+   "id": "p-3456-0",
+   "name": "BrokenBlade",
+   "team_id": "3456",
+   "role": "top"
+  },
+  {
+   "id": "p-3456-1",
+   "name": "SkewMond",
+   "team_id": "3456",
+   "role": "jungle"
+  },
+  {
+   "id": "p-3456-2",
+   "name": "Caps",
+   "team_id": "3456",
+   "role": "mid"
+  },
+  {
+   "id": "p-3456-3",
+   "name": "Hans Sama",
+   "team_id": "3456",
+   "role": "adc"
+  },
+  {
+   "id": "p-3456-4",
+   "name": "Labrov",
+   "team_id": "3456",
+   "role": "support"
+  },
+  {
+   "id": "p-7890-0",
+   "name": "Oscarinin",
+   "team_id": "7890",
+   "role": "top"
+  },
+  {
+   "id": "p-7890-1",
+   "name": "Razork",
+   "team_id": "7890",
+   "role": "jungle"
+  },
+  {
+   "id": "p-7890-2",
+   "name": "Humanoid",
+   "team_id": "7890",
+   "role": "mid"
+  },
+  {
+   "id": "p-7890-3",
+   "name": "Upset",
+   "team_id": "7890",
+   "role": "adc"
+  },
+  {
+   "id": "p-7890-4",
+   "name": "Mikyx",
+   "team_id": "7890",
+   "role": "support"
+  },
+  {
+   "id": "p-2468-0",
+   "name": "Myrwn",
+   "team_id": "2468",
+   "role": "top"
+  },
+  {
+   "id": "p-2468-1",
+   "name": "Elyoya",
+   "team_id": "2468",
+   "role": "jungle"
+  },
+  {
+   "id": "p-2468-2",
+   "name": "Jojopyun",
+   "team_id": "2468",
+   "role": "mid"
+  },
+  {
+   "id": "p-2468-3",
+   "name": "Supa",
+   "team_id": "2468",
+   "role": "adc"
+  },
+  {
+   "id": "p-2468-4",
+   "name": "Alvaro",
+   "team_id": "2468",
+   "role": "support"
+  },
+  {
+   "id": "p-1357-0",
+   "name": "Rich",
+   "team_id": "1357",
+   "role": "top"
+  },
+  {
+   "id": "p-1357-1",
+   "name": "Sponge",
+   "team_id": "1357",
+   "role": "jungle"
+  },
+  {
+   "id": "p-1357-2",
+   "name": "Ucal",
+   "team_id": "1357",
+   "role": "mid"
+  },
+  {
+   "id": "p-1357-3",
+   "name": "Teddy",
+   "team_id": "1357",
+   "role": "adc"
+  },
+  {
+   "id": "p-1357-4",
+   "name": "Pleata",
+   "team_id": "1357",
+   "role": "support"
+  },
+  {
+   "id": "p-1122-0",
+   "name": "PerfecT",
+   "team_id": "1122",
+   "role": "top"
+  },
+  {
+   "id": "p-1122-1",
+   "name": "Cuzz",
+   "team_id": "1122",
+   "role": "jungle"
+  },
+  {
+   "id": "p-1122-2",
+   "name": "Bdd",
+   "team_id": "1122",
+   "role": "mid"
+  },
+  {
+   "id": "p-1122-3",
+   "name": "deokdam",
+   "team_id": "1122",
+   "role": "adc"
+  },
+  {
+   "id": "p-1122-4",
+   "name": "Peter",
+   "team_id": "1122",
+   "role": "support"
+  },
+  {
+   "id": "p-3344-0",
+   "name": "Zeus",
+   "team_id": "3344",
+   "role": "top"
+  },
+  {
+   "id": "p-3344-1",
+   "name": "Peanut",
+   "team_id": "3344",
+   "role": "jungle"
+  },
+  {
+   "id": "p-3344-2",
+   "name": "Zeka",
+   "team_id": "3344",
+   "role": "mid"
+  },
+  {
+   "id": "p-3344-3",
+   "name": "Viper",
+   "team_id": "3344",
+   "role": "adc"
+  },
+  {
+   "id": "p-3344-4",
+   "name": "Delight",
+   "team_id": "3344",
+   "role": "support"
+  },
+  {
+   "id": "p-5566-0",
+   "name": "Bwipo",
+   "team_id": "5566",
+   "role": "top"
+  },
+  {
+   "id": "p-5566-1",
+   "name": "Inspired",
+   "team_id": "5566",
+   "role": "jungle"
+  },
+  {
+   "id": "p-5566-2",
+   "name": "Quad",
+   "team_id": "5566",
+   "role": "mid"
+  },
+  {
+   "id": "p-5566-3",
+   "name": "Massu",
+   "team_id": "5566",
+   "role": "adc"
+  },
+  {
+   "id": "p-5566-4",
+   "name": "Busio",
+   "team_id": "5566",
+   "role": "support"
+  },
+  {
+   "id": "p-7788-0",
+   "name": "Fudge",
+   "team_id": "7788",
+   "role": "top"
+  },
+  {
+   "id": "p-7788-1",
+   "name": "Contractz",
+   "team_id": "7788",
+   "role": "jungle"
+  },
+  {
+   "id": "p-7788-2",
+   "name": "Sniper",
+   "team_id": "7788",
+   "role": "mid"
+  },
+  {
+   "id": "p-7788-3",
+   "name": "Bvoy",
+   "team_id": "7788",
+   "role": "adc"
+  },
+  {
+   "id": "p-7788-4",
+   "name": "Zeyzal",
+   "team_id": "7788",
+   "role": "support"
+  }
+ ],
+ "champions": [
+  {
+   "id": "xin-zhao",
+   "name": "Xin Zhao",
+   "role": "jungle"
+  },
+  {
+   "id": "rumble",
+   "name": "Rumble",
+   "role": "top"
+  },
+  {
+   "id": "ezreal",
+   "name": "Ezreal",
+   "role": "adc"
+  },
+  {
+   "id": "corki",
+   "name": "Corki",
+   "role": "mid"
+  },
+  {
+   "id": "azir",
+   "name": "Azir",
+   "role": "mid"
+  },
+  {
+   "id": "skarner",
+   "name": "Skarner",
+   "role": "jungle"
+  },
+  {
+   "id": "ksante",
+   "name": "K'Sante",
+   "role": "top"
+  },
+  {
+   "id": "yone",
+   "name": "Yone",
+   "role": "mid"
+  },
+  {
+   "id": "viktor",
+   "name": "Viktor",
+   "role": "mid"
+  },
+  {
+   "id": "sejuani",
+   "name": "Sejuani",
+   "role": "jungle"
+  },
+  {
+   "id": "leona",
+   "name": "Leona",
+   "role": "support"
+  },
+  {
+   "id": "miss-fortune",
+   "name": "Miss Fortune",
+   "role": "adc"
+  },
+  {
+   "id": "rell",
+   "name": "Rell",
+   "role": "jungle"
+  },
+  {
+   "id": "jayce",
+   "name": "Jayce",
+   "role": "top"
+  },
+  {
+   "id": "ashe",
+   "name": "Ashe",
+   "role": "adc"
+  },
+  {
+   "id": "kalista",
+   "name": "Kalista",
+   "role": "adc"
+  },
+  {
+   "id": "varus",
+   "name": "Varus",
+   "role": "adc"
+  },
+  {
+   "id": "aurora",
+   "name": "Aurora",
+   "role": "mid"
+  },
+  {
+   "id": "ziggs",
+   "name": "Ziggs",
+   "role": "mid"
+  },
+  {
+   "id": "ambessa",
+   "name": "Ambessa",
+   "role": "top"
+  },
+  {
+   "id": "kaisa",
+   "name": "Kai'Sa",
+   "role": "adc"
+  },
+  {
+   "id": "jax",
+   "name": "Jax",
+   "role": "top"
+  },
+  {
+   "id": "talon",
+   "name": "Talon",
+   "role": "mid"
+  },
+  {
+   "id": "hecarim",
+   "name": "Hecarim",
+   "role": "jungle"
+  },
+  {
+   "id": "singed",
+   "name": "Singed",
+   "role": "top"
+  },
+  {
+   "id": "rammus",
+   "name": "Rammus",
+   "role": "jungle"
+  },
+  {
+   "id": "darius",
+   "name": "Darius",
+   "role": "top"
+  },
+  {
+   "id": "nautilus",
+   "name": "Nautilus",
+   "role": "support"
+  },
+  {
+   "id": "thresh",
+   "name": "Thresh",
+   "role": "support"
+  },
+  {
+   "id": "renekton",
+   "name": "Renekton",
+   "role": "top"
+  },
+  {
+   "id": "orianna",
+   "name": "Orianna",
+   "role": "mid"
+  },
+  {
+   "id": "vi",
+   "name": "Vi",
+   "role": "jungle"
+  },
+  {
+   "id": "jinx",
+   "name": "Jinx",
+   "role": "adc"
+  },
+  {
+   "id": "senna",
+   "name": "Senna",
+   "role": "support"
+  },
+  {
+   "id": "maokai",
+   "name": "Maokai",
+   "role": "jungle"
+  },
+  {
+   "id": "syndra",
+   "name": "Syndra",
+   "role": "mid"
+  },
+  {
+   "id": "gwen",
+   "name": "Gwen",
+   "role": "top"
+  },
+  {
+   "id": "bard",
+   "name": "Bard",
+   "role": "support"
+  },
+  {
+   "id": "lucian",
+   "name": "Lucian",
+   "role": "adc"
+  },
+  {
+   "id": "nocturne",
+   "name": "Nocturne",
+   "role": "jungle"
+  }
+ ],
+ "quarantine": {
+  "series": [
+   "2754536",
+   "2782407",
+   "2782408",
+   "2782409",
+   "2782411",
+   "2782412",
+   "2782419",
+   "2782482",
+   "2805671",
+   "2810967",
+   "2821010",
+   "2853511",
+   "2877343",
+   "2885343",
+   "2901030",
+   "2904099",
+   "2914454",
+   "2914481"
+  ],
+  "games": 44,
+  "note": "18 series ended invalid (session_valid=False); excluded from training and DNA aggregates."
+ },
+ "baseline_blue_winrate": 0.528,
+ "fearless_note": "100% of multi-game series in the dataset are Fearless (570/570, 0 pick overlap). Bans may repeat; picks lock for both teams."
+}

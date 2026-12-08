@@ -1,0 +1,8538 @@
+{
+ "data_version": "fixture-1",
+ "fixture": true,
+ "teams": {
+  "47351": {
+   "picks": [
+    {
+     "champion": "yone",
+     "game": 1,
+     "side": "blue",
+     "n": 11,
+     "wins": 10
+    },
+    {
+     "champion": "yone",
+     "game": 2,
+     "side": "red",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "yone",
+     "game": 3,
+     "side": "red",
+     "n": 12,
+     "wins": 0
+    },
+    {
+     "champion": "rumble",
+     "game": 1,
+     "side": "blue",
+     "n": 11,
+     "wins": 6
+    },
+    {
+     "champion": "rumble",
+     "game": 2,
+     "side": "red",
+     "n": 4,
+     "wins": 1
+    },
+    {
+     "champion": "rumble",
+     "game": 3,
+     "side": "blue",
+     "n": 12,
+     "wins": 5
+    },
+    {
+     "champion": "aurora",
+     "game": 1,
+     "side": "blue",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "aurora",
+     "game": 2,
+     "side": "blue",
+     "n": 5,
+     "wins": 2
+    },
+    {
+     "champion": "aurora",
+     "game": 3,
+     "side": "red",
+     "n": 12,
+     "wins": 0
+    },
+    {
+     "champion": "kalista",
+     "game": 1,
+     "side": "red",
+     "n": 8,
+     "wins": 1
+    },
+    {
+     "champion": "kalista",
+     "game": 2,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "kalista",
+     "game": 3,
+     "side": "red",
+     "n": 9,
+     "wins": 3
+    },
+    {
+     "champion": "ashe",
+     "game": 2,
+     "side": "blue",
+     "n": 12,
+     "wins": 4
+    },
+    {
+     "champion": "ashe",
+     "game": 3,
+     "side": "blue",
+     "n": 13,
+     "wins": 3
+    },
+    {
+     "champion": "viktor",
+     "game": 1,
+     "side": "blue",
+     "n": 6,
+     "wins": 2
+    },
+    {
+     "champion": "viktor",
+     "game": 2,
+     "side": "red",
+     "n": 10,
+     "wins": 5
+    },
+    {
+     "champion": "viktor",
+     "game": 3,
+     "side": "blue",
+     "n": 5,
+     "wins": 2
+    },
+    {
+     "champion": "ksante",
+     "game": 1,
+     "side": "blue",
+     "n": 10,
+     "wins": 4
+    },
+    {
+     "champion": "ksante",
+     "game": 2,
+     "side": "blue",
+     "n": 9,
+     "wins": 2
+    },
+    {
+     "champion": "ksante",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "skarner",
+     "game": 1,
+     "side": "red",
+     "n": 4,
+     "wins": 4
+    },
+    {
+     "champion": "skarner",
+     "game": 2,
+     "side": "blue",
+     "n": 10,
+     "wins": 5
+    },
+    {
+     "champion": "skarner",
+     "game": 3,
+     "side": "blue",
+     "n": 3,
+     "wins": 0
+    },
+    {
+     "champion": "nautilus",
+     "game": 1,
+     "side": "red",
+     "n": 6,
+     "wins": 2
+    },
+    {
+     "champion": "nautilus",
+     "game": 2,
+     "side": "blue",
+     "n": 3,
+     "wins": 2
+    },
+    {
+     "champion": "nautilus",
+     "game": 3,
+     "side": "blue",
+     "n": 10,
+     "wins": 7
+    },
+    {
+     "champion": "lucian",
+     "game": 1,
+     "side": "red",
+     "n": 14,
+     "wins": 14
+    },
+    {
+     "champion": "lucian",
+     "game": 2,
+     "side": "red",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "lucian",
+     "game": 3,
+     "side": "blue",
+     "n": 3,
+     "wins": 2
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 1,
+     "side": "red",
+     "n": 14,
+     "wins": 9
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 2,
+     "side": "red",
+     "n": 5,
+     "wins": 1
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 3,
+     "side": "blue",
+     "n": 8,
+     "wins": 7
+    },
+    {
+     "champion": "ezreal",
+     "game": 1,
+     "side": "blue",
+     "n": 12,
+     "wins": 0
+    },
+    {
+     "champion": "ezreal",
+     "game": 2,
+     "side": "blue",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "ezreal",
+     "game": 3,
+     "side": "blue",
+     "n": 12,
+     "wins": 10
+    },
+    {
+     "champion": "senna",
+     "game": 1,
+     "side": "red",
+     "n": 9,
+     "wins": 1
+    },
+    {
+     "champion": "senna",
+     "game": 2,
+     "side": "red",
+     "n": 6,
+     "wins": 4
+    },
+    {
+     "champion": "senna",
+     "game": 3,
+     "side": "red",
+     "n": 8,
+     "wins": 4
+    },
+    {
+     "champion": "nocturne",
+     "game": 1,
+     "side": "blue",
+     "n": 10,
+     "wins": 1
+    },
+    {
+     "champion": "nocturne",
+     "game": 2,
+     "side": "red",
+     "n": 12,
+     "wins": 10
+    },
+    {
+     "champion": "nocturne",
+     "game": 3,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "red",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "blue",
+     "n": 11,
+     "wins": 11
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "red",
+     "n": 8,
+     "wins": 2
+    },
+    {
+     "champion": "ambessa",
+     "game": 1,
+     "side": "blue",
+     "n": 13,
+     "wins": 10
+    },
+    {
+     "champion": "ambessa",
+     "game": 2,
+     "side": "red",
+     "n": 13,
+     "wins": 10
+    },
+    {
+     "champion": "ambessa",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "renekton",
+     "game": 1,
+     "side": "blue",
+     "n": 8,
+     "wins": 8
+    },
+    {
+     "champion": "renekton",
+     "game": 2,
+     "side": "blue",
+     "n": 9,
+     "wins": 5
+    },
+    {
+     "champion": "bard",
+     "game": 1,
+     "side": "blue",
+     "n": 14,
+     "wins": 5
+    },
+    {
+     "champion": "bard",
+     "game": 2,
+     "side": "red",
+     "n": 3,
+     "wins": 0
+    },
+    {
+     "champion": "bard",
+     "game": 3,
+     "side": "blue",
+     "n": 14,
+     "wins": 9
+    }
+   ],
+   "bans": [
+    {
+     "champion": "skarner",
+     "game": 1,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "skarner",
+     "game": 2,
+     "side": "blue",
+     "n": 11
+    },
+    {
+     "champion": "skarner",
+     "game": 3,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "nocturne",
+     "game": 1,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "nocturne",
+     "game": 2,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "nocturne",
+     "game": 3,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "vi",
+     "game": 1,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "vi",
+     "game": 2,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "vi",
+     "game": 3,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "azir",
+     "game": 2,
+     "side": "blue",
+     "n": 11
+    },
+    {
+     "champion": "azir",
+     "game": 3,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "maokai",
+     "game": 2,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "maokai",
+     "game": 3,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "viktor",
+     "game": 1,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "viktor",
+     "game": 2,
+     "side": "blue",
+     "n": 11
+    },
+    {
+     "champion": "viktor",
+     "game": 3,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "syndra",
+     "game": 1,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "syndra",
+     "game": 2,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "syndra",
+     "game": 3,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "orianna",
+     "game": 1,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "orianna",
+     "game": 2,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "orianna",
+     "game": 3,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "leona",
+     "game": 1,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "leona",
+     "game": 3,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "senna",
+     "game": 1,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "senna",
+     "game": 2,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "senna",
+     "game": 3,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "nautilus",
+     "game": 1,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "nautilus",
+     "game": 2,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "ambessa",
+     "game": 1,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "ambessa",
+     "game": 2,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "ambessa",
+     "game": 3,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "jayce",
+     "game": 1,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "jayce",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    }
+   ],
+   "comfort": [
+    {
+     "player": "Thanatos",
+     "role": "top",
+     "champion": "xin-zhao",
+     "n": 14,
+     "win_rate": 0.7
+    },
+    {
+     "player": "Thanatos",
+     "role": "top",
+     "champion": "singed",
+     "n": 6,
+     "win_rate": 0.54
+    },
+    {
+     "player": "Thanatos",
+     "role": "top",
+     "champion": "varus",
+     "n": 13,
+     "win_rate": 0.8
+    },
+    {
+     "player": "Blaber",
+     "role": "jungle",
+     "champion": "syndra",
+     "n": 5,
+     "win_rate": 0.48
+    },
+    {
+     "player": "Blaber",
+     "role": "jungle",
+     "champion": "vi",
+     "n": 2,
+     "win_rate": 0.61
+    },
+    {
+     "player": "Blaber",
+     "role": "jungle",
+     "champion": "sejuani",
+     "n": 10,
+     "win_rate": 0.38
+    },
+    {
+     "player": "Loki",
+     "role": "mid",
+     "champion": "kaisa",
+     "n": 9,
+     "win_rate": 0.58
+    },
+    {
+     "player": "Loki",
+     "role": "mid",
+     "champion": "corki",
+     "n": 10,
+     "win_rate": 0.42
+    },
+    {
+     "player": "Loki",
+     "role": "mid",
+     "champion": "bard",
+     "n": 10,
+     "win_rate": 0.39
+    },
+    {
+     "player": "Zven",
+     "role": "adc",
+     "champion": "miss-fortune",
+     "n": 3,
+     "win_rate": 0.65
+    },
+    {
+     "player": "Zven",
+     "role": "adc",
+     "champion": "azir",
+     "n": 5,
+     "win_rate": 0.53
+    },
+    {
+     "player": "Zven",
+     "role": "adc",
+     "champion": "lucian",
+     "n": 11,
+     "win_rate": 0.46
+    },
+    {
+     "player": "Vulcan",
+     "role": "support",
+     "champion": "lucian",
+     "n": 3,
+     "win_rate": 0.54
+    },
+    {
+     "player": "Vulcan",
+     "role": "support",
+     "champion": "ezreal",
+     "n": 11,
+     "win_rate": 0.6
+    },
+    {
+     "player": "Vulcan",
+     "role": "support",
+     "champion": "nocturne",
+     "n": 7,
+     "win_rate": 0.77
+    }
+   ],
+   "tendencies": {
+    "first_pick_rate": 0.36,
+    "counter_pick_rate": 0.46,
+    "games": 142
+   }
+  },
+  "1234": {
+   "picks": [
+    {
+     "champion": "kalista",
+     "game": 1,
+     "side": "blue",
+     "n": 5,
+     "wins": 0
+    },
+    {
+     "champion": "kalista",
+     "game": 2,
+     "side": "blue",
+     "n": 5,
+     "wins": 2
+    },
+    {
+     "champion": "kalista",
+     "game": 3,
+     "side": "blue",
+     "n": 7,
+     "wins": 4
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "blue",
+     "n": 10,
+     "wins": 8
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 10,
+     "wins": 1
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "blue",
+     "n": 4,
+     "wins": 0
+    },
+    {
+     "champion": "rammus",
+     "game": 1,
+     "side": "blue",
+     "n": 11,
+     "wins": 8
+    },
+    {
+     "champion": "rammus",
+     "game": 2,
+     "side": "blue",
+     "n": 4,
+     "wins": 2
+    },
+    {
+     "champion": "rammus",
+     "game": 3,
+     "side": "blue",
+     "n": 11,
+     "wins": 5
+    },
+    {
+     "champion": "viktor",
+     "game": 1,
+     "side": "blue",
+     "n": 10,
+     "wins": 10
+    },
+    {
+     "champion": "viktor",
+     "game": 2,
+     "side": "red",
+     "n": 8,
+     "wins": 7
+    },
+    {
+     "champion": "viktor",
+     "game": 3,
+     "side": "red",
+     "n": 13,
+     "wins": 0
+    },
+    {
+     "champion": "ambessa",
+     "game": 1,
+     "side": "blue",
+     "n": 10,
+     "wins": 6
+    },
+    {
+     "champion": "ambessa",
+     "game": 3,
+     "side": "blue",
+     "n": 5,
+     "wins": 1
+    },
+    {
+     "champion": "renekton",
+     "game": 1,
+     "side": "red",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "renekton",
+     "game": 2,
+     "side": "red",
+     "n": 8,
+     "wins": 6
+    },
+    {
+     "champion": "renekton",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "kaisa",
+     "game": 1,
+     "side": "blue",
+     "n": 8,
+     "wins": 0
+    },
+    {
+     "champion": "kaisa",
+     "game": 2,
+     "side": "red",
+     "n": 9,
+     "wins": 8
+    },
+    {
+     "champion": "kaisa",
+     "game": 3,
+     "side": "blue",
+     "n": 6,
+     "wins": 1
+    },
+    {
+     "champion": "azir",
+     "game": 1,
+     "side": "blue",
+     "n": 4,
+     "wins": 2
+    },
+    {
+     "champion": "azir",
+     "game": 2,
+     "side": "blue",
+     "n": 5,
+     "wins": 1
+    },
+    {
+     "champion": "azir",
+     "game": 3,
+     "side": "blue",
+     "n": 10,
+     "wins": 1
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 1,
+     "side": "red",
+     "n": 12,
+     "wins": 8
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 2,
+     "side": "red",
+     "n": 9,
+     "wins": 2
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 3,
+     "side": "blue",
+     "n": 13,
+     "wins": 2
+    },
+    {
+     "champion": "ashe",
+     "game": 1,
+     "side": "blue",
+     "n": 6,
+     "wins": 0
+    },
+    {
+     "champion": "ashe",
+     "game": 2,
+     "side": "blue",
+     "n": 11,
+     "wins": 5
+    },
+    {
+     "champion": "ashe",
+     "game": 3,
+     "side": "red",
+     "n": 12,
+     "wins": 10
+    },
+    {
+     "champion": "syndra",
+     "game": 1,
+     "side": "blue",
+     "n": 4,
+     "wins": 1
+    },
+    {
+     "champion": "syndra",
+     "game": 2,
+     "side": "blue",
+     "n": 6,
+     "wins": 6
+    },
+    {
+     "champion": "syndra",
+     "game": 3,
+     "side": "blue",
+     "n": 13,
+     "wins": 7
+    },
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "blue",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "red",
+     "n": 4,
+     "wins": 1
+    },
+    {
+     "champion": "corki",
+     "game": 1,
+     "side": "blue",
+     "n": 6,
+     "wins": 2
+    },
+    {
+     "champion": "corki",
+     "game": 2,
+     "side": "red",
+     "n": 13,
+     "wins": 1
+    },
+    {
+     "champion": "corki",
+     "game": 3,
+     "side": "red",
+     "n": 5,
+     "wins": 5
+    },
+    {
+     "champion": "ezreal",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 8
+    },
+    {
+     "champion": "ezreal",
+     "game": 3,
+     "side": "blue",
+     "n": 4,
+     "wins": 1
+    },
+    {
+     "champion": "aurora",
+     "game": 2,
+     "side": "blue",
+     "n": 9,
+     "wins": 6
+    },
+    {
+     "champion": "aurora",
+     "game": 3,
+     "side": "red",
+     "n": 11,
+     "wins": 5
+    },
+    {
+     "champion": "ksante",
+     "game": 1,
+     "side": "red",
+     "n": 9,
+     "wins": 8
+    },
+    {
+     "champion": "ksante",
+     "game": 2,
+     "side": "blue",
+     "n": 6,
+     "wins": 4
+    },
+    {
+     "champion": "ksante",
+     "game": 3,
+     "side": "blue",
+     "n": 4,
+     "wins": 0
+    },
+    {
+     "champion": "lucian",
+     "game": 2,
+     "side": "blue",
+     "n": 5,
+     "wins": 3
+    },
+    {
+     "champion": "lucian",
+     "game": 3,
+     "side": "blue",
+     "n": 10,
+     "wins": 5
+    },
+    {
+     "champion": "gwen",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 1
+    },
+    {
+     "champion": "gwen",
+     "game": 2,
+     "side": "red",
+     "n": 8,
+     "wins": 4
+    },
+    {
+     "champion": "gwen",
+     "game": 3,
+     "side": "red",
+     "n": 5,
+     "wins": 3
+    }
+   ],
+   "bans": [
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "syndra",
+     "game": 1,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "syndra",
+     "game": 2,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "syndra",
+     "game": 3,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "viktor",
+     "game": 1,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "viktor",
+     "game": 2,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "viktor",
+     "game": 3,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "rell",
+     "game": 1,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "rell",
+     "game": 2,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "darius",
+     "game": 1,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "darius",
+     "game": 2,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "darius",
+     "game": 3,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "singed",
+     "game": 1,
+     "side": "blue",
+     "n": 11
+    },
+    {
+     "champion": "singed",
+     "game": 2,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "singed",
+     "game": 3,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 1,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 2,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 3,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "ambessa",
+     "game": 1,
+     "side": "blue",
+     "n": 11
+    },
+    {
+     "champion": "ambessa",
+     "game": 3,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "rammus",
+     "game": 1,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "rammus",
+     "game": 2,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "rammus",
+     "game": 3,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "aurora",
+     "game": 1,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "aurora",
+     "game": 2,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "aurora",
+     "game": 3,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "lucian",
+     "game": 1,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "lucian",
+     "game": 2,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "lucian",
+     "game": 3,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 1,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 2,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 3,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "sejuani",
+     "game": 1,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "sejuani",
+     "game": 2,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "sejuani",
+     "game": 3,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "nautilus",
+     "game": 1,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "nautilus",
+     "game": 2,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "nautilus",
+     "game": 3,
+     "side": "blue",
+     "n": 11
+    }
+   ],
+   "comfort": [
+    {
+     "player": "Impact",
+     "role": "top",
+     "champion": "jayce",
+     "n": 8,
+     "win_rate": 0.5
+    },
+    {
+     "player": "Impact",
+     "role": "top",
+     "champion": "azir",
+     "n": 9,
+     "win_rate": 0.54
+    },
+    {
+     "player": "Impact",
+     "role": "top",
+     "champion": "darius",
+     "n": 5,
+     "win_rate": 0.72
+    },
+    {
+     "player": "UmTi",
+     "role": "jungle",
+     "champion": "singed",
+     "n": 14,
+     "win_rate": 0.61
+    },
+    {
+     "player": "UmTi",
+     "role": "jungle",
+     "champion": "bard",
+     "n": 9,
+     "win_rate": 0.35
+    },
+    {
+     "player": "UmTi",
+     "role": "jungle",
+     "champion": "rumble",
+     "n": 7,
+     "win_rate": 0.48
+    },
+    {
+     "player": "APA",
+     "role": "mid",
+     "champion": "singed",
+     "n": 13,
+     "win_rate": 0.68
+    },
+    {
+     "player": "APA",
+     "role": "mid",
+     "champion": "darius",
+     "n": 14,
+     "win_rate": 0.62
+    },
+    {
+     "player": "APA",
+     "role": "mid",
+     "champion": "maokai",
+     "n": 5,
+     "win_rate": 0.57
+    },
+    {
+     "player": "Yeon",
+     "role": "adc",
+     "champion": "aurora",
+     "n": 2,
+     "win_rate": 0.52
+    },
+    {
+     "player": "Yeon",
+     "role": "adc",
+     "champion": "nautilus",
+     "n": 12,
+     "win_rate": 0.66
+    },
+    {
+     "player": "Yeon",
+     "role": "adc",
+     "champion": "vi",
+     "n": 8,
+     "win_rate": 0.68
+    },
+    {
+     "player": "CoreJJ",
+     "role": "support",
+     "champion": "renekton",
+     "n": 10,
+     "win_rate": 0.36
+    },
+    {
+     "player": "CoreJJ",
+     "role": "support",
+     "champion": "viktor",
+     "n": 8,
+     "win_rate": 0.62
+    },
+    {
+     "player": "CoreJJ",
+     "role": "support",
+     "champion": "nocturne",
+     "n": 12,
+     "win_rate": 0.36
+    }
+   ],
+   "tendencies": {
+    "first_pick_rate": 0.49,
+    "counter_pick_rate": 0.29,
+    "games": 138
+   }
+  },
+  "5678": {
+   "picks": [
+    {
+     "champion": "renekton",
+     "game": 2,
+     "side": "blue",
+     "n": 11,
+     "wins": 3
+    },
+    {
+     "champion": "renekton",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 1,
+     "side": "blue",
+     "n": 6,
+     "wins": 6
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 2,
+     "side": "blue",
+     "n": 4,
+     "wins": 1
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 3,
+     "side": "blue",
+     "n": 15,
+     "wins": 3
+    },
+    {
+     "champion": "corki",
+     "game": 1,
+     "side": "blue",
+     "n": 14,
+     "wins": 11
+    },
+    {
+     "champion": "corki",
+     "game": 2,
+     "side": "red",
+     "n": 11,
+     "wins": 2
+    },
+    {
+     "champion": "corki",
+     "game": 3,
+     "side": "blue",
+     "n": 5,
+     "wins": 2
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 12,
+     "wins": 6
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "singed",
+     "game": 1,
+     "side": "blue",
+     "n": 3,
+     "wins": 2
+    },
+    {
+     "champion": "singed",
+     "game": 2,
+     "side": "blue",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "singed",
+     "game": 3,
+     "side": "red",
+     "n": 11,
+     "wins": 1
+    },
+    {
+     "champion": "kaisa",
+     "game": 2,
+     "side": "red",
+     "n": 15,
+     "wins": 3
+    },
+    {
+     "champion": "kaisa",
+     "game": 3,
+     "side": "red",
+     "n": 11,
+     "wins": 10
+    },
+    {
+     "champion": "jayce",
+     "game": 1,
+     "side": "red",
+     "n": 4,
+     "wins": 3
+    },
+    {
+     "champion": "jayce",
+     "game": 2,
+     "side": "blue",
+     "n": 8,
+     "wins": 8
+    },
+    {
+     "champion": "jayce",
+     "game": 3,
+     "side": "red",
+     "n": 14,
+     "wins": 6
+    },
+    {
+     "champion": "nocturne",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 3
+    },
+    {
+     "champion": "nocturne",
+     "game": 2,
+     "side": "blue",
+     "n": 8,
+     "wins": 7
+    },
+    {
+     "champion": "nocturne",
+     "game": 3,
+     "side": "blue",
+     "n": 14,
+     "wins": 9
+    },
+    {
+     "champion": "maokai",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 0
+    },
+    {
+     "champion": "maokai",
+     "game": 2,
+     "side": "red",
+     "n": 10,
+     "wins": 2
+    },
+    {
+     "champion": "maokai",
+     "game": 3,
+     "side": "red",
+     "n": 6,
+     "wins": 2
+    },
+    {
+     "champion": "leona",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 4
+    },
+    {
+     "champion": "leona",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "syndra",
+     "game": 1,
+     "side": "red",
+     "n": 15,
+     "wins": 7
+    },
+    {
+     "champion": "syndra",
+     "game": 2,
+     "side": "red",
+     "n": 15,
+     "wins": 14
+    },
+    {
+     "champion": "syndra",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "thresh",
+     "game": 1,
+     "side": "blue",
+     "n": 12,
+     "wins": 11
+    },
+    {
+     "champion": "thresh",
+     "game": 2,
+     "side": "blue",
+     "n": 9,
+     "wins": 9
+    },
+    {
+     "champion": "thresh",
+     "game": 3,
+     "side": "red",
+     "n": 15,
+     "wins": 11
+    },
+    {
+     "champion": "rell",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 5
+    },
+    {
+     "champion": "rell",
+     "game": 2,
+     "side": "red",
+     "n": 8,
+     "wins": 4
+    },
+    {
+     "champion": "rell",
+     "game": 3,
+     "side": "red",
+     "n": 7,
+     "wins": 1
+    },
+    {
+     "champion": "viktor",
+     "game": 1,
+     "side": "blue",
+     "n": 10,
+     "wins": 1
+    },
+    {
+     "champion": "viktor",
+     "game": 2,
+     "side": "blue",
+     "n": 6,
+     "wins": 1
+    },
+    {
+     "champion": "viktor",
+     "game": 3,
+     "side": "red",
+     "n": 8,
+     "wins": 8
+    },
+    {
+     "champion": "jinx",
+     "game": 1,
+     "side": "red",
+     "n": 3,
+     "wins": 1
+    },
+    {
+     "champion": "jinx",
+     "game": 2,
+     "side": "red",
+     "n": 7,
+     "wins": 5
+    },
+    {
+     "champion": "jinx",
+     "game": 3,
+     "side": "blue",
+     "n": 9,
+     "wins": 0
+    },
+    {
+     "champion": "senna",
+     "game": 1,
+     "side": "blue",
+     "n": 8,
+     "wins": 0
+    },
+    {
+     "champion": "senna",
+     "game": 2,
+     "side": "blue",
+     "n": 9,
+     "wins": 2
+    },
+    {
+     "champion": "senna",
+     "game": 3,
+     "side": "red",
+     "n": 3,
+     "wins": 0
+    },
+    {
+     "champion": "darius",
+     "game": 1,
+     "side": "red",
+     "n": 15,
+     "wins": 15
+    },
+    {
+     "champion": "darius",
+     "game": 2,
+     "side": "red",
+     "n": 10,
+     "wins": 2
+    },
+    {
+     "champion": "darius",
+     "game": 3,
+     "side": "blue",
+     "n": 8,
+     "wins": 7
+    },
+    {
+     "champion": "ezreal",
+     "game": 1,
+     "side": "blue",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "ezreal",
+     "game": 2,
+     "side": "red",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "ezreal",
+     "game": 3,
+     "side": "blue",
+     "n": 4,
+     "wins": 1
+    }
+   ],
+   "bans": [
+    {
+     "champion": "gwen",
+     "game": 1,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "gwen",
+     "game": 2,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "gwen",
+     "game": 3,
+     "side": "blue",
+     "n": 12
+    },
+    {
+     "champion": "ambessa",
+     "game": 1,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "ambessa",
+     "game": 2,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "ambessa",
+     "game": 3,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "skarner",
+     "game": 1,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "skarner",
+     "game": 2,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "skarner",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "kalista",
+     "game": 1,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "kalista",
+     "game": 2,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "kalista",
+     "game": 3,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "yone",
+     "game": 1,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "yone",
+     "game": 2,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "yone",
+     "game": 3,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "darius",
+     "game": 1,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "darius",
+     "game": 2,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "darius",
+     "game": 3,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "ashe",
+     "game": 1,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "ashe",
+     "game": 2,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "ashe",
+     "game": 3,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "singed",
+     "game": 1,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "singed",
+     "game": 2,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "singed",
+     "game": 3,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "thresh",
+     "game": 1,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "thresh",
+     "game": 2,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "thresh",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "renekton",
+     "game": 1,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "renekton",
+     "game": 2,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "renekton",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "senna",
+     "game": 1,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "senna",
+     "game": 3,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "sejuani",
+     "game": 1,
+     "side": "blue",
+     "n": 12
+    },
+    {
+     "champion": "sejuani",
+     "game": 2,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "sejuani",
+     "game": 3,
+     "side": "blue",
+     "n": 12
+    },
+    {
+     "champion": "nautilus",
+     "game": 1,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "nautilus",
+     "game": 2,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "nautilus",
+     "game": 3,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "red",
+     "n": 5
+    }
+   ],
+   "comfort": [
+    {
+     "player": "Zeus",
+     "role": "top",
+     "champion": "darius",
+     "n": 12,
+     "win_rate": 0.4
+    },
+    {
+     "player": "Zeus",
+     "role": "top",
+     "champion": "jax",
+     "n": 4,
+     "win_rate": 0.5
+    },
+    {
+     "player": "Zeus",
+     "role": "top",
+     "champion": "kaisa",
+     "n": 13,
+     "win_rate": 0.57
+    },
+    {
+     "player": "Oner",
+     "role": "jungle",
+     "champion": "rammus",
+     "n": 9,
+     "win_rate": 0.39
+    },
+    {
+     "player": "Oner",
+     "role": "jungle",
+     "champion": "syndra",
+     "n": 6,
+     "win_rate": 0.5
+    },
+    {
+     "player": "Oner",
+     "role": "jungle",
+     "champion": "ezreal",
+     "n": 14,
+     "win_rate": 0.53
+    },
+    {
+     "player": "Faker",
+     "role": "mid",
+     "champion": "jinx",
+     "n": 9,
+     "win_rate": 0.54
+    },
+    {
+     "player": "Faker",
+     "role": "mid",
+     "champion": "xin-zhao",
+     "n": 5,
+     "win_rate": 0.58
+    },
+    {
+     "player": "Faker",
+     "role": "mid",
+     "champion": "maokai",
+     "n": 11,
+     "win_rate": 0.69
+    },
+    {
+     "player": "Gumayusi",
+     "role": "adc",
+     "champion": "thresh",
+     "n": 6,
+     "win_rate": 0.6
+    },
+    {
+     "player": "Gumayusi",
+     "role": "adc",
+     "champion": "corki",
+     "n": 6,
+     "win_rate": 0.55
+    },
+    {
+     "player": "Gumayusi",
+     "role": "adc",
+     "champion": "jayce",
+     "n": 13,
+     "win_rate": 0.57
+    },
+    {
+     "player": "Keria",
+     "role": "support",
+     "champion": "rumble",
+     "n": 13,
+     "win_rate": 0.42
+    },
+    {
+     "player": "Keria",
+     "role": "support",
+     "champion": "lucian",
+     "n": 10,
+     "win_rate": 0.36
+    },
+    {
+     "player": "Keria",
+     "role": "support",
+     "champion": "kalista",
+     "n": 8,
+     "win_rate": 0.39
+    }
+   ],
+   "tendencies": {
+    "first_pick_rate": 0.6,
+    "counter_pick_rate": 0.52,
+    "games": 152
+   }
+  },
+  "9012": {
+   "picks": [
+    {
+     "champion": "renekton",
+     "game": 1,
+     "side": "blue",
+     "n": 13,
+     "wins": 1
+    },
+    {
+     "champion": "renekton",
+     "game": 2,
+     "side": "red",
+     "n": 12,
+     "wins": 12
+    },
+    {
+     "champion": "renekton",
+     "game": 3,
+     "side": "red",
+     "n": 5,
+     "wins": 4
+    },
+    {
+     "champion": "yone",
+     "game": 1,
+     "side": "red",
+     "n": 13,
+     "wins": 0
+    },
+    {
+     "champion": "yone",
+     "game": 2,
+     "side": "red",
+     "n": 11,
+     "wins": 4
+    },
+    {
+     "champion": "yone",
+     "game": 3,
+     "side": "red",
+     "n": 13,
+     "wins": 2
+    },
+    {
+     "champion": "sejuani",
+     "game": 1,
+     "side": "red",
+     "n": 8,
+     "wins": 7
+    },
+    {
+     "champion": "sejuani",
+     "game": 2,
+     "side": "red",
+     "n": 5,
+     "wins": 4
+    },
+    {
+     "champion": "sejuani",
+     "game": 3,
+     "side": "red",
+     "n": 7,
+     "wins": 5
+    },
+    {
+     "champion": "vi",
+     "game": 1,
+     "side": "blue",
+     "n": 11,
+     "wins": 3
+    },
+    {
+     "champion": "vi",
+     "game": 2,
+     "side": "red",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "vi",
+     "game": 3,
+     "side": "blue",
+     "n": 5,
+     "wins": 5
+    },
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "red",
+     "n": 11,
+     "wins": 6
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "red",
+     "n": 10,
+     "wins": 10
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "blue",
+     "n": 7,
+     "wins": 0
+    },
+    {
+     "champion": "jinx",
+     "game": 1,
+     "side": "blue",
+     "n": 8,
+     "wins": 5
+    },
+    {
+     "champion": "jinx",
+     "game": 2,
+     "side": "blue",
+     "n": 13,
+     "wins": 13
+    },
+    {
+     "champion": "jinx",
+     "game": 3,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "aurora",
+     "game": 1,
+     "side": "blue",
+     "n": 11,
+     "wins": 2
+    },
+    {
+     "champion": "aurora",
+     "game": 2,
+     "side": "red",
+     "n": 13,
+     "wins": 10
+    },
+    {
+     "champion": "aurora",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "darius",
+     "game": 1,
+     "side": "red",
+     "n": 5,
+     "wins": 4
+    },
+    {
+     "champion": "darius",
+     "game": 2,
+     "side": "red",
+     "n": 10,
+     "wins": 1
+    },
+    {
+     "champion": "darius",
+     "game": 3,
+     "side": "red",
+     "n": 13,
+     "wins": 10
+    },
+    {
+     "champion": "orianna",
+     "game": 1,
+     "side": "red",
+     "n": 5,
+     "wins": 5
+    },
+    {
+     "champion": "orianna",
+     "game": 2,
+     "side": "red",
+     "n": 13,
+     "wins": 8
+    },
+    {
+     "champion": "orianna",
+     "game": 3,
+     "side": "blue",
+     "n": 9,
+     "wins": 1
+    },
+    {
+     "champion": "kalista",
+     "game": 1,
+     "side": "blue",
+     "n": 10,
+     "wins": 10
+    },
+    {
+     "champion": "kalista",
+     "game": 2,
+     "side": "red",
+     "n": 3,
+     "wins": 0
+    },
+    {
+     "champion": "kalista",
+     "game": 3,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "lucian",
+     "game": 1,
+     "side": "red",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "lucian",
+     "game": 2,
+     "side": "red",
+     "n": 14,
+     "wins": 0
+    },
+    {
+     "champion": "lucian",
+     "game": 3,
+     "side": "blue",
+     "n": 5,
+     "wins": 0
+    },
+    {
+     "champion": "ashe",
+     "game": 1,
+     "side": "red",
+     "n": 5,
+     "wins": 2
+    },
+    {
+     "champion": "ashe",
+     "game": 2,
+     "side": "red",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "ashe",
+     "game": 3,
+     "side": "red",
+     "n": 9,
+     "wins": 2
+    },
+    {
+     "champion": "senna",
+     "game": 1,
+     "side": "blue",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "senna",
+     "game": 2,
+     "side": "red",
+     "n": 9,
+     "wins": 3
+    },
+    {
+     "champion": "senna",
+     "game": 3,
+     "side": "red",
+     "n": 14,
+     "wins": 9
+    },
+    {
+     "champion": "azir",
+     "game": 1,
+     "side": "blue",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "azir",
+     "game": 2,
+     "side": "red",
+     "n": 7,
+     "wins": 4
+    },
+    {
+     "champion": "azir",
+     "game": 3,
+     "side": "blue",
+     "n": 14,
+     "wins": 12
+    },
+    {
+     "champion": "rell",
+     "game": 1,
+     "side": "red",
+     "n": 14,
+     "wins": 4
+    },
+    {
+     "champion": "rell",
+     "game": 2,
+     "side": "blue",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "rell",
+     "game": 3,
+     "side": "red",
+     "n": 9,
+     "wins": 4
+    },
+    {
+     "champion": "ksante",
+     "game": 1,
+     "side": "red",
+     "n": 11,
+     "wins": 4
+    },
+    {
+     "champion": "ksante",
+     "game": 2,
+     "side": "red",
+     "n": 13,
+     "wins": 4
+    },
+    {
+     "champion": "ksante",
+     "game": 3,
+     "side": "blue",
+     "n": 6,
+     "wins": 6
+    },
+    {
+     "champion": "ambessa",
+     "game": 1,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "ambessa",
+     "game": 2,
+     "side": "red",
+     "n": 9,
+     "wins": 5
+    },
+    {
+     "champion": "ambessa",
+     "game": 3,
+     "side": "red",
+     "n": 11,
+     "wins": 4
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "blue",
+     "n": 13,
+     "wins": 10
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 4,
+     "wins": 0
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "blue",
+     "n": 14,
+     "wins": 9
+    }
+   ],
+   "bans": [
+    {
+     "champion": "vi",
+     "game": 2,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "vi",
+     "game": 3,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "ashe",
+     "game": 1,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "ashe",
+     "game": 2,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "ashe",
+     "game": 3,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "talon",
+     "game": 1,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "talon",
+     "game": 2,
+     "side": "red",
+     "n": 12
+    },
+    {
+     "champion": "talon",
+     "game": 3,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "bard",
+     "game": 1,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "bard",
+     "game": 2,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "bard",
+     "game": 3,
+     "side": "red",
+     "n": 12
+    },
+    {
+     "champion": "rell",
+     "game": 1,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "rell",
+     "game": 3,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "viktor",
+     "game": 1,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "viktor",
+     "game": 2,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "viktor",
+     "game": 3,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "ksante",
+     "game": 1,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "ksante",
+     "game": 2,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "ksante",
+     "game": 3,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "thresh",
+     "game": 1,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "thresh",
+     "game": 2,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "thresh",
+     "game": 3,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "kaisa",
+     "game": 1,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "kaisa",
+     "game": 3,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "renekton",
+     "game": 1,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "renekton",
+     "game": 2,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "renekton",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "rumble",
+     "game": 1,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "rumble",
+     "game": 2,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "rumble",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "sejuani",
+     "game": 1,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "sejuani",
+     "game": 2,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "sejuani",
+     "game": 3,
+     "side": "blue",
+     "n": 11
+    }
+   ],
+   "comfort": [
+    {
+     "player": "Kiin",
+     "role": "top",
+     "champion": "hecarim",
+     "n": 9,
+     "win_rate": 0.78
+    },
+    {
+     "player": "Kiin",
+     "role": "top",
+     "champion": "jayce",
+     "n": 7,
+     "win_rate": 0.39
+    },
+    {
+     "player": "Kiin",
+     "role": "top",
+     "champion": "thresh",
+     "n": 12,
+     "win_rate": 0.52
+    },
+    {
+     "player": "Canyon",
+     "role": "jungle",
+     "champion": "talon",
+     "n": 6,
+     "win_rate": 0.44
+    },
+    {
+     "player": "Canyon",
+     "role": "jungle",
+     "champion": "corki",
+     "n": 3,
+     "win_rate": 0.78
+    },
+    {
+     "player": "Canyon",
+     "role": "jungle",
+     "champion": "rammus",
+     "n": 9,
+     "win_rate": 0.39
+    },
+    {
+     "player": "Chovy",
+     "role": "mid",
+     "champion": "jayce",
+     "n": 2,
+     "win_rate": 0.7
+    },
+    {
+     "player": "Chovy",
+     "role": "mid",
+     "champion": "lucian",
+     "n": 5,
+     "win_rate": 0.79
+    },
+    {
+     "player": "Chovy",
+     "role": "mid",
+     "champion": "rumble",
+     "n": 14,
+     "win_rate": 0.6
+    },
+    {
+     "player": "Ruler",
+     "role": "adc",
+     "champion": "azir",
+     "n": 11,
+     "win_rate": 0.45
+    },
+    {
+     "player": "Ruler",
+     "role": "adc",
+     "champion": "syndra",
+     "n": 5,
+     "win_rate": 0.5
+    },
+    {
+     "player": "Ruler",
+     "role": "adc",
+     "champion": "jayce",
+     "n": 4,
+     "win_rate": 0.7
+    },
+    {
+     "player": "Duro",
+     "role": "support",
+     "champion": "lucian",
+     "n": 4,
+     "win_rate": 0.79
+    },
+    {
+     "player": "Duro",
+     "role": "support",
+     "champion": "xin-zhao",
+     "n": 10,
+     "win_rate": 0.46
+    },
+    {
+     "player": "Duro",
+     "role": "support",
+     "champion": "aurora",
+     "n": 4,
+     "win_rate": 0.4
+    }
+   ],
+   "tendencies": {
+    "first_pick_rate": 0.56,
+    "counter_pick_rate": 0.29,
+    "games": 148
+   }
+  },
+  "3456": {
+   "picks": [
+    {
+     "champion": "talon",
+     "game": 1,
+     "side": "blue",
+     "n": 7,
+     "wins": 3
+    },
+    {
+     "champion": "talon",
+     "game": 2,
+     "side": "blue",
+     "n": 11,
+     "wins": 10
+    },
+    {
+     "champion": "talon",
+     "game": 3,
+     "side": "red",
+     "n": 7,
+     "wins": 0
+    },
+    {
+     "champion": "kalista",
+     "game": 1,
+     "side": "blue",
+     "n": 7,
+     "wins": 6
+    },
+    {
+     "champion": "kalista",
+     "game": 2,
+     "side": "red",
+     "n": 10,
+     "wins": 1
+    },
+    {
+     "champion": "kalista",
+     "game": 3,
+     "side": "red",
+     "n": 11,
+     "wins": 7
+    },
+    {
+     "champion": "bard",
+     "game": 1,
+     "side": "blue",
+     "n": 14,
+     "wins": 1
+    },
+    {
+     "champion": "bard",
+     "game": 2,
+     "side": "red",
+     "n": 9,
+     "wins": 2
+    },
+    {
+     "champion": "bard",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "kaisa",
+     "game": 1,
+     "side": "red",
+     "n": 6,
+     "wins": 4
+    },
+    {
+     "champion": "kaisa",
+     "game": 2,
+     "side": "red",
+     "n": 7,
+     "wins": 6
+    },
+    {
+     "champion": "kaisa",
+     "game": 3,
+     "side": "blue",
+     "n": 12,
+     "wins": 11
+    },
+    {
+     "champion": "rumble",
+     "game": 1,
+     "side": "blue",
+     "n": 13,
+     "wins": 10
+    },
+    {
+     "champion": "rumble",
+     "game": 2,
+     "side": "blue",
+     "n": 6,
+     "wins": 3
+    },
+    {
+     "champion": "rumble",
+     "game": 3,
+     "side": "blue",
+     "n": 6,
+     "wins": 2
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 1,
+     "side": "red",
+     "n": 6,
+     "wins": 3
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 2,
+     "side": "blue",
+     "n": 5,
+     "wins": 3
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 3,
+     "side": "red",
+     "n": 10,
+     "wins": 4
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "red",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "corki",
+     "game": 1,
+     "side": "blue",
+     "n": 11,
+     "wins": 11
+    },
+    {
+     "champion": "corki",
+     "game": 2,
+     "side": "red",
+     "n": 12,
+     "wins": 2
+    },
+    {
+     "champion": "corki",
+     "game": 3,
+     "side": "blue",
+     "n": 9,
+     "wins": 8
+    },
+    {
+     "champion": "viktor",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 1
+    },
+    {
+     "champion": "viktor",
+     "game": 2,
+     "side": "red",
+     "n": 5,
+     "wins": 5
+    },
+    {
+     "champion": "viktor",
+     "game": 3,
+     "side": "red",
+     "n": 13,
+     "wins": 11
+    },
+    {
+     "champion": "hecarim",
+     "game": 1,
+     "side": "blue",
+     "n": 4,
+     "wins": 4
+    },
+    {
+     "champion": "hecarim",
+     "game": 2,
+     "side": "red",
+     "n": 5,
+     "wins": 0
+    },
+    {
+     "champion": "hecarim",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "jayce",
+     "game": 1,
+     "side": "red",
+     "n": 3,
+     "wins": 0
+    },
+    {
+     "champion": "jayce",
+     "game": 2,
+     "side": "red",
+     "n": 13,
+     "wins": 8
+    },
+    {
+     "champion": "jayce",
+     "game": 3,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "senna",
+     "game": 1,
+     "side": "blue",
+     "n": 12,
+     "wins": 6
+    },
+    {
+     "champion": "senna",
+     "game": 2,
+     "side": "blue",
+     "n": 9,
+     "wins": 4
+    },
+    {
+     "champion": "senna",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "jinx",
+     "game": 1,
+     "side": "red",
+     "n": 14,
+     "wins": 5
+    },
+    {
+     "champion": "jinx",
+     "game": 3,
+     "side": "blue",
+     "n": 13,
+     "wins": 2
+    },
+    {
+     "champion": "orianna",
+     "game": 1,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "orianna",
+     "game": 2,
+     "side": "blue",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "orianna",
+     "game": 3,
+     "side": "red",
+     "n": 6,
+     "wins": 3
+    },
+    {
+     "champion": "ezreal",
+     "game": 1,
+     "side": "red",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "ezreal",
+     "game": 2,
+     "side": "red",
+     "n": 11,
+     "wins": 5
+    },
+    {
+     "champion": "ezreal",
+     "game": 3,
+     "side": "blue",
+     "n": 14,
+     "wins": 0
+    },
+    {
+     "champion": "lucian",
+     "game": 1,
+     "side": "blue",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "lucian",
+     "game": 2,
+     "side": "blue",
+     "n": 10,
+     "wins": 1
+    },
+    {
+     "champion": "lucian",
+     "game": 3,
+     "side": "red",
+     "n": 7,
+     "wins": 6
+    },
+    {
+     "champion": "ashe",
+     "game": 1,
+     "side": "red",
+     "n": 9,
+     "wins": 7
+    },
+    {
+     "champion": "ashe",
+     "game": 2,
+     "side": "red",
+     "n": 4,
+     "wins": 1
+    },
+    {
+     "champion": "ashe",
+     "game": 3,
+     "side": "blue",
+     "n": 5,
+     "wins": 3
+    },
+    {
+     "champion": "maokai",
+     "game": 1,
+     "side": "blue",
+     "n": 4,
+     "wins": 4
+    },
+    {
+     "champion": "maokai",
+     "game": 2,
+     "side": "red",
+     "n": 8,
+     "wins": 4
+    },
+    {
+     "champion": "maokai",
+     "game": 3,
+     "side": "blue",
+     "n": 3,
+     "wins": 3
+    }
+   ],
+   "bans": [
+    {
+     "champion": "lucian",
+     "game": 1,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "lucian",
+     "game": 2,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "lucian",
+     "game": 3,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "corki",
+     "game": 1,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "corki",
+     "game": 2,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "corki",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 1,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 2,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 3,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "jayce",
+     "game": 1,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "jayce",
+     "game": 2,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "jayce",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "ambessa",
+     "game": 1,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "ambessa",
+     "game": 2,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "ambessa",
+     "game": 3,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "gwen",
+     "game": 1,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "gwen",
+     "game": 2,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "gwen",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "viktor",
+     "game": 1,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "viktor",
+     "game": 2,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "viktor",
+     "game": 3,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "leona",
+     "game": 1,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "leona",
+     "game": 2,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "leona",
+     "game": 3,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "nocturne",
+     "game": 1,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "nocturne",
+     "game": 2,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "nocturne",
+     "game": 3,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "bard",
+     "game": 1,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "bard",
+     "game": 2,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "bard",
+     "game": 3,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "kalista",
+     "game": 1,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "kalista",
+     "game": 2,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "kalista",
+     "game": 3,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "hecarim",
+     "game": 1,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "hecarim",
+     "game": 2,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "hecarim",
+     "game": 3,
+     "side": "blue",
+     "n": 4
+    }
+   ],
+   "comfort": [
+    {
+     "player": "BrokenBlade",
+     "role": "top",
+     "champion": "renekton",
+     "n": 2,
+     "win_rate": 0.52
+    },
+    {
+     "player": "BrokenBlade",
+     "role": "top",
+     "champion": "thresh",
+     "n": 6,
+     "win_rate": 0.38
+    },
+    {
+     "player": "BrokenBlade",
+     "role": "top",
+     "champion": "ezreal",
+     "n": 3,
+     "win_rate": 0.63
+    },
+    {
+     "player": "SkewMond",
+     "role": "jungle",
+     "champion": "jinx",
+     "n": 11,
+     "win_rate": 0.6
+    },
+    {
+     "player": "SkewMond",
+     "role": "jungle",
+     "champion": "singed",
+     "n": 14,
+     "win_rate": 0.68
+    },
+    {
+     "player": "SkewMond",
+     "role": "jungle",
+     "champion": "renekton",
+     "n": 2,
+     "win_rate": 0.55
+    },
+    {
+     "player": "Caps",
+     "role": "mid",
+     "champion": "gwen",
+     "n": 11,
+     "win_rate": 0.56
+    },
+    {
+     "player": "Caps",
+     "role": "mid",
+     "champion": "rell",
+     "n": 4,
+     "win_rate": 0.78
+    },
+    {
+     "player": "Caps",
+     "role": "mid",
+     "champion": "kaisa",
+     "n": 9,
+     "win_rate": 0.4
+    },
+    {
+     "player": "Hans Sama",
+     "role": "adc",
+     "champion": "jax",
+     "n": 12,
+     "win_rate": 0.43
+    },
+    {
+     "player": "Hans Sama",
+     "role": "adc",
+     "champion": "skarner",
+     "n": 5,
+     "win_rate": 0.67
+    },
+    {
+     "player": "Hans Sama",
+     "role": "adc",
+     "champion": "jinx",
+     "n": 9,
+     "win_rate": 0.59
+    },
+    {
+     "player": "Labrov",
+     "role": "support",
+     "champion": "nocturne",
+     "n": 7,
+     "win_rate": 0.76
+    },
+    {
+     "player": "Labrov",
+     "role": "support",
+     "champion": "leona",
+     "n": 8,
+     "win_rate": 0.53
+    },
+    {
+     "player": "Labrov",
+     "role": "support",
+     "champion": "hecarim",
+     "n": 7,
+     "win_rate": 0.66
+    }
+   ],
+   "tendencies": {
+    "first_pick_rate": 0.32,
+    "counter_pick_rate": 0.44,
+    "games": 141
+   }
+  },
+  "7890": {
+   "picks": [
+    {
+     "champion": "jax",
+     "game": 1,
+     "side": "red",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "jax",
+     "game": 2,
+     "side": "blue",
+     "n": 4,
+     "wins": 4
+    },
+    {
+     "champion": "jax",
+     "game": 3,
+     "side": "red",
+     "n": 10,
+     "wins": 5
+    },
+    {
+     "champion": "azir",
+     "game": 1,
+     "side": "blue",
+     "n": 10,
+     "wins": 10
+    },
+    {
+     "champion": "azir",
+     "game": 2,
+     "side": "blue",
+     "n": 10,
+     "wins": 10
+    },
+    {
+     "champion": "azir",
+     "game": 3,
+     "side": "red",
+     "n": 8,
+     "wins": 5
+    },
+    {
+     "champion": "nocturne",
+     "game": 1,
+     "side": "blue",
+     "n": 5,
+     "wins": 2
+    },
+    {
+     "champion": "nocturne",
+     "game": 2,
+     "side": "blue",
+     "n": 3,
+     "wins": 2
+    },
+    {
+     "champion": "nocturne",
+     "game": 3,
+     "side": "red",
+     "n": 3,
+     "wins": 1
+    },
+    {
+     "champion": "ksante",
+     "game": 1,
+     "side": "blue",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "ksante",
+     "game": 2,
+     "side": "red",
+     "n": 13,
+     "wins": 12
+    },
+    {
+     "champion": "ksante",
+     "game": 3,
+     "side": "blue",
+     "n": 8,
+     "wins": 8
+    },
+    {
+     "champion": "syndra",
+     "game": 1,
+     "side": "blue",
+     "n": 10,
+     "wins": 5
+    },
+    {
+     "champion": "syndra",
+     "game": 2,
+     "side": "blue",
+     "n": 9,
+     "wins": 6
+    },
+    {
+     "champion": "syndra",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "singed",
+     "game": 1,
+     "side": "blue",
+     "n": 11,
+     "wins": 7
+    },
+    {
+     "champion": "singed",
+     "game": 2,
+     "side": "blue",
+     "n": 6,
+     "wins": 2
+    },
+    {
+     "champion": "singed",
+     "game": 3,
+     "side": "blue",
+     "n": 7,
+     "wins": 4
+    },
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "red",
+     "n": 3,
+     "wins": 1
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "red",
+     "n": 12,
+     "wins": 12
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "red",
+     "n": 13,
+     "wins": 3
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 9
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 7,
+     "wins": 4
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "red",
+     "n": 8,
+     "wins": 8
+    },
+    {
+     "champion": "sejuani",
+     "game": 1,
+     "side": "red",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "sejuani",
+     "game": 2,
+     "side": "blue",
+     "n": 13,
+     "wins": 4
+    },
+    {
+     "champion": "sejuani",
+     "game": 3,
+     "side": "blue",
+     "n": 10,
+     "wins": 7
+    },
+    {
+     "champion": "leona",
+     "game": 1,
+     "side": "red",
+     "n": 8,
+     "wins": 1
+    },
+    {
+     "champion": "leona",
+     "game": 2,
+     "side": "blue",
+     "n": 4,
+     "wins": 0
+    },
+    {
+     "champion": "leona",
+     "game": 3,
+     "side": "blue",
+     "n": 4,
+     "wins": 3
+    },
+    {
+     "champion": "ezreal",
+     "game": 1,
+     "side": "blue",
+     "n": 13,
+     "wins": 6
+    },
+    {
+     "champion": "ezreal",
+     "game": 2,
+     "side": "blue",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "senna",
+     "game": 2,
+     "side": "red",
+     "n": 8,
+     "wins": 5
+    },
+    {
+     "champion": "senna",
+     "game": 3,
+     "side": "blue",
+     "n": 6,
+     "wins": 0
+    },
+    {
+     "champion": "bard",
+     "game": 1,
+     "side": "red",
+     "n": 3,
+     "wins": 0
+    },
+    {
+     "champion": "bard",
+     "game": 2,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "bard",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "lucian",
+     "game": 1,
+     "side": "red",
+     "n": 13,
+     "wins": 7
+    },
+    {
+     "champion": "lucian",
+     "game": 2,
+     "side": "blue",
+     "n": 12,
+     "wins": 11
+    },
+    {
+     "champion": "lucian",
+     "game": 3,
+     "side": "red",
+     "n": 7,
+     "wins": 0
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 2,
+     "side": "red",
+     "n": 3,
+     "wins": 1
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 3,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "vi",
+     "game": 1,
+     "side": "blue",
+     "n": 4,
+     "wins": 0
+    },
+    {
+     "champion": "vi",
+     "game": 2,
+     "side": "blue",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "vi",
+     "game": 3,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "kaisa",
+     "game": 1,
+     "side": "red",
+     "n": 9,
+     "wins": 8
+    },
+    {
+     "champion": "kaisa",
+     "game": 2,
+     "side": "blue",
+     "n": 10,
+     "wins": 8
+    },
+    {
+     "champion": "kaisa",
+     "game": 3,
+     "side": "blue",
+     "n": 11,
+     "wins": 2
+    },
+    {
+     "champion": "talon",
+     "game": 1,
+     "side": "red",
+     "n": 6,
+     "wins": 0
+    },
+    {
+     "champion": "talon",
+     "game": 2,
+     "side": "red",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "talon",
+     "game": 3,
+     "side": "blue",
+     "n": 10,
+     "wins": 10
+    }
+   ],
+   "bans": [
+    {
+     "champion": "skarner",
+     "game": 1,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "skarner",
+     "game": 2,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "skarner",
+     "game": 3,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "senna",
+     "game": 1,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "senna",
+     "game": 2,
+     "side": "blue",
+     "n": 11
+    },
+    {
+     "champion": "senna",
+     "game": 3,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "hecarim",
+     "game": 1,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "hecarim",
+     "game": 2,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "hecarim",
+     "game": 3,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "azir",
+     "game": 1,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "azir",
+     "game": 2,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "azir",
+     "game": 3,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "lucian",
+     "game": 1,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "lucian",
+     "game": 2,
+     "side": "blue",
+     "n": 11
+    },
+    {
+     "champion": "maokai",
+     "game": 1,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "maokai",
+     "game": 2,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "maokai",
+     "game": 3,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "jinx",
+     "game": 1,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "jinx",
+     "game": 2,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "jinx",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "syndra",
+     "game": 1,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "syndra",
+     "game": 2,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "rumble",
+     "game": 1,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "rumble",
+     "game": 2,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "rumble",
+     "game": 3,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "rell",
+     "game": 1,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "rell",
+     "game": 2,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "rell",
+     "game": 3,
+     "side": "red",
+     "n": 11
+    },
+    {
+     "champion": "nautilus",
+     "game": 1,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "nautilus",
+     "game": 2,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "nautilus",
+     "game": 3,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "kalista",
+     "game": 1,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "kalista",
+     "game": 2,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "kalista",
+     "game": 3,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "vi",
+     "game": 1,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "vi",
+     "game": 2,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "vi",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "kaisa",
+     "game": 1,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "kaisa",
+     "game": 2,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "kaisa",
+     "game": 3,
+     "side": "red",
+     "n": 5
+    }
+   ],
+   "comfort": [
+    {
+     "player": "Oscarinin",
+     "role": "top",
+     "champion": "thresh",
+     "n": 11,
+     "win_rate": 0.8
+    },
+    {
+     "player": "Oscarinin",
+     "role": "top",
+     "champion": "ezreal",
+     "n": 6,
+     "win_rate": 0.64
+    },
+    {
+     "player": "Oscarinin",
+     "role": "top",
+     "champion": "talon",
+     "n": 14,
+     "win_rate": 0.78
+    },
+    {
+     "player": "Razork",
+     "role": "jungle",
+     "champion": "azir",
+     "n": 10,
+     "win_rate": 0.71
+    },
+    {
+     "player": "Razork",
+     "role": "jungle",
+     "champion": "rammus",
+     "n": 12,
+     "win_rate": 0.42
+    },
+    {
+     "player": "Razork",
+     "role": "jungle",
+     "champion": "hecarim",
+     "n": 2,
+     "win_rate": 0.41
+    },
+    {
+     "player": "Humanoid",
+     "role": "mid",
+     "champion": "lucian",
+     "n": 4,
+     "win_rate": 0.38
+    },
+    {
+     "player": "Humanoid",
+     "role": "mid",
+     "champion": "thresh",
+     "n": 14,
+     "win_rate": 0.64
+    },
+    {
+     "player": "Humanoid",
+     "role": "mid",
+     "champion": "ezreal",
+     "n": 7,
+     "win_rate": 0.52
+    },
+    {
+     "player": "Upset",
+     "role": "adc",
+     "champion": "gwen",
+     "n": 4,
+     "win_rate": 0.66
+    },
+    {
+     "player": "Upset",
+     "role": "adc",
+     "champion": "ezreal",
+     "n": 7,
+     "win_rate": 0.52
+    },
+    {
+     "player": "Upset",
+     "role": "adc",
+     "champion": "lucian",
+     "n": 14,
+     "win_rate": 0.38
+    },
+    {
+     "player": "Mikyx",
+     "role": "support",
+     "champion": "viktor",
+     "n": 8,
+     "win_rate": 0.49
+    },
+    {
+     "player": "Mikyx",
+     "role": "support",
+     "champion": "senna",
+     "n": 6,
+     "win_rate": 0.46
+    },
+    {
+     "player": "Mikyx",
+     "role": "support",
+     "champion": "hecarim",
+     "n": 3,
+     "win_rate": 0.36
+    }
+   ],
+   "tendencies": {
+    "first_pick_rate": 0.36,
+    "counter_pick_rate": 0.41,
+    "games": 139
+   }
+  },
+  "2468": {
+   "picks": [
+    {
+     "champion": "syndra",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 5
+    },
+    {
+     "champion": "syndra",
+     "game": 2,
+     "side": "blue",
+     "n": 8,
+     "wins": 8
+    },
+    {
+     "champion": "syndra",
+     "game": 3,
+     "side": "red",
+     "n": 4,
+     "wins": 1
+    },
+    {
+     "champion": "yone",
+     "game": 1,
+     "side": "blue",
+     "n": 12,
+     "wins": 5
+    },
+    {
+     "champion": "yone",
+     "game": 2,
+     "side": "blue",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "yone",
+     "game": 3,
+     "side": "blue",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "blue",
+     "n": 5,
+     "wins": 4
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 7,
+     "wins": 2
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "bard",
+     "game": 1,
+     "side": "red",
+     "n": 11,
+     "wins": 11
+    },
+    {
+     "champion": "bard",
+     "game": 2,
+     "side": "red",
+     "n": 8,
+     "wins": 6
+    },
+    {
+     "champion": "bard",
+     "game": 3,
+     "side": "red",
+     "n": 9,
+     "wins": 1
+    },
+    {
+     "champion": "thresh",
+     "game": 1,
+     "side": "blue",
+     "n": 5,
+     "wins": 5
+    },
+    {
+     "champion": "thresh",
+     "game": 2,
+     "side": "blue",
+     "n": 7,
+     "wins": 7
+    },
+    {
+     "champion": "thresh",
+     "game": 3,
+     "side": "red",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "jayce",
+     "game": 1,
+     "side": "blue",
+     "n": 12,
+     "wins": 2
+    },
+    {
+     "champion": "jayce",
+     "game": 2,
+     "side": "red",
+     "n": 8,
+     "wins": 0
+    },
+    {
+     "champion": "jayce",
+     "game": 3,
+     "side": "blue",
+     "n": 8,
+     "wins": 2
+    },
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "red",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "red",
+     "n": 11,
+     "wins": 3
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "red",
+     "n": 8,
+     "wins": 4
+    },
+    {
+     "champion": "vi",
+     "game": 1,
+     "side": "blue",
+     "n": 4,
+     "wins": 1
+    },
+    {
+     "champion": "vi",
+     "game": 2,
+     "side": "red",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "vi",
+     "game": 3,
+     "side": "red",
+     "n": 9,
+     "wins": 8
+    },
+    {
+     "champion": "rell",
+     "game": 1,
+     "side": "blue",
+     "n": 8,
+     "wins": 2
+    },
+    {
+     "champion": "rell",
+     "game": 2,
+     "side": "blue",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "rell",
+     "game": 3,
+     "side": "red",
+     "n": 9,
+     "wins": 0
+    },
+    {
+     "champion": "corki",
+     "game": 1,
+     "side": "blue",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "corki",
+     "game": 2,
+     "side": "red",
+     "n": 10,
+     "wins": 3
+    },
+    {
+     "champion": "corki",
+     "game": 3,
+     "side": "red",
+     "n": 9,
+     "wins": 0
+    },
+    {
+     "champion": "azir",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 8
+    },
+    {
+     "champion": "azir",
+     "game": 2,
+     "side": "red",
+     "n": 10,
+     "wins": 4
+    },
+    {
+     "champion": "azir",
+     "game": 3,
+     "side": "red",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "nautilus",
+     "game": 1,
+     "side": "red",
+     "n": 7,
+     "wins": 1
+    },
+    {
+     "champion": "nautilus",
+     "game": 2,
+     "side": "blue",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "nautilus",
+     "game": 3,
+     "side": "red",
+     "n": 7,
+     "wins": 7
+    },
+    {
+     "champion": "ezreal",
+     "game": 1,
+     "side": "blue",
+     "n": 5,
+     "wins": 4
+    },
+    {
+     "champion": "ezreal",
+     "game": 2,
+     "side": "blue",
+     "n": 5,
+     "wins": 5
+    },
+    {
+     "champion": "ezreal",
+     "game": 3,
+     "side": "red",
+     "n": 11,
+     "wins": 5
+    },
+    {
+     "champion": "ashe",
+     "game": 1,
+     "side": "red",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "ashe",
+     "game": 2,
+     "side": "blue",
+     "n": 5,
+     "wins": 1
+    },
+    {
+     "champion": "ashe",
+     "game": 3,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "skarner",
+     "game": 1,
+     "side": "red",
+     "n": 3,
+     "wins": 1
+    },
+    {
+     "champion": "skarner",
+     "game": 3,
+     "side": "red",
+     "n": 6,
+     "wins": 6
+    },
+    {
+     "champion": "talon",
+     "game": 1,
+     "side": "red",
+     "n": 3,
+     "wins": 1
+    },
+    {
+     "champion": "talon",
+     "game": 2,
+     "side": "red",
+     "n": 9,
+     "wins": 5
+    },
+    {
+     "champion": "talon",
+     "game": 3,
+     "side": "blue",
+     "n": 12,
+     "wins": 2
+    },
+    {
+     "champion": "darius",
+     "game": 1,
+     "side": "red",
+     "n": 8,
+     "wins": 7
+    },
+    {
+     "champion": "darius",
+     "game": 2,
+     "side": "red",
+     "n": 4,
+     "wins": 3
+    },
+    {
+     "champion": "darius",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "nocturne",
+     "game": 1,
+     "side": "red",
+     "n": 3,
+     "wins": 1
+    },
+    {
+     "champion": "nocturne",
+     "game": 3,
+     "side": "blue",
+     "n": 4,
+     "wins": 3
+    }
+   ],
+   "bans": [
+    {
+     "champion": "lucian",
+     "game": 1,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "lucian",
+     "game": 2,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "lucian",
+     "game": 3,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "orianna",
+     "game": 1,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "orianna",
+     "game": 2,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "orianna",
+     "game": 3,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "maokai",
+     "game": 1,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "maokai",
+     "game": 2,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "maokai",
+     "game": 3,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 1,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 3,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "ksante",
+     "game": 1,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "ksante",
+     "game": 2,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "ksante",
+     "game": 3,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "nautilus",
+     "game": 1,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "nautilus",
+     "game": 2,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "nautilus",
+     "game": 3,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "viktor",
+     "game": 1,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "viktor",
+     "game": 2,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "viktor",
+     "game": 3,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "hecarim",
+     "game": 1,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "hecarim",
+     "game": 2,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "hecarim",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 2,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 3,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "singed",
+     "game": 2,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "singed",
+     "game": 3,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "rell",
+     "game": 1,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "rell",
+     "game": 2,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "rell",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "renekton",
+     "game": 2,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "renekton",
+     "game": 3,
+     "side": "blue",
+     "n": 8
+    }
+   ],
+   "comfort": [
+    {
+     "player": "Myrwn",
+     "role": "top",
+     "champion": "kaisa",
+     "n": 8,
+     "win_rate": 0.49
+    },
+    {
+     "player": "Myrwn",
+     "role": "top",
+     "champion": "orianna",
+     "n": 4,
+     "win_rate": 0.56
+    },
+    {
+     "player": "Myrwn",
+     "role": "top",
+     "champion": "senna",
+     "n": 10,
+     "win_rate": 0.5
+    },
+    {
+     "player": "Elyoya",
+     "role": "jungle",
+     "champion": "talon",
+     "n": 9,
+     "win_rate": 0.44
+    },
+    {
+     "player": "Elyoya",
+     "role": "jungle",
+     "champion": "varus",
+     "n": 5,
+     "win_rate": 0.48
+    },
+    {
+     "player": "Elyoya",
+     "role": "jungle",
+     "champion": "nocturne",
+     "n": 6,
+     "win_rate": 0.45
+    },
+    {
+     "player": "Jojopyun",
+     "role": "mid",
+     "champion": "ambessa",
+     "n": 13,
+     "win_rate": 0.67
+    },
+    {
+     "player": "Jojopyun",
+     "role": "mid",
+     "champion": "ziggs",
+     "n": 7,
+     "win_rate": 0.57
+    },
+    {
+     "player": "Jojopyun",
+     "role": "mid",
+     "champion": "jayce",
+     "n": 10,
+     "win_rate": 0.77
+    },
+    {
+     "player": "Supa",
+     "role": "adc",
+     "champion": "aurora",
+     "n": 11,
+     "win_rate": 0.65
+    },
+    {
+     "player": "Supa",
+     "role": "adc",
+     "champion": "ziggs",
+     "n": 8,
+     "win_rate": 0.75
+    },
+    {
+     "player": "Supa",
+     "role": "adc",
+     "champion": "yone",
+     "n": 8,
+     "win_rate": 0.72
+    },
+    {
+     "player": "Alvaro",
+     "role": "support",
+     "champion": "sejuani",
+     "n": 6,
+     "win_rate": 0.78
+    },
+    {
+     "player": "Alvaro",
+     "role": "support",
+     "champion": "ziggs",
+     "n": 3,
+     "win_rate": 0.51
+    },
+    {
+     "player": "Alvaro",
+     "role": "support",
+     "champion": "ezreal",
+     "n": 9,
+     "win_rate": 0.65
+    }
+   ],
+   "tendencies": {
+    "first_pick_rate": 0.52,
+    "counter_pick_rate": 0.31,
+    "games": 121
+   }
+  },
+  "1357": {
+   "picks": [
+    {
+     "champion": "maokai",
+     "game": 1,
+     "side": "red",
+     "n": 11,
+     "wins": 7
+    },
+    {
+     "champion": "maokai",
+     "game": 2,
+     "side": "blue",
+     "n": 10,
+     "wins": 2
+    },
+    {
+     "champion": "maokai",
+     "game": 3,
+     "side": "blue",
+     "n": 8,
+     "wins": 2
+    },
+    {
+     "champion": "aurora",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 7
+    },
+    {
+     "champion": "aurora",
+     "game": 2,
+     "side": "red",
+     "n": 10,
+     "wins": 3
+    },
+    {
+     "champion": "aurora",
+     "game": 3,
+     "side": "red",
+     "n": 5,
+     "wins": 2
+    },
+    {
+     "champion": "syndra",
+     "game": 1,
+     "side": "blue",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "syndra",
+     "game": 2,
+     "side": "blue",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "lucian",
+     "game": 1,
+     "side": "red",
+     "n": 7,
+     "wins": 2
+    },
+    {
+     "champion": "lucian",
+     "game": 3,
+     "side": "blue",
+     "n": 4,
+     "wins": 4
+    },
+    {
+     "champion": "viktor",
+     "game": 1,
+     "side": "blue",
+     "n": 5,
+     "wins": 2
+    },
+    {
+     "champion": "viktor",
+     "game": 2,
+     "side": "red",
+     "n": 10,
+     "wins": 8
+    },
+    {
+     "champion": "viktor",
+     "game": 3,
+     "side": "red",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "ksante",
+     "game": 1,
+     "side": "red",
+     "n": 4,
+     "wins": 1
+    },
+    {
+     "champion": "ksante",
+     "game": 2,
+     "side": "blue",
+     "n": 5,
+     "wins": 1
+    },
+    {
+     "champion": "ksante",
+     "game": 3,
+     "side": "red",
+     "n": 10,
+     "wins": 4
+    },
+    {
+     "champion": "kalista",
+     "game": 2,
+     "side": "red",
+     "n": 4,
+     "wins": 4
+    },
+    {
+     "champion": "kalista",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "senna",
+     "game": 1,
+     "side": "red",
+     "n": 6,
+     "wins": 4
+    },
+    {
+     "champion": "senna",
+     "game": 2,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "senna",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "corki",
+     "game": 1,
+     "side": "red",
+     "n": 5,
+     "wins": 1
+    },
+    {
+     "champion": "corki",
+     "game": 2,
+     "side": "blue",
+     "n": 4,
+     "wins": 3
+    },
+    {
+     "champion": "corki",
+     "game": 3,
+     "side": "blue",
+     "n": 7,
+     "wins": 4
+    },
+    {
+     "champion": "jax",
+     "game": 1,
+     "side": "red",
+     "n": 4,
+     "wins": 4
+    },
+    {
+     "champion": "jax",
+     "game": 2,
+     "side": "blue",
+     "n": 4,
+     "wins": 2
+    },
+    {
+     "champion": "thresh",
+     "game": 1,
+     "side": "blue",
+     "n": 7,
+     "wins": 4
+    },
+    {
+     "champion": "thresh",
+     "game": 2,
+     "side": "blue",
+     "n": 6,
+     "wins": 5
+    },
+    {
+     "champion": "thresh",
+     "game": 3,
+     "side": "red",
+     "n": 11,
+     "wins": 1
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "red",
+     "n": 5,
+     "wins": 4
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "blue",
+     "n": 3,
+     "wins": 1
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "red",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "yone",
+     "game": 1,
+     "side": "red",
+     "n": 6,
+     "wins": 5
+    },
+    {
+     "champion": "yone",
+     "game": 2,
+     "side": "red",
+     "n": 8,
+     "wins": 3
+    },
+    {
+     "champion": "yone",
+     "game": 3,
+     "side": "blue",
+     "n": 10,
+     "wins": 9
+    },
+    {
+     "champion": "kaisa",
+     "game": 1,
+     "side": "blue",
+     "n": 8,
+     "wins": 7
+    },
+    {
+     "champion": "kaisa",
+     "game": 2,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "kaisa",
+     "game": 3,
+     "side": "blue",
+     "n": 8,
+     "wins": 8
+    },
+    {
+     "champion": "nautilus",
+     "game": 1,
+     "side": "blue",
+     "n": 9,
+     "wins": 8
+    },
+    {
+     "champion": "nautilus",
+     "game": 2,
+     "side": "blue",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "nautilus",
+     "game": 3,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "rumble",
+     "game": 1,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "rumble",
+     "game": 2,
+     "side": "blue",
+     "n": 7,
+     "wins": 2
+    },
+    {
+     "champion": "rumble",
+     "game": 3,
+     "side": "red",
+     "n": 7,
+     "wins": 0
+    },
+    {
+     "champion": "vi",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 4
+    },
+    {
+     "champion": "vi",
+     "game": 2,
+     "side": "blue",
+     "n": 6,
+     "wins": 2
+    },
+    {
+     "champion": "vi",
+     "game": 3,
+     "side": "blue",
+     "n": 11,
+     "wins": 3
+    },
+    {
+     "champion": "jayce",
+     "game": 2,
+     "side": "red",
+     "n": 5,
+     "wins": 5
+    },
+    {
+     "champion": "jayce",
+     "game": 3,
+     "side": "blue",
+     "n": 8,
+     "wins": 0
+    }
+   ],
+   "bans": [
+    {
+     "champion": "azir",
+     "game": 1,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "azir",
+     "game": 2,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "azir",
+     "game": 3,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "orianna",
+     "game": 1,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "orianna",
+     "game": 2,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "ezreal",
+     "game": 1,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "ezreal",
+     "game": 2,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "ezreal",
+     "game": 3,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "darius",
+     "game": 2,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "darius",
+     "game": 3,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 1,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 2,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 3,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "viktor",
+     "game": 1,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "viktor",
+     "game": 2,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "viktor",
+     "game": 3,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "syndra",
+     "game": 2,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "syndra",
+     "game": 3,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "hecarim",
+     "game": 1,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "hecarim",
+     "game": 2,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "hecarim",
+     "game": 3,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "thresh",
+     "game": 1,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "thresh",
+     "game": 2,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "thresh",
+     "game": 3,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "rell",
+     "game": 1,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "rell",
+     "game": 3,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "ashe",
+     "game": 1,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "ashe",
+     "game": 2,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "ashe",
+     "game": 3,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "nautilus",
+     "game": 1,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "nautilus",
+     "game": 2,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "nautilus",
+     "game": 3,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "renekton",
+     "game": 1,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "renekton",
+     "game": 2,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "renekton",
+     "game": 3,
+     "side": "red",
+     "n": 6
+    }
+   ],
+   "comfort": [
+    {
+     "player": "Rich",
+     "role": "top",
+     "champion": "syndra",
+     "n": 8,
+     "win_rate": 0.46
+    },
+    {
+     "player": "Rich",
+     "role": "top",
+     "champion": "senna",
+     "n": 5,
+     "win_rate": 0.5
+    },
+    {
+     "player": "Rich",
+     "role": "top",
+     "champion": "viktor",
+     "n": 3,
+     "win_rate": 0.77
+    },
+    {
+     "player": "Sponge",
+     "role": "jungle",
+     "champion": "hecarim",
+     "n": 13,
+     "win_rate": 0.72
+    },
+    {
+     "player": "Sponge",
+     "role": "jungle",
+     "champion": "skarner",
+     "n": 2,
+     "win_rate": 0.47
+    },
+    {
+     "player": "Sponge",
+     "role": "jungle",
+     "champion": "maokai",
+     "n": 12,
+     "win_rate": 0.62
+    },
+    {
+     "player": "Ucal",
+     "role": "mid",
+     "champion": "ezreal",
+     "n": 14,
+     "win_rate": 0.69
+    },
+    {
+     "player": "Ucal",
+     "role": "mid",
+     "champion": "azir",
+     "n": 13,
+     "win_rate": 0.65
+    },
+    {
+     "player": "Ucal",
+     "role": "mid",
+     "champion": "rell",
+     "n": 5,
+     "win_rate": 0.57
+    },
+    {
+     "player": "Teddy",
+     "role": "adc",
+     "champion": "jax",
+     "n": 5,
+     "win_rate": 0.77
+    },
+    {
+     "player": "Teddy",
+     "role": "adc",
+     "champion": "ambessa",
+     "n": 13,
+     "win_rate": 0.4
+    },
+    {
+     "player": "Teddy",
+     "role": "adc",
+     "champion": "xin-zhao",
+     "n": 14,
+     "win_rate": 0.57
+    },
+    {
+     "player": "Pleata",
+     "role": "support",
+     "champion": "kalista",
+     "n": 8,
+     "win_rate": 0.76
+    },
+    {
+     "player": "Pleata",
+     "role": "support",
+     "champion": "lucian",
+     "n": 10,
+     "win_rate": 0.49
+    },
+    {
+     "player": "Pleata",
+     "role": "support",
+     "champion": "jayce",
+     "n": 6,
+     "win_rate": 0.52
+    }
+   ],
+   "tendencies": {
+    "first_pick_rate": 0.46,
+    "counter_pick_rate": 0.36,
+    "games": 118
+   }
+  },
+  "1122": {
+   "picks": [
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "red",
+     "n": 8,
+     "wins": 6
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "red",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "hecarim",
+     "game": 1,
+     "side": "blue",
+     "n": 7,
+     "wins": 5
+    },
+    {
+     "champion": "hecarim",
+     "game": 2,
+     "side": "red",
+     "n": 12,
+     "wins": 7
+    },
+    {
+     "champion": "hecarim",
+     "game": 3,
+     "side": "red",
+     "n": 7,
+     "wins": 2
+    },
+    {
+     "champion": "jinx",
+     "game": 1,
+     "side": "red",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "jinx",
+     "game": 2,
+     "side": "red",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "jinx",
+     "game": 3,
+     "side": "blue",
+     "n": 8,
+     "wins": 0
+    },
+    {
+     "champion": "vi",
+     "game": 1,
+     "side": "blue",
+     "n": 10,
+     "wins": 0
+    },
+    {
+     "champion": "vi",
+     "game": 2,
+     "side": "blue",
+     "n": 6,
+     "wins": 1
+    },
+    {
+     "champion": "vi",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "renekton",
+     "game": 1,
+     "side": "blue",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "renekton",
+     "game": 3,
+     "side": "red",
+     "n": 10,
+     "wins": 7
+    },
+    {
+     "champion": "ksante",
+     "game": 3,
+     "side": "blue",
+     "n": 8,
+     "wins": 4
+    },
+    {
+     "champion": "orianna",
+     "game": 2,
+     "side": "red",
+     "n": 12,
+     "wins": 2
+    },
+    {
+     "champion": "orianna",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "kaisa",
+     "game": 1,
+     "side": "blue",
+     "n": 3,
+     "wins": 2
+    },
+    {
+     "champion": "kaisa",
+     "game": 2,
+     "side": "red",
+     "n": 4,
+     "wins": 3
+    },
+    {
+     "champion": "kaisa",
+     "game": 3,
+     "side": "blue",
+     "n": 5,
+     "wins": 3
+    },
+    {
+     "champion": "jayce",
+     "game": 1,
+     "side": "red",
+     "n": 9,
+     "wins": 3
+    },
+    {
+     "champion": "jayce",
+     "game": 2,
+     "side": "blue",
+     "n": 4,
+     "wins": 0
+    },
+    {
+     "champion": "jayce",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 1,
+     "side": "red",
+     "n": 6,
+     "wins": 4
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 3,
+     "side": "blue",
+     "n": 11,
+     "wins": 2
+    },
+    {
+     "champion": "leona",
+     "game": 1,
+     "side": "blue",
+     "n": 7,
+     "wins": 6
+    },
+    {
+     "champion": "leona",
+     "game": 2,
+     "side": "red",
+     "n": 9,
+     "wins": 1
+    },
+    {
+     "champion": "leona",
+     "game": 3,
+     "side": "blue",
+     "n": 3,
+     "wins": 1
+    },
+    {
+     "champion": "gwen",
+     "game": 1,
+     "side": "red",
+     "n": 4,
+     "wins": 0
+    },
+    {
+     "champion": "gwen",
+     "game": 2,
+     "side": "blue",
+     "n": 10,
+     "wins": 4
+    },
+    {
+     "champion": "gwen",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "rumble",
+     "game": 1,
+     "side": "blue",
+     "n": 3,
+     "wins": 1
+    },
+    {
+     "champion": "rumble",
+     "game": 2,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "rumble",
+     "game": 3,
+     "side": "blue",
+     "n": 9,
+     "wins": 3
+    },
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 8
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "red",
+     "n": 6,
+     "wins": 6
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "blue",
+     "n": 12,
+     "wins": 11
+    },
+    {
+     "champion": "yone",
+     "game": 1,
+     "side": "blue",
+     "n": 8,
+     "wins": 5
+    },
+    {
+     "champion": "yone",
+     "game": 2,
+     "side": "blue",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "yone",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "lucian",
+     "game": 1,
+     "side": "red",
+     "n": 12,
+     "wins": 5
+    },
+    {
+     "champion": "lucian",
+     "game": 2,
+     "side": "blue",
+     "n": 10,
+     "wins": 4
+    },
+    {
+     "champion": "lucian",
+     "game": 3,
+     "side": "red",
+     "n": 7,
+     "wins": 3
+    },
+    {
+     "champion": "azir",
+     "game": 1,
+     "side": "red",
+     "n": 8,
+     "wins": 6
+    },
+    {
+     "champion": "azir",
+     "game": 2,
+     "side": "red",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "azir",
+     "game": 3,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 1,
+     "side": "blue",
+     "n": 11,
+     "wins": 1
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 2,
+     "side": "blue",
+     "n": 4,
+     "wins": 1
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 3,
+     "side": "red",
+     "n": 11,
+     "wins": 10
+    }
+   ],
+   "bans": [
+    {
+     "champion": "sejuani",
+     "game": 1,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "sejuani",
+     "game": 2,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "sejuani",
+     "game": 3,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "singed",
+     "game": 1,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "singed",
+     "game": 2,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "singed",
+     "game": 3,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "kaisa",
+     "game": 1,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "kaisa",
+     "game": 2,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "kaisa",
+     "game": 3,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "hecarim",
+     "game": 1,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "hecarim",
+     "game": 2,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "hecarim",
+     "game": 3,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "ksante",
+     "game": 1,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "ksante",
+     "game": 2,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "ksante",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "skarner",
+     "game": 1,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "skarner",
+     "game": 2,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "skarner",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 1,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 2,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "ambessa",
+     "game": 1,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "ambessa",
+     "game": 2,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "ambessa",
+     "game": 3,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "thresh",
+     "game": 1,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "thresh",
+     "game": 3,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 1,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 2,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 3,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "lucian",
+     "game": 1,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "lucian",
+     "game": 2,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "lucian",
+     "game": 3,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "viktor",
+     "game": 1,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "viktor",
+     "game": 2,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "viktor",
+     "game": 3,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "corki",
+     "game": 1,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "corki",
+     "game": 2,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "corki",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "azir",
+     "game": 1,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "azir",
+     "game": 2,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "azir",
+     "game": 3,
+     "side": "blue",
+     "n": 9
+    }
+   ],
+   "comfort": [
+    {
+     "player": "PerfecT",
+     "role": "top",
+     "champion": "maokai",
+     "n": 2,
+     "win_rate": 0.78
+    },
+    {
+     "player": "PerfecT",
+     "role": "top",
+     "champion": "miss-fortune",
+     "n": 9,
+     "win_rate": 0.77
+    },
+    {
+     "player": "PerfecT",
+     "role": "top",
+     "champion": "syndra",
+     "n": 5,
+     "win_rate": 0.55
+    },
+    {
+     "player": "Cuzz",
+     "role": "jungle",
+     "champion": "ziggs",
+     "n": 12,
+     "win_rate": 0.57
+    },
+    {
+     "player": "Cuzz",
+     "role": "jungle",
+     "champion": "azir",
+     "n": 12,
+     "win_rate": 0.49
+    },
+    {
+     "player": "Cuzz",
+     "role": "jungle",
+     "champion": "darius",
+     "n": 6,
+     "win_rate": 0.65
+    },
+    {
+     "player": "Bdd",
+     "role": "mid",
+     "champion": "nautilus",
+     "n": 9,
+     "win_rate": 0.8
+    },
+    {
+     "player": "Bdd",
+     "role": "mid",
+     "champion": "singed",
+     "n": 9,
+     "win_rate": 0.61
+    },
+    {
+     "player": "Bdd",
+     "role": "mid",
+     "champion": "azir",
+     "n": 10,
+     "win_rate": 0.58
+    },
+    {
+     "player": "deokdam",
+     "role": "adc",
+     "champion": "darius",
+     "n": 14,
+     "win_rate": 0.79
+    },
+    {
+     "player": "deokdam",
+     "role": "adc",
+     "champion": "maokai",
+     "n": 13,
+     "win_rate": 0.75
+    },
+    {
+     "player": "deokdam",
+     "role": "adc",
+     "champion": "ezreal",
+     "n": 10,
+     "win_rate": 0.62
+    },
+    {
+     "player": "Peter",
+     "role": "support",
+     "champion": "skarner",
+     "n": 12,
+     "win_rate": 0.65
+    },
+    {
+     "player": "Peter",
+     "role": "support",
+     "champion": "ksante",
+     "n": 4,
+     "win_rate": 0.64
+    },
+    {
+     "player": "Peter",
+     "role": "support",
+     "champion": "kalista",
+     "n": 2,
+     "win_rate": 0.6
+    }
+   ],
+   "tendencies": {
+    "first_pick_rate": 0.49,
+    "counter_pick_rate": 0.44,
+    "games": 124
+   }
+  },
+  "3344": {
+   "picks": [
+    {
+     "champion": "jax",
+     "game": 1,
+     "side": "blue",
+     "n": 5,
+     "wins": 0
+    },
+    {
+     "champion": "jax",
+     "game": 2,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "jax",
+     "game": 3,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "nautilus",
+     "game": 1,
+     "side": "blue",
+     "n": 5,
+     "wins": 2
+    },
+    {
+     "champion": "nautilus",
+     "game": 2,
+     "side": "red",
+     "n": 7,
+     "wins": 3
+    },
+    {
+     "champion": "nautilus",
+     "game": 3,
+     "side": "red",
+     "n": 5,
+     "wins": 3
+    },
+    {
+     "champion": "ksante",
+     "game": 1,
+     "side": "blue",
+     "n": 7,
+     "wins": 7
+    },
+    {
+     "champion": "ksante",
+     "game": 2,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "ksante",
+     "game": 3,
+     "side": "blue",
+     "n": 12,
+     "wins": 11
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 2,
+     "side": "red",
+     "n": 10,
+     "wins": 1
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 3,
+     "side": "blue",
+     "n": 11,
+     "wins": 3
+    },
+    {
+     "champion": "bard",
+     "game": 1,
+     "side": "blue",
+     "n": 8,
+     "wins": 2
+    },
+    {
+     "champion": "bard",
+     "game": 2,
+     "side": "red",
+     "n": 8,
+     "wins": 6
+    },
+    {
+     "champion": "bard",
+     "game": 3,
+     "side": "red",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "blue",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 6,
+     "wins": 0
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "blue",
+     "n": 7,
+     "wins": 6
+    },
+    {
+     "champion": "ashe",
+     "game": 2,
+     "side": "blue",
+     "n": 3,
+     "wins": 2
+    },
+    {
+     "champion": "ashe",
+     "game": 3,
+     "side": "blue",
+     "n": 9,
+     "wins": 1
+    },
+    {
+     "champion": "jinx",
+     "game": 1,
+     "side": "blue",
+     "n": 5,
+     "wins": 2
+    },
+    {
+     "champion": "jinx",
+     "game": 2,
+     "side": "blue",
+     "n": 7,
+     "wins": 1
+    },
+    {
+     "champion": "jinx",
+     "game": 3,
+     "side": "red",
+     "n": 10,
+     "wins": 7
+    },
+    {
+     "champion": "senna",
+     "game": 1,
+     "side": "red",
+     "n": 9,
+     "wins": 6
+    },
+    {
+     "champion": "senna",
+     "game": 2,
+     "side": "red",
+     "n": 9,
+     "wins": 1
+    },
+    {
+     "champion": "senna",
+     "game": 3,
+     "side": "red",
+     "n": 5,
+     "wins": 3
+    },
+    {
+     "champion": "vi",
+     "game": 1,
+     "side": "blue",
+     "n": 13,
+     "wins": 10
+    },
+    {
+     "champion": "vi",
+     "game": 2,
+     "side": "red",
+     "n": 9,
+     "wins": 9
+    },
+    {
+     "champion": "vi",
+     "game": 3,
+     "side": "blue",
+     "n": 10,
+     "wins": 2
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 1,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 2,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 3,
+     "side": "red",
+     "n": 11,
+     "wins": 2
+    },
+    {
+     "champion": "rell",
+     "game": 1,
+     "side": "red",
+     "n": 6,
+     "wins": 4
+    },
+    {
+     "champion": "rell",
+     "game": 2,
+     "side": "blue",
+     "n": 9,
+     "wins": 6
+    },
+    {
+     "champion": "rell",
+     "game": 3,
+     "side": "red",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "orianna",
+     "game": 1,
+     "side": "blue",
+     "n": 8,
+     "wins": 2
+    },
+    {
+     "champion": "orianna",
+     "game": 2,
+     "side": "red",
+     "n": 4,
+     "wins": 1
+    },
+    {
+     "champion": "orianna",
+     "game": 3,
+     "side": "blue",
+     "n": 5,
+     "wins": 3
+    },
+    {
+     "champion": "singed",
+     "game": 1,
+     "side": "blue",
+     "n": 13,
+     "wins": 5
+    },
+    {
+     "champion": "singed",
+     "game": 2,
+     "side": "blue",
+     "n": 7,
+     "wins": 2
+    },
+    {
+     "champion": "singed",
+     "game": 3,
+     "side": "blue",
+     "n": 13,
+     "wins": 6
+    },
+    {
+     "champion": "nocturne",
+     "game": 1,
+     "side": "red",
+     "n": 6,
+     "wins": 5
+    },
+    {
+     "champion": "nocturne",
+     "game": 2,
+     "side": "red",
+     "n": 6,
+     "wins": 5
+    },
+    {
+     "champion": "nocturne",
+     "game": 3,
+     "side": "red",
+     "n": 7,
+     "wins": 2
+    },
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "blue",
+     "n": 9,
+     "wins": 0
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "blue",
+     "n": 4,
+     "wins": 0
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "red",
+     "n": 3,
+     "wins": 2
+    },
+    {
+     "champion": "talon",
+     "game": 1,
+     "side": "blue",
+     "n": 12,
+     "wins": 7
+    },
+    {
+     "champion": "talon",
+     "game": 2,
+     "side": "red",
+     "n": 8,
+     "wins": 8
+    },
+    {
+     "champion": "talon",
+     "game": 3,
+     "side": "blue",
+     "n": 9,
+     "wins": 1
+    },
+    {
+     "champion": "maokai",
+     "game": 1,
+     "side": "red",
+     "n": 12,
+     "wins": 8
+    },
+    {
+     "champion": "maokai",
+     "game": 2,
+     "side": "red",
+     "n": 8,
+     "wins": 0
+    },
+    {
+     "champion": "maokai",
+     "game": 3,
+     "side": "red",
+     "n": 8,
+     "wins": 3
+    }
+   ],
+   "bans": [
+    {
+     "champion": "nautilus",
+     "game": 1,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "nautilus",
+     "game": 2,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "nautilus",
+     "game": 3,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "ksante",
+     "game": 1,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "ksante",
+     "game": 3,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "kalista",
+     "game": 1,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "kalista",
+     "game": 2,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "kalista",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "ambessa",
+     "game": 1,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "ambessa",
+     "game": 2,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "ezreal",
+     "game": 1,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "ezreal",
+     "game": 2,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "ezreal",
+     "game": 3,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "thresh",
+     "game": 1,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "thresh",
+     "game": 2,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "thresh",
+     "game": 3,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "varus",
+     "game": 3,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "talon",
+     "game": 1,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "talon",
+     "game": 2,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "talon",
+     "game": 3,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "skarner",
+     "game": 1,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "skarner",
+     "game": 2,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "skarner",
+     "game": 3,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "ashe",
+     "game": 1,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "ashe",
+     "game": 2,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "ashe",
+     "game": 3,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "nocturne",
+     "game": 1,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "nocturne",
+     "game": 2,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "nocturne",
+     "game": 3,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "corki",
+     "game": 1,
+     "side": "blue",
+     "n": 9
+    },
+    {
+     "champion": "corki",
+     "game": 2,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "singed",
+     "game": 1,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "singed",
+     "game": 3,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "rammus",
+     "game": 1,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "rammus",
+     "game": 2,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "rammus",
+     "game": 3,
+     "side": "blue",
+     "n": 2
+    }
+   ],
+   "comfort": [
+    {
+     "player": "Zeus",
+     "role": "top",
+     "champion": "ambessa",
+     "n": 3,
+     "win_rate": 0.64
+    },
+    {
+     "player": "Zeus",
+     "role": "top",
+     "champion": "leona",
+     "n": 6,
+     "win_rate": 0.39
+    },
+    {
+     "player": "Zeus",
+     "role": "top",
+     "champion": "aurora",
+     "n": 12,
+     "win_rate": 0.76
+    },
+    {
+     "player": "Peanut",
+     "role": "jungle",
+     "champion": "leona",
+     "n": 12,
+     "win_rate": 0.49
+    },
+    {
+     "player": "Peanut",
+     "role": "jungle",
+     "champion": "corki",
+     "n": 13,
+     "win_rate": 0.69
+    },
+    {
+     "player": "Peanut",
+     "role": "jungle",
+     "champion": "rammus",
+     "n": 8,
+     "win_rate": 0.64
+    },
+    {
+     "player": "Zeka",
+     "role": "mid",
+     "champion": "ksante",
+     "n": 9,
+     "win_rate": 0.39
+    },
+    {
+     "player": "Zeka",
+     "role": "mid",
+     "champion": "xin-zhao",
+     "n": 11,
+     "win_rate": 0.45
+    },
+    {
+     "player": "Zeka",
+     "role": "mid",
+     "champion": "jayce",
+     "n": 12,
+     "win_rate": 0.55
+    },
+    {
+     "player": "Viper",
+     "role": "adc",
+     "champion": "xin-zhao",
+     "n": 8,
+     "win_rate": 0.66
+    },
+    {
+     "player": "Viper",
+     "role": "adc",
+     "champion": "jax",
+     "n": 9,
+     "win_rate": 0.38
+    },
+    {
+     "player": "Viper",
+     "role": "adc",
+     "champion": "yone",
+     "n": 8,
+     "win_rate": 0.39
+    },
+    {
+     "player": "Delight",
+     "role": "support",
+     "champion": "ksante",
+     "n": 6,
+     "win_rate": 0.41
+    },
+    {
+     "player": "Delight",
+     "role": "support",
+     "champion": "kaisa",
+     "n": 14,
+     "win_rate": 0.72
+    },
+    {
+     "player": "Delight",
+     "role": "support",
+     "champion": "hecarim",
+     "n": 4,
+     "win_rate": 0.64
+    }
+   ],
+   "tendencies": {
+    "first_pick_rate": 0.5,
+    "counter_pick_rate": 0.27,
+    "games": 131
+   }
+  },
+  "5566": {
+   "picks": [
+    {
+     "champion": "gwen",
+     "game": 1,
+     "side": "red",
+     "n": 6,
+     "wins": 2
+    },
+    {
+     "champion": "gwen",
+     "game": 2,
+     "side": "blue",
+     "n": 3,
+     "wins": 2
+    },
+    {
+     "champion": "gwen",
+     "game": 3,
+     "side": "blue",
+     "n": 3,
+     "wins": 2
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 1,
+     "side": "blue",
+     "n": 10,
+     "wins": 4
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 2,
+     "side": "blue",
+     "n": 8,
+     "wins": 8
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 3,
+     "side": "blue",
+     "n": 11,
+     "wins": 6
+    },
+    {
+     "champion": "leona",
+     "game": 1,
+     "side": "red",
+     "n": 10,
+     "wins": 0
+    },
+    {
+     "champion": "leona",
+     "game": 2,
+     "side": "blue",
+     "n": 7,
+     "wins": 6
+    },
+    {
+     "champion": "leona",
+     "game": 3,
+     "side": "blue",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "thresh",
+     "game": 1,
+     "side": "blue",
+     "n": 8,
+     "wins": 0
+    },
+    {
+     "champion": "thresh",
+     "game": 2,
+     "side": "red",
+     "n": 5,
+     "wins": 1
+    },
+    {
+     "champion": "thresh",
+     "game": 3,
+     "side": "red",
+     "n": 9,
+     "wins": 6
+    },
+    {
+     "champion": "talon",
+     "game": 1,
+     "side": "red",
+     "n": 8,
+     "wins": 2
+    },
+    {
+     "champion": "talon",
+     "game": 2,
+     "side": "red",
+     "n": 12,
+     "wins": 1
+    },
+    {
+     "champion": "talon",
+     "game": 3,
+     "side": "blue",
+     "n": 9,
+     "wins": 1
+    },
+    {
+     "champion": "jayce",
+     "game": 1,
+     "side": "blue",
+     "n": 4,
+     "wins": 1
+    },
+    {
+     "champion": "jayce",
+     "game": 3,
+     "side": "red",
+     "n": 8,
+     "wins": 4
+    },
+    {
+     "champion": "sejuani",
+     "game": 1,
+     "side": "red",
+     "n": 6,
+     "wins": 5
+    },
+    {
+     "champion": "sejuani",
+     "game": 2,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "sejuani",
+     "game": 3,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "darius",
+     "game": 1,
+     "side": "blue",
+     "n": 8,
+     "wins": 3
+    },
+    {
+     "champion": "darius",
+     "game": 2,
+     "side": "blue",
+     "n": 8,
+     "wins": 5
+    },
+    {
+     "champion": "darius",
+     "game": 3,
+     "side": "red",
+     "n": 9,
+     "wins": 1
+    },
+    {
+     "champion": "nocturne",
+     "game": 1,
+     "side": "red",
+     "n": 11,
+     "wins": 6
+    },
+    {
+     "champion": "nocturne",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "nautilus",
+     "game": 1,
+     "side": "blue",
+     "n": 7,
+     "wins": 0
+    },
+    {
+     "champion": "nautilus",
+     "game": 2,
+     "side": "red",
+     "n": 10,
+     "wins": 10
+    },
+    {
+     "champion": "nautilus",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "ksante",
+     "game": 1,
+     "side": "blue",
+     "n": 11,
+     "wins": 0
+    },
+    {
+     "champion": "ksante",
+     "game": 2,
+     "side": "blue",
+     "n": 7,
+     "wins": 5
+    },
+    {
+     "champion": "ksante",
+     "game": 3,
+     "side": "red",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "ezreal",
+     "game": 1,
+     "side": "blue",
+     "n": 11,
+     "wins": 4
+    },
+    {
+     "champion": "ezreal",
+     "game": 2,
+     "side": "blue",
+     "n": 12,
+     "wins": 0
+    },
+    {
+     "champion": "ezreal",
+     "game": 3,
+     "side": "red",
+     "n": 12,
+     "wins": 6
+    },
+    {
+     "champion": "corki",
+     "game": 1,
+     "side": "red",
+     "n": 8,
+     "wins": 1
+    },
+    {
+     "champion": "corki",
+     "game": 2,
+     "side": "red",
+     "n": 11,
+     "wins": 9
+    },
+    {
+     "champion": "corki",
+     "game": 3,
+     "side": "blue",
+     "n": 7,
+     "wins": 7
+    },
+    {
+     "champion": "azir",
+     "game": 2,
+     "side": "red",
+     "n": 9,
+     "wins": 2
+    },
+    {
+     "champion": "azir",
+     "game": 3,
+     "side": "red",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "singed",
+     "game": 1,
+     "side": "blue",
+     "n": 9,
+     "wins": 1
+    },
+    {
+     "champion": "singed",
+     "game": 2,
+     "side": "blue",
+     "n": 11,
+     "wins": 8
+    },
+    {
+     "champion": "orianna",
+     "game": 1,
+     "side": "blue",
+     "n": 3,
+     "wins": 0
+    },
+    {
+     "champion": "orianna",
+     "game": 2,
+     "side": "red",
+     "n": 5,
+     "wins": 3
+    },
+    {
+     "champion": "orianna",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "red",
+     "n": 3,
+     "wins": 2
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "blue",
+     "n": 6,
+     "wins": 5
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "red",
+     "n": 4,
+     "wins": 0
+    },
+    {
+     "champion": "rell",
+     "game": 1,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "rell",
+     "game": 2,
+     "side": "blue",
+     "n": 3,
+     "wins": 0
+    },
+    {
+     "champion": "rell",
+     "game": 3,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    }
+   ],
+   "bans": [
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "blue",
+     "n": 7
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "ambessa",
+     "game": 1,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "ambessa",
+     "game": 2,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "ambessa",
+     "game": 3,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "kaisa",
+     "game": 1,
+     "side": "red",
+     "n": 10
+    },
+    {
+     "champion": "kaisa",
+     "game": 2,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "kaisa",
+     "game": 3,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "skarner",
+     "game": 1,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "skarner",
+     "game": 2,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "skarner",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "syndra",
+     "game": 2,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "renekton",
+     "game": 1,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "renekton",
+     "game": 2,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "renekton",
+     "game": 3,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 1,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 2,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "xin-zhao",
+     "game": 3,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "hecarim",
+     "game": 1,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "hecarim",
+     "game": 2,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "hecarim",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "rell",
+     "game": 1,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "rell",
+     "game": 2,
+     "side": "red",
+     "n": 5
+    },
+    {
+     "champion": "rell",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "sejuani",
+     "game": 1,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "sejuani",
+     "game": 2,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "sejuani",
+     "game": 3,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "nocturne",
+     "game": 1,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "nocturne",
+     "game": 2,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "nocturne",
+     "game": 3,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "rammus",
+     "game": 1,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "rammus",
+     "game": 2,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "rammus",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "orianna",
+     "game": 1,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "orianna",
+     "game": 2,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "orianna",
+     "game": 3,
+     "side": "blue",
+     "n": 10
+    },
+    {
+     "champion": "jinx",
+     "game": 1,
+     "side": "red",
+     "n": 9
+    },
+    {
+     "champion": "jinx",
+     "game": 2,
+     "side": "blue",
+     "n": 3
+    },
+    {
+     "champion": "jinx",
+     "game": 3,
+     "side": "red",
+     "n": 2
+    }
+   ],
+   "comfort": [
+    {
+     "player": "Bwipo",
+     "role": "top",
+     "champion": "skarner",
+     "n": 8,
+     "win_rate": 0.58
+    },
+    {
+     "player": "Bwipo",
+     "role": "top",
+     "champion": "kalista",
+     "n": 12,
+     "win_rate": 0.48
+    },
+    {
+     "player": "Bwipo",
+     "role": "top",
+     "champion": "talon",
+     "n": 4,
+     "win_rate": 0.36
+    },
+    {
+     "player": "Inspired",
+     "role": "jungle",
+     "champion": "rammus",
+     "n": 13,
+     "win_rate": 0.6
+    },
+    {
+     "player": "Inspired",
+     "role": "jungle",
+     "champion": "thresh",
+     "n": 3,
+     "win_rate": 0.56
+    },
+    {
+     "player": "Inspired",
+     "role": "jungle",
+     "champion": "syndra",
+     "n": 14,
+     "win_rate": 0.71
+    },
+    {
+     "player": "Quad",
+     "role": "mid",
+     "champion": "yone",
+     "n": 14,
+     "win_rate": 0.79
+    },
+    {
+     "player": "Quad",
+     "role": "mid",
+     "champion": "xin-zhao",
+     "n": 4,
+     "win_rate": 0.44
+    },
+    {
+     "player": "Quad",
+     "role": "mid",
+     "champion": "corki",
+     "n": 8,
+     "win_rate": 0.52
+    },
+    {
+     "player": "Massu",
+     "role": "adc",
+     "champion": "skarner",
+     "n": 3,
+     "win_rate": 0.36
+    },
+    {
+     "player": "Massu",
+     "role": "adc",
+     "champion": "bard",
+     "n": 3,
+     "win_rate": 0.44
+    },
+    {
+     "player": "Massu",
+     "role": "adc",
+     "champion": "varus",
+     "n": 12,
+     "win_rate": 0.55
+    },
+    {
+     "player": "Busio",
+     "role": "support",
+     "champion": "viktor",
+     "n": 3,
+     "win_rate": 0.37
+    },
+    {
+     "player": "Busio",
+     "role": "support",
+     "champion": "skarner",
+     "n": 9,
+     "win_rate": 0.37
+    },
+    {
+     "player": "Busio",
+     "role": "support",
+     "champion": "jax",
+     "n": 11,
+     "win_rate": 0.54
+    }
+   ],
+   "tendencies": {
+    "first_pick_rate": 0.52,
+    "counter_pick_rate": 0.4,
+    "games": 129
+   }
+  },
+  "7788": {
+   "picks": [
+    {
+     "champion": "singed",
+     "game": 1,
+     "side": "red",
+     "n": 6,
+     "wins": 4
+    },
+    {
+     "champion": "singed",
+     "game": 3,
+     "side": "blue",
+     "n": 4,
+     "wins": 3
+    },
+    {
+     "champion": "nautilus",
+     "game": 1,
+     "side": "blue",
+     "n": 6,
+     "wins": 1
+    },
+    {
+     "champion": "nautilus",
+     "game": 2,
+     "side": "blue",
+     "n": 8,
+     "wins": 0
+    },
+    {
+     "champion": "nautilus",
+     "game": 3,
+     "side": "red",
+     "n": 5,
+     "wins": 3
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 1,
+     "side": "red",
+     "n": 5,
+     "wins": 4
+    },
+    {
+     "champion": "miss-fortune",
+     "game": 2,
+     "side": "red",
+     "n": 6,
+     "wins": 2
+    },
+    {
+     "champion": "talon",
+     "game": 1,
+     "side": "red",
+     "n": 9,
+     "wins": 3
+    },
+    {
+     "champion": "talon",
+     "game": 2,
+     "side": "blue",
+     "n": 4,
+     "wins": 0
+    },
+    {
+     "champion": "talon",
+     "game": 3,
+     "side": "red",
+     "n": 8,
+     "wins": 5
+    },
+    {
+     "champion": "jayce",
+     "game": 1,
+     "side": "blue",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "jayce",
+     "game": 2,
+     "side": "blue",
+     "n": 3,
+     "wins": 2
+    },
+    {
+     "champion": "jayce",
+     "game": 3,
+     "side": "blue",
+     "n": 3,
+     "wins": 3
+    },
+    {
+     "champion": "bard",
+     "game": 1,
+     "side": "red",
+     "n": 2,
+     "wins": 0
+    },
+    {
+     "champion": "bard",
+     "game": 2,
+     "side": "blue",
+     "n": 9,
+     "wins": 5
+    },
+    {
+     "champion": "bard",
+     "game": 3,
+     "side": "red",
+     "n": 9,
+     "wins": 0
+    },
+    {
+     "champion": "aurora",
+     "game": 1,
+     "side": "red",
+     "n": 9,
+     "wins": 9
+    },
+    {
+     "champion": "aurora",
+     "game": 2,
+     "side": "blue",
+     "n": 9,
+     "wins": 3
+    },
+    {
+     "champion": "aurora",
+     "game": 3,
+     "side": "red",
+     "n": 8,
+     "wins": 4
+    },
+    {
+     "champion": "senna",
+     "game": 1,
+     "side": "blue",
+     "n": 7,
+     "wins": 0
+    },
+    {
+     "champion": "senna",
+     "game": 3,
+     "side": "blue",
+     "n": 9,
+     "wins": 3
+    },
+    {
+     "champion": "thresh",
+     "game": 1,
+     "side": "blue",
+     "n": 8,
+     "wins": 7
+    },
+    {
+     "champion": "thresh",
+     "game": 2,
+     "side": "blue",
+     "n": 5,
+     "wins": 4
+    },
+    {
+     "champion": "thresh",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "vi",
+     "game": 1,
+     "side": "blue",
+     "n": 5,
+     "wins": 0
+    },
+    {
+     "champion": "vi",
+     "game": 2,
+     "side": "blue",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "vi",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "azir",
+     "game": 1,
+     "side": "blue",
+     "n": 5,
+     "wins": 5
+    },
+    {
+     "champion": "azir",
+     "game": 2,
+     "side": "red",
+     "n": 9,
+     "wins": 1
+    },
+    {
+     "champion": "azir",
+     "game": 3,
+     "side": "red",
+     "n": 4,
+     "wins": 2
+    },
+    {
+     "champion": "rumble",
+     "game": 1,
+     "side": "blue",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "rumble",
+     "game": 2,
+     "side": "red",
+     "n": 7,
+     "wins": 5
+    },
+    {
+     "champion": "rumble",
+     "game": 3,
+     "side": "blue",
+     "n": 8,
+     "wins": 5
+    },
+    {
+     "champion": "ambessa",
+     "game": 1,
+     "side": "blue",
+     "n": 9,
+     "wins": 2
+    },
+    {
+     "champion": "ambessa",
+     "game": 2,
+     "side": "red",
+     "n": 4,
+     "wins": 2
+    },
+    {
+     "champion": "ambessa",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "lucian",
+     "game": 1,
+     "side": "blue",
+     "n": 9,
+     "wins": 6
+    },
+    {
+     "champion": "lucian",
+     "game": 2,
+     "side": "blue",
+     "n": 2,
+     "wins": 2
+    },
+    {
+     "champion": "lucian",
+     "game": 3,
+     "side": "red",
+     "n": 9,
+     "wins": 3
+    },
+    {
+     "champion": "darius",
+     "game": 1,
+     "side": "blue",
+     "n": 7,
+     "wins": 2
+    },
+    {
+     "champion": "darius",
+     "game": 2,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "darius",
+     "game": 3,
+     "side": "red",
+     "n": 5,
+     "wins": 1
+    },
+    {
+     "champion": "yone",
+     "game": 1,
+     "side": "blue",
+     "n": 5,
+     "wins": 3
+    },
+    {
+     "champion": "yone",
+     "game": 2,
+     "side": "blue",
+     "n": 4,
+     "wins": 1
+    },
+    {
+     "champion": "yone",
+     "game": 3,
+     "side": "blue",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "kaisa",
+     "game": 1,
+     "side": "red",
+     "n": 1,
+     "wins": 0
+    },
+    {
+     "champion": "kaisa",
+     "game": 2,
+     "side": "blue",
+     "n": 6,
+     "wins": 3
+    },
+    {
+     "champion": "kaisa",
+     "game": 3,
+     "side": "red",
+     "n": 2,
+     "wins": 1
+    },
+    {
+     "champion": "sejuani",
+     "game": 1,
+     "side": "red",
+     "n": 6,
+     "wins": 2
+    },
+    {
+     "champion": "sejuani",
+     "game": 2,
+     "side": "red",
+     "n": 1,
+     "wins": 1
+    },
+    {
+     "champion": "sejuani",
+     "game": 3,
+     "side": "blue",
+     "n": 2,
+     "wins": 1
+    }
+   ],
+   "bans": [
+    {
+     "champion": "azir",
+     "game": 1,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "azir",
+     "game": 2,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "ezreal",
+     "game": 1,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "ezreal",
+     "game": 2,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "ezreal",
+     "game": 3,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "ziggs",
+     "game": 1,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "ziggs",
+     "game": 2,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "ziggs",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "rumble",
+     "game": 1,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "rumble",
+     "game": 3,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "kaisa",
+     "game": 1,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "kaisa",
+     "game": 2,
+     "side": "blue",
+     "n": 5
+    },
+    {
+     "champion": "kaisa",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "varus",
+     "game": 1,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "varus",
+     "game": 2,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "ksante",
+     "game": 1,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "ksante",
+     "game": 2,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "ksante",
+     "game": 3,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "nocturne",
+     "game": 1,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "nocturne",
+     "game": 2,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "nocturne",
+     "game": 3,
+     "side": "red",
+     "n": 1
+    },
+    {
+     "champion": "jax",
+     "game": 1,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "jax",
+     "game": 2,
+     "side": "red",
+     "n": 6
+    },
+    {
+     "champion": "jax",
+     "game": 3,
+     "side": "red",
+     "n": 2
+    },
+    {
+     "champion": "skarner",
+     "game": 2,
+     "side": "red",
+     "n": 7
+    },
+    {
+     "champion": "skarner",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "thresh",
+     "game": 1,
+     "side": "blue",
+     "n": 4
+    },
+    {
+     "champion": "thresh",
+     "game": 2,
+     "side": "blue",
+     "n": 2
+    },
+    {
+     "champion": "thresh",
+     "game": 3,
+     "side": "blue",
+     "n": 1
+    },
+    {
+     "champion": "rell",
+     "game": 1,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "rell",
+     "game": 2,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "rell",
+     "game": 3,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "orianna",
+     "game": 1,
+     "side": "red",
+     "n": 8
+    },
+    {
+     "champion": "orianna",
+     "game": 2,
+     "side": "red",
+     "n": 3
+    },
+    {
+     "champion": "orianna",
+     "game": 3,
+     "side": "red",
+     "n": 4
+    },
+    {
+     "champion": "hecarim",
+     "game": 1,
+     "side": "blue",
+     "n": 6
+    },
+    {
+     "champion": "hecarim",
+     "game": 2,
+     "side": "blue",
+     "n": 8
+    },
+    {
+     "champion": "hecarim",
+     "game": 3,
+     "side": "blue",
+     "n": 1
+    }
+   ],
+   "comfort": [
+    {
+     "player": "Fudge",
+     "role": "top",
+     "champion": "thresh",
+     "n": 5,
+     "win_rate": 0.71
+    },
+    {
+     "player": "Fudge",
+     "role": "top",
+     "champion": "miss-fortune",
+     "n": 4,
+     "win_rate": 0.37
+    },
+    {
+     "player": "Fudge",
+     "role": "top",
+     "champion": "leona",
+     "n": 3,
+     "win_rate": 0.79
+    },
+    {
+     "player": "Contractz",
+     "role": "jungle",
+     "champion": "nautilus",
+     "n": 11,
+     "win_rate": 0.47
+    },
+    {
+     "player": "Contractz",
+     "role": "jungle",
+     "champion": "rell",
+     "n": 13,
+     "win_rate": 0.76
+    },
+    {
+     "player": "Contractz",
+     "role": "jungle",
+     "champion": "sejuani",
+     "n": 3,
+     "win_rate": 0.39
+    },
+    {
+     "player": "Sniper",
+     "role": "mid",
+     "champion": "syndra",
+     "n": 6,
+     "win_rate": 0.58
+    },
+    {
+     "player": "Sniper",
+     "role": "mid",
+     "champion": "rammus",
+     "n": 2,
+     "win_rate": 0.7
+    },
+    {
+     "player": "Sniper",
+     "role": "mid",
+     "champion": "kaisa",
+     "n": 11,
+     "win_rate": 0.61
+    },
+    {
+     "player": "Bvoy",
+     "role": "adc",
+     "champion": "darius",
+     "n": 4,
+     "win_rate": 0.6
+    },
+    {
+     "player": "Bvoy",
+     "role": "adc",
+     "champion": "yone",
+     "n": 11,
+     "win_rate": 0.69
+    },
+    {
+     "player": "Bvoy",
+     "role": "adc",
+     "champion": "sejuani",
+     "n": 3,
+     "win_rate": 0.77
+    },
+    {
+     "player": "Zeyzal",
+     "role": "support",
+     "champion": "gwen",
+     "n": 10,
+     "win_rate": 0.75
+    },
+    {
+     "player": "Zeyzal",
+     "role": "support",
+     "champion": "ksante",
+     "n": 8,
+     "win_rate": 0.47
+    },
+    {
+     "player": "Zeyzal",
+     "role": "support",
+     "champion": "ziggs",
+     "n": 12,
+     "win_rate": 0.57
+    }
+   ],
+   "tendencies": {
+    "first_pick_rate": 0.48,
+    "counter_pick_rate": 0.26,
+    "games": 96
+   }
+  }
+ }
+}

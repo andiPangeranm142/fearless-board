@@ -2,7 +2,9 @@
 
 Voice: Helio (male), English. TTS via /opt/hatch/bin/tts, voice avocado_v2:MAI_03.
 All numbers verified against the live aggregates (docs/data/*.json) and the
-live page probe (probe-report.json, 8 Dec 2026). No em-dash anywhere.
+live page probe (probe-report-v3.json, 8 Dec 2026, rebuild ee4d242). No
+em-dash anywhere. v3: only Segment 2 changed (served accuracy 63.8%);
+Segments 1, 3, 4, 5, 6 are word-for-word identical to v2.
 
 ## Segment 1 — Hero (n1)
 Every best of five in League of Legends is a draft war. Fearless Board is the
@@ -22,15 +24,20 @@ and the pool has shrunk to one hundred thirty-six. Watch the bar move with
 every pick. Pyke jumps it for Cloud9. Renekton and Camille answer straight
 back for FlyQuest. The model behind the bar trained on one thousand six
 hundred ninety-five clean games. On held out games it calls the winner
-fifty-nine point seven percent of the time, against fifty-four point five for
+sixty-three point eight percent of the time, against fifty-four point five for
 just picking blue side. It is decision support, not a fortune teller.
 
 Numbers: demo highlight series 2796218, FlyQuest vs Cloud9 Kia, BO5, LTA
 North Split 2 2025 Playoffs, 7 Jun 2025, patch 15.11 (series_index.json);
 20 locked / 136 available (probe G3 start poolCount); 1,695 clean games
-(meta.json games_clean); accuracy 0.5973, baseline 0.5452 (model.json
-validation; also on screen in the win-rate note). The final bar value is NOT
-quoted: the on-screen bar shows it (probe: 52.5% start, 74.3% end).
+(meta.json games_clean); served accuracy 0.638, trained accuracy 0.5973,
+baseline 0.5452 (model.json validation; served is the accuracy of the exact
+formula the board shows, trained is with pre-game team strengths; both are
+on screen in the win-rate note). The final bar value is NOT quoted: the
+on-screen bar shows it (probe: 52.5% start, 74.3% end). The no-pick note
+shows the clean baseline 52.6% (892 of 1,695); a partial draft shows no
+validated accuracy figure of its own (it cites the 59.7% trained figure as
+measured on completed drafts only).
 
 ## Segment 3 — Opponent Draft DNA (n3)
 Before the draft starts, the board reads the opponent. FlyQuest played one

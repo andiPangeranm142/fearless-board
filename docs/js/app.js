@@ -10,8 +10,6 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
 }[c]));
-const fmtTime = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
-
 const BLUE_TEAM = "47351"; // Cloud9 Kia
 const LS_KEY = "fearless-board-scenarios-v1";
 
@@ -143,9 +141,9 @@ function renderWinRate() {
   }
   const v = data.model.validation || {};
   $("wr-note").textContent = wr.bluePicks + wr.redPicks === 0
-    ? `No picks yet. The model starts from the blue-side baseline of ${F.fmtPct(data.baselineBlue)} (919 of 1,739 completed games).`
+    ? `No picks yet. With no picks the model estimate is ${F.fmtPct(wr.blue)} from the blue-side edge plus team strength (${teamTag(data, series.blueTeam)} vs ${teamTag(data, series.redTeam)}). The observed blue-side win rate across 1,739 completed games is ${F.fmtPct(data.baselineBlue)} (919 of 1,739).`
     : `Based on ${wr.bluePicks} blue picks and ${wr.redPicks} red picks in Game ${F.currentGameState(series).number}. `
-      + `Model accuracy on held-out games: ${v.accuracy ? F.fmtPct(v.accuracy) : "not reported"} `
+      + `Model accuracy on held-out completed drafts: ${v.accuracy ? F.fmtPct(v.accuracy) : "not reported"} `
       + `(blue-side-only baseline ${v.baseline_accuracy_blue_only ? F.fmtPct(v.baseline_accuracy_blue_only) : "n/a"}). `
       + `Treat this as decision support, not a prediction.`;
   prevWinRate = wr.blue;
@@ -154,10 +152,11 @@ function renderWinRate() {
   const cal = v.calibration || [];
   const rows = cal.map((c) => `<tr><td class="num">${c.decile}</td><td class="num">${F.fmtPct(c.predicted)}</td><td class="num">${F.fmtPct(c.observed)}</td><td class="num">${c.n}</td></tr>`).join("");
   $("wr-calibration").innerHTML =
-    `<p>Logistic regression over the 20 draft slots plus patch, side and historical team strength. `
+    `<p>Logistic regression over shared champion weights plus historical team strength. No patch feature. `
     + `Validation: ${esc(v.method || "out-of-sample")} (train n=${v.n_train ?? "n/a"}, test n=${v.n_test ?? "n/a"}). `
     + `Accuracy ${v.accuracy ? F.fmtPct(v.accuracy) : "n/a"}, log-loss ${v.log_loss ?? "n/a"}, `
-    + `95% calibration band +/- ${(v.interval_95 * 100).toFixed(0)} points. The dataset is 100% Fearless Draft, so there is no standard-draft baseline to compare against.</p>`
+    + `largest held-out decile calibration error +/- ${(v.interval_95 * 100).toFixed(0)} points (a calibration error summary, not a 95% prediction interval). `
+    + `Accuracy and calibration were measured on completed drafts; partial-draft estimates carry no validated interval. The dataset is 100% Fearless Draft, so there is no standard-draft baseline to compare against.</p>`
     + (rows ? `<table><thead><tr><th>Decile</th><th class="num">Predicted</th><th class="num">Observed</th><th class="num">n</th></tr></thead><tbody>${rows}</tbody></table>` : "");
 }
 
@@ -174,12 +173,15 @@ function renderPool() {
     if (roleFilter !== "all" && role !== roleFilter) continue;
     if (q && !c.name.toLowerCase().includes(q) && !id.includes(q)) continue;
     shown += 1;
-    const locked = series.locked.includes(id);
     const usedNow = used.has(id);
-    const check = locked || usedNow ? { ok: false } : F.canUse(series, id);
+    // The engine is the authority on availability: a champion locked by
+    // Fearless may still be banned in a later game, so a blanket "locked"
+    // disable would forbid legal later-game bans.
+    const check = F.canUse(series, id);
     const disabled = !check.ok;
-    const tag = locked ? `<span class="locked-tag">Locked (Fearless)</span>`
-      : usedNow ? `<span class="locked-tag">Used this game</span>` : "";
+    const locked = series.locked.includes(id);
+    const tag = usedNow ? `<span class="locked-tag">Used this game</span>`
+      : (locked && step && step.type === "pick") ? `<span class="locked-tag">Locked (Fearless)</span>` : "";
     const r = ratesFor(data, id);
     // Counts only: the rate rows are per (game, side, patch) cells, so their
     // game denominators overlap and must not be summed into one denominator.
@@ -232,7 +234,7 @@ function renderDna() {
   $("dna-src").textContent = `Source: draft_dna.json, ${d.games || "n/a"} games in scope.`;
   const t = d.tendencies || {};
   $("dna-tendency").innerHTML = `First-pick rate <strong class="num">${t.first_pick_rate !== undefined ? F.fmtPct(t.first_pick_rate) : "n/a"}</strong> &middot; `
-    + `counter-pick rate <strong class="num">${t.counter_pick_rate !== undefined ? F.fmtPct(t.counter_pick_rate) : "n/a"}</strong>.`;
+    + `counter-pick rate <strong class="num">${t.counter_pick_rate !== undefined ? F.fmtPct(t.counter_pick_rate) : "n/a"}</strong> (all games, not filtered).`;
 
   const pickRows = d.picks.slice(0, 10).map((r) => {
     const total = d.games || r.n;
@@ -265,10 +267,7 @@ function renderHowToWin() {
   const list = cards.length ? cards : cardsFor(data, opp, null).slice(0, 5);
   $("htw-list").innerHTML = list.map((c) =>
     `<li><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p>`
-    + `<div class="htw-stats"><span>Sample <strong class="num">n=${c.n}</strong></span>`
-    + `<span>Rate <strong class="num">${F.fmtPct(c.rate)}</strong></span>`
-    + `<span>Win-rate shift <strong class="num">${c.delta_winrate > 0 ? "+" : ""}${(c.delta_winrate * 100).toFixed(0)} pts</strong></span>`
-    + `<span>95% interval <strong class="num">${c.interval ? `${(c.interval[0] * 100).toFixed(0)}% to ${(c.interval[1] * 100).toFixed(0)}%` : "n/a"}</strong></span></div>`
+    + `<div class="htw-stats">${F.formatCardStats(c)}</div>`
     + (F.formatEvidence(c) ? `<p class="htw-evidence">${esc(F.formatEvidence(c))}</p>` : "")
     + `</li>`).join("")
     || `<li>No How to Win cards for this opponent yet.</li>`;
@@ -307,13 +306,15 @@ function renderMacro() {
 
   const obj = objectivesFor(data, opp, game);
   if (obj) {
+    // P25/P75 are the real quartiles from objectives.json; missing values
+    // render as "n/a", never "NaN:NaN" or "0.0%".
     const row = (label, med, p25, p75, rate) =>
-      `<tr><td>${label}</td><td class="num">${fmtTime(med)}</td><td class="num">${fmtTime(p25)} - ${fmtTime(p75)}</td><td class="num">${rate !== undefined ? F.fmtPct(rate) : "n/a"}</td></tr>`;
+      `<tr><td>${label}</td><td class="num">${F.fmtTimeOrNA(med)}</td><td class="num">${F.fmtTimeOrNA(p25)} - ${F.fmtTimeOrNA(p75)}</td><td class="num">${rate === null || rate === undefined ? "n/a" : F.fmtPct(rate)}</td></tr>`;
     $("obj-table").querySelector("tbody").innerHTML =
       row("First drake", obj.first_drake_median_s, obj.first_drake_p25_s, obj.first_drake_p75_s, obj.drake_secure_rate)
-      + row("First voidgrub", obj.first_grub_median_s, obj.first_grub_median_s - 40, obj.first_grub_median_s + 50, undefined)
-      + row("First herald", obj.first_herald_median_s, obj.first_herald_median_s - 60, obj.first_herald_median_s + 70, obj.herald_secure_rate)
-      + row("First baron", obj.first_baron_median_s, obj.first_baron_median_s - 90, obj.first_baron_median_s + 110, undefined);
+      + row("First voidgrub", obj.first_grub_median_s, obj.first_grub_p25_s, obj.first_grub_p75_s, obj.grub_secure_rate)
+      + row("First herald", obj.first_herald_median_s, obj.first_herald_p25_s, obj.first_herald_p75_s, obj.herald_secure_rate)
+      + row("First baron", obj.first_baron_median_s, obj.first_baron_p25_s, obj.first_baron_p75_s, obj.baron_secure_rate);
     $("obj-note").textContent = `Based on n=${obj.games} games for ${teamName(data, opp)} in Game ${game}. Times are in-game clock, not wall clock.`;
   } else {
     $("obj-table").querySelector("tbody").innerHTML = `<tr><td colspan="4">No objective data for this opponent and game.</td></tr>`;
@@ -341,7 +342,7 @@ function renderPrepSheet() {
     + `<div class="prep-line"><b>Priority bans:</b> ${topBans.map((r) => `${esc(champName(data, r.champion))} (${r.n} games)`).join(", ") || "n/a"}</div>`
     + `<div class="prep-line"><b>Priority picks to take or deny:</b> ${topPicks.map((r) => `${esc(champName(data, r.champion))} (${r.n} games, ${F.fmtPct(r.n ? r.wins / r.n : 0)} win rate)`).join(", ") || "n/a"}</div>`
     + `<div class="prep-line"><b>How to win:</b> ${cards.map((c) => esc(c.title)).join("; ") || "n/a"}</div>`
-    + `<div class="prep-line"><b>Macro note:</b> ${obj ? `${teamName(data, opp)} takes its first drake at a median of ${fmtTime(obj.first_drake_median_s)} (n=${obj.games}) and secures ${F.fmtPct(obj.drake_secure_rate)} of first drakes.` : "No objective data."}</div>`
+    + `<div class="prep-line"><b>Macro note:</b> ${obj && obj.first_drake_median_s !== null && obj.first_drake_median_s !== undefined ? `${teamName(data, opp)} takes its first drake at a median of ${F.fmtTime(obj.first_drake_median_s)} (n=${obj.games}) and secures ${obj.drake_secure_rate === null || obj.drake_secure_rate === undefined ? "n/a" : F.fmtPct(obj.drake_secure_rate)} of first drakes.` : "No objective data."}</div>`
     + `<div class="prep-line"><b>Fearless pool locked (${locked.length}):</b> ${locked.map((c) => esc(champName(data, c))).join(", ") || "none yet"}</div>`
     + `<div class="prep-line"><b>Data:</b> GRID LoL, 1,741 games, patches 15.1-16.17. 44 games from 18 invalid series are quarantined and excluded.${data.fixture ? " This sheet uses fixture aggregates (sample data)." : ""}</div>`;
 }

@@ -92,16 +92,19 @@ export function applyAction(series, championId) {
 }
 
 // Lock the finished game's picks, then open the next game if the series
-// is still undecided. Returns { ok, reason }.
+// is still undecided. Returns { ok, reason }. Every precondition is
+// checked BEFORE any mutation: a rejected call leaves the series
+// untouched (no picks locked, no game added).
 export function nextGame(series) {
   if (!gameComplete(series)) return { ok: false, reason: "current game is not finished" };
   const g = currentGameState(series);
-  for (const p of picksOf(series, g)) {
-    if (!series.locked.includes(p.champion)) series.locked.push(p.champion);
-  }
+  if (!g.winner) return { ok: false, reason: "record the winner before starting the next game" };
   if (series.seriesWinner) return { ok: false, reason: "series already decided" };
   if (series.games.length >= MAX_GAMES[series.format]) {
     return { ok: false, reason: "no more games in this series" };
+  }
+  for (const p of picksOf(series, g)) {
+    if (!series.locked.includes(p.champion)) series.locked.push(p.champion);
   }
   series.games.push({ number: series.games.length + 1, steps: [], winner: null });
   series.currentGame = series.games.length;
@@ -122,7 +125,11 @@ export function recordWinner(series, team) {
 }
 
 export function seriesOver(series) {
-  return Boolean(series.seriesWinner) || series.games.length >= MAX_GAMES[series.format];
+  if (series.seriesWinner) return true;
+  // The last allowed game only ends the series once its winner is
+  // recorded; a started but undecided final game is still in play.
+  const g = currentGameState(series);
+  return series.games.length >= MAX_GAMES[series.format] && Boolean(g.winner);
 }
 
 // --- Undo / redo: snapshot based -------------------------------------------
@@ -169,6 +176,42 @@ export function winRateForSeries(model, series, teamStrength = null) {
 
 export function fmtPct(x) {
   return `${(x * 100).toFixed(1)}%`;
+}
+
+// Format seconds as m:ss. Rounds the TOTAL first: rounding seconds after
+// splitting minutes can produce "25:60" (1559.5 s must render "26:00").
+export function fmtTime(s) {
+  const total = Math.round(s);
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+}
+
+// Missing objective values render as "n/a", never "NaN:NaN" or "0.0%".
+export function fmtTimeOrNA(s) {
+  return s === null || s === undefined ? "n/a" : fmtTime(s);
+}
+
+// Stats line for a How to Win card. The 95% interval belongs to the
+// denied-group win rate (Wilson interval on wins_denied / n_denied), not
+// to the win-rate shift, so it is labelled as such and shown with both
+// group sizes. Returns "" when the card carries no rate.
+export function formatCardStats(card) {
+  if (card.rate === undefined || card.rate === null) return "";
+  const parts = [`Rate <strong class="num">${fmtPct(card.rate)}</strong>`];
+  const delta = card.delta_winrate;
+  if (delta !== undefined && delta !== null) {
+    const pts = (delta * 100).toFixed(1);
+    parts.push(`Win-rate shift <strong class="num">${pts > 0 ? "+" : ""}${pts} pts</strong>`);
+  }
+  const ev = card.evidence && typeof card.evidence === "object" ? card.evidence : null;
+  if (ev && ev.n_denied !== undefined) {
+    parts.push(`Denied <strong class="num">${ev.wins_denied}/${ev.n_denied}</strong>, open <strong class="num">${ev.wins_available}/${ev.n_available}</strong>`);
+  } else {
+    parts.push(`Sample <strong class="num">n=${card.n}</strong>`);
+  }
+  if (card.interval) {
+    parts.push(`95% interval on denied rate <strong class="num">${fmtPct(card.interval[0])} to ${fmtPct(card.interval[1])}</strong>`);
+  }
+  return parts.join(" · ");
 }
 
 // How-to-Win evidence arrives as a string in fixtures and as a structured

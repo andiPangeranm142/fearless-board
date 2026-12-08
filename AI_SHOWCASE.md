@@ -4,7 +4,12 @@
 > AI-Powered Workflow Story. It records what the AI actually did, honestly:
 > Junie was available for this build but was not used to build the data
 > pipeline. The pipeline was built by the Muse agent (forza) directly from
-> DATA_SPEC, with the human reviewing each decision.
+> DATA_SPEC, with the human reviewing each decision. Junie WAS used on
+> 8 December 2026 for two independent code reviews of the finished build:
+> the pipeline review found 20 findings (3 High, 12 Medium, 5 Low) and the
+> frontend review found 20 findings (6 High, 11 Medium, 3 Low). The safe
+> fixes are listed below; the rest are recorded as follow-ups in the review
+> reports.
 
 ## The workflow
 
@@ -20,6 +25,14 @@ FEARLESS BOARD was built with an AI-first workflow:
   configurations) are part of the repo setup. Junie itself was not run
   for the pipeline work in this build; the record here says so instead of
   claiming otherwise.
+- **JetBrains Junie (code reviewer, 8 Dec 2026):** after the build was
+  complete, Junie CLI reviewed the pipeline (`pipeline/*.py`,
+  `VALIDATION.md`, `METHODOLOGY.md`) and the frontend (`docs/js/*.js`,
+  `docs/css/*`, `docs/index.html`) in two separate sessions on the
+  built-in AI Ultimate model. Each review reproduced its findings with
+  synthetic probes before writing them up. The reports are committed at
+  `.junie/reviews/pipeline-2026-12-08.md` and
+  `.junie/reviews/frontend-2026-12-08.md`.
 - **Human review (Andi Pangeran Maulana):** every major decision was the
   human's: the entry concept, the symmetric model form that matches the
   demo's browser formula, the within-Fearless framing for How to Win, and
@@ -43,14 +56,77 @@ FEARLESS BOARD was built with an AI-first workflow:
   use object rows with the exact field names `docs/js/data.js` reads, so
   the demo reproduces the trained model instead of a lookalike.
 
+## What Junie found, and what was fixed
+
+Pipeline review (20 findings: 3 High, 12 Medium, 5 Low):
+
+- Fixed: a valid concatenated zstd stream failed when a frame ended
+  exactly at the 32 KiB read boundary; the reader now always switches to
+  a fresh decompressor after a completed frame.
+- Fixed: overflowed numbers (`1e9999`, parsed as `inf`) and invalid UTF-8
+  are now rejected as integrity errors naming the file and line.
+- Fixed: a failed series no longer passes the build silently; series
+  failures now make `build.py` exit non-zero.
+- Documented: the streaming contract (callers must exhaust the iterator
+  before trusting records, because final-frame integrity is only known
+  at exhaustion).
+- Recorded as follow-ups, not fixed here: train/serve team-strength skew,
+  quarantine ignoring `session_valid`, same-ID remakes merged across
+  feeds, missing drafts and winners counted clean, winner events
+  attributed to the wrong game, duplicate game numbers hidden by the
+  Fearless check, quarantined data leaking into the meta aggregates,
+  missing bans shown as absent, pick/ban cell counts that are occurrence
+  counts rather than exposure, and the jungler resolver guessing when
+  no shared ADC bucket exists. These need a pipeline rebuild or a
+  methodology change, so they stay in the review report.
+- Already fixed before the review landed: the model champion weights
+  were re-keyed by GRID champion id, so the browser draft now moves the
+  displayed win rate (the review was written against the pre-fix code).
+
+Frontend review (20 findings: 6 High, 11 Medium, 3 Low):
+
+- Fixed: locked champions can now be banned in later games (the pool
+  used to disable every locked champion on any step, which forbade legal
+  later-game bans); they are still blocked on pick steps.
+- Fixed: filtered Draft DNA rates now divide by the games in scope
+  (Game 1 blue for Team Liquid: 28 games, Rumble 8 picks shown as 28.6%,
+  not 7.2%); tendency and comfort rows are labelled all-games.
+- Fixed: objective quartiles now render the real p25/p75 values from
+  `objectives.json` instead of fixed offsets from the median; missing
+  values render as "n/a" instead of "NaN:NaN" or "0.0%".
+- Fixed: `fmtTime` rounds total seconds first, so 1559.5 s renders
+  "26:00", never "25:60".
+- Fixed: `nextGame` validates the winner and all preconditions before
+  mutating anything, and `seriesOver` is false while the final game is
+  undecided.
+- Fixed: honest labels. The "95% calibration band" is now the largest
+  held-out decile calibration error (not a 95% prediction interval);
+  accuracy is qualified as measured on completed drafts; the model
+  description now says shared champion weights plus team strength with
+  no patch feature; the no-pick note no longer claims the 52.8% blue-side
+  baseline is the starting estimate.
+- Fixed: How to Win intervals are labelled as the denied-group rate
+  interval and shown with both group sizes.
+- Recorded as follow-ups, not fixed here: keyboard focus loss after
+  draft actions, sides that cannot change, pool limited to observed
+  champions, context changes discarding unsaved work, saved-state
+  validation, screen-reader announcements, jungle route text
+  equivalents, contrast ratios, and the mobile layout order. These stay
+  in the review report.
+
+Every fix above shipped with a reproduction test first (42 Python tests
+and 26 JavaScript tests, all passing).
+
 ## Evidence
 
-- `pipeline/` and `tests/` (34 tests, all passing) plus `VALIDATION.md`
-  with the real run numbers.
+- `pipeline/` and `tests/` (42 Python tests and 26 JavaScript tests, all
+  passing) plus `VALIDATION.md` with the real run numbers.
+- `.junie/reviews/pipeline-2026-12-08.md` (20 findings) and
+  `.junie/reviews/frontend-2026-12-08.md` (20 findings): the two Junie
+  review reports with severity, file and line for every finding.
 - `METHODOLOGY.md` - data, aggregates, model, Fearless rules, validation,
   and caveats, with numbers matching the actual run.
-- `.junie/` - guidelines and MCP config used by Junie CLI (available, not
-  run for the pipeline in this build).
+- `.junie/` - guidelines and MCP config used by Junie CLI.
 - `.air/` - Air orchestration and review artefacts.
 - `.idea/runConfigurations/` - PyCharm and WebStorm run configurations.
 - Git history - commits show the build sequence.

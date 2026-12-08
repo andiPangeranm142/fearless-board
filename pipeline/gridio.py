@@ -54,6 +54,15 @@ def stream_jsonl_zst(path: str) -> Iterator[dict[str, Any]]:
     * **Malformed JSON**: parse errors name the file and line number.
     * **NaN / Infinity**: rejected via ``parse_constant``.
     * **Non-object records**: every line must decode to a JSON object.
+    * **Non-finite numbers**: overflowed values such as ``1e9999``
+      (parsed as ``inf``) are rejected at any depth.
+    * **Invalid UTF-8**: undecodable bytes are reported as an integrity
+      error naming the file and line, not a raw decode error.
+
+    Streaming contract: records are yielded as they are read, before the
+    integrity of the final frame is known. A truncated frame is only
+    detected when the stream is exhausted, so callers must consume the
+    iterator to the end before trusting any of the records it yielded.
     """
     dctx = zstandard.ZstdDecompressor()
     dobj = dctx.decompressobj()
@@ -61,6 +70,7 @@ def stream_jsonl_zst(path: str) -> Iterator[dict[str, Any]]:
     line_no = 0
     frames_seen = 0
     saw_any_byte = False
+    ended_at_boundary = False
     with open(path, "rb") as fh:
         while True:
             chunk = fh.read(1 << 15)  # 32 KiB compressed chunks keep the
@@ -69,6 +79,9 @@ def stream_jsonl_zst(path: str) -> Iterator[dict[str, Any]]:
                 break
             saw_any_byte = True
             data = chunk
+            # A fresh chunk resets the boundary flag: bytes after the last
+            # completed frame in this chunk are not yet a complete frame.
+            ended_at_boundary = False
             while True:
                 try:
                     out = dobj.decompress(data)
@@ -85,12 +98,20 @@ def stream_jsonl_zst(path: str) -> Iterator[dict[str, Any]]:
                 if dobj.eof:
                     frames_seen += 1
                     data = dobj.unused_data
-                    if not data:
-                        break
+                    # A frame that ends exactly at a read boundary leaves
+                    # the finished decompressor in place; feeding the next
+                    # chunk to it raises "cannot use a decompressobj
+                    # multiple times". Always switch to a fresh
+                    # decompressor and remember the boundary so the final
+                    # check below does not report a false truncation.
                     dobj = dctx.decompressobj()
+                    if not data:
+                        ended_at_boundary = True
+                        break
                     continue
                 break
-    if not saw_any_byte or frames_seen == 0 or not dobj.eof:
+    if not saw_any_byte or frames_seen == 0 or (
+            not dobj.eof and not ended_at_boundary):
         raise InputIntegrityError(
             f"{path}: truncated zstd frame (stream ends mid-frame after "
             f"{line_no} complete lines; {frames_seen} frame(s) completed)")
@@ -113,11 +134,29 @@ def _parse_line(path: str, line: bytes, line_no: int) -> dict[str, Any]:
     except json.JSONDecodeError as exc:
         raise InputIntegrityError(
             f"{path} line {line_no}: malformed JSON: {exc}") from exc
+    except UnicodeDecodeError as exc:
+        raise InputIntegrityError(
+            f"{path} line {line_no}: invalid UTF-8: {exc}") from exc
     if not isinstance(obj, dict):
         raise InputIntegrityError(
             f"{path} line {line_no}: expected a JSON object, got "
             f"{type(obj).__name__}")
+    _reject_non_finite(path, line_no, obj)
     return obj
+
+
+def _reject_non_finite(path: str, line_no: int, value: Any) -> None:
+    """Reject overflowed floats (``1e9999`` parses as ``inf``) at any depth."""
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise InputIntegrityError(
+                f"{path} line {line_no}: non-finite number {value!r}")
+    elif isinstance(value, dict):
+        for item in value.values():
+            _reject_non_finite(path, line_no, item)
+    elif isinstance(value, list):
+        for item in value:
+            _reject_non_finite(path, line_no, item)
 
 
 def coords_finite(x: Any, y: Any) -> bool:

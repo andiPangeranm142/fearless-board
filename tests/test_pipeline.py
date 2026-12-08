@@ -5,6 +5,7 @@ import json
 import zstandard
 
 from pipeline import aggregate as agg
+from pipeline.build import _exit_code
 from pipeline.extract import extract_series
 from pipeline.quarantine import QUARANTINED_SERIES, is_quarantined
 
@@ -154,3 +155,11 @@ def test_fearless_check_passes_on_clean_data():
     ]
     res = agg.check_fearless(rows)
     assert res["overlap_pairs"] == 0
+
+
+def test_exit_code_zero_only_when_nothing_failed():
+    assert _exit_code([], []) == 0
+    assert _exit_code(["CHECK FAILED: x"], []) == 1
+    # A failed series must fail the build even when every check passes.
+    assert _exit_code([], ["123: InputIntegrityError: truncated"]) == 1
+    assert _exit_code(["CHECK FAILED: x"], ["123: boom"]) == 1

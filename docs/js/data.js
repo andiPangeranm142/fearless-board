@@ -124,12 +124,28 @@ export function dnaFor(data, teamId, { game = null, side = null } = {}) {
     }
     return [...byChamp.values()].sort((a, b) => b.n - a.n);
   };
+  // Filtered denominator: picks are 10/10 in every clean game, and one
+  // team plays one side per game, so the number of games in scope is the
+  // filtered pick count divided by 5. Using the overall tendencies.games
+  // here would divide filtered rates by the all-game total.
+  let games;
+  if (game === null && side === null) {
+    games = entry.tendencies?.games ?? 0;
+  } else {
+    // One team plays one side per game, so each game in scope
+    // contributes exactly 5 picks however many sides are in scope.
+    let total = 0;
+    for (const r of entry.picks || []) {
+      if (match(r)) total += r.n || 0;
+    }
+    games = total / 5;
+  }
   return {
     picks: agg(entry.picks || []),
     bans: agg(entry.bans || []),
     comfort: entry.comfort || [],
     tendencies: entry.tendencies || {},
-    games: entry.tendencies?.games ?? 0,
+    games,
   };
 }
 

@@ -60,6 +60,16 @@ def _write_json(path: str, payload: dict) -> int:
     return os.path.getsize(path)
 
 
+def _exit_code(failures: list[str], series_failures: list[str]) -> int:
+    """Non-zero when any check failed OR any series failed to process.
+
+    A failed series must fail the build even when every aggregate check
+    passes: otherwise the live aggregates silently replace the previous
+    good run with data missing that series.
+    """
+    return 1 if failures or series_failures else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build FEARLESS BOARD aggregates")
     ap.add_argument("--data", default=None,
@@ -382,7 +392,9 @@ def main() -> int:
           f"failures={len(failures)}")
     for f in failures:
         print("FAIL:", f, file=sys.stderr)
-    return 1 if failures else 0
+    for f in series_failures:
+        print("SERIES FAIL:", f, file=sys.stderr)
+    return _exit_code(failures, series_failures)
 
 
 if __name__ == "__main__":

@@ -165,7 +165,7 @@
         </table></div>
       </div>
     </div>
-    <h3 class="subhead">Comfort picks per player</h3>
+    <h3 class="subhead">Comfort picks per player (all games)</h3>
     <div class="ledger-wrap"><table class="ledger" id="dna-comfort">
       <thead><tr><th>Player</th><th>Role</th><th>Champion</th><th class="num">Games</th><th class="num">Win rate</th></tr></thead>
       <tbody></tbody>
@@ -223,7 +223,7 @@
 <footer>
   <div class="foot-inner">
     <p><strong>FEARLESS BOARD.</strong> Cloud9 x JetBrains Hackathon 2026, Category 2 (League of Legends). Second entry by the same author; the first entry (SIGHTLINE, Category 1 VALORANT) is a separate project.</p>
-    <p id="foot-method">Method: logistic regression over 20 draft slots plus patch, side and historical team strength, trained on 1,695 clean games and validated out-of-sample by time (train up to patch 15.17, test on 16.x). 44 games from 18 invalid series are quarantined and excluded. The dataset is 100% Fearless Draft (570/570 multi-game series, zero pick overlap), so all comparisons are within Fearless; there is no standard-draft baseline.</p>
+    <p id="foot-method">Method: logistic regression over shared champion weights plus historical team strength (no patch feature), trained on 1,695 clean games and validated out-of-sample by time (train up to patch 15.17, test on 16.x). 44 games from 18 invalid series are quarantined and excluded. The dataset is 100% Fearless Draft (570/570 multi-game series, zero pick overlap), so all comparisons are within Fearless; there is no standard-draft baseline.</p>
     <p>Data: GRID LoL, 745 series / 1,741 games, 15 Jan 2025 - 13 Oct 2026, patches 15.1 - 16.17. Champion roles are a curated manual mapping; the raw data carries no role field. Gold has no discrete event in the feed; position samples are event-driven (about 1 per 4 seconds in the first 10 minutes), so jungle routes are coarse archetypes.</p>
     <p>All interface text is in English. No external requests are made by this page: fonts are self-hosted, data is local JSON.</p>
   </div>

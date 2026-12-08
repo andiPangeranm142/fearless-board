@@ -68,3 +68,47 @@ def test_non_object_record_rejected(tmp_path):
 def test_empty_file_rejected(tmp_path):
     with pytest.raises(InputIntegrityError, match="truncated zstd frame"):
         list(stream_jsonl_zst(_write(tmp_path, "a.zst", b"")))
+
+
+def _raw_frame(payload: bytes) -> bytes:
+    """One single-segment raw-block zstd frame of exactly 32,768 bytes.
+
+    The reader reads 32 KiB chunks, so a first frame of exactly this size
+    ends exactly at a read boundary: the next chunk must start a fresh
+    decompressor. Payload is a single JSON line (no trailing newline in
+    the frame; the next frame carries the rest of the stream).
+    """
+    assert len(payload) == 32758, len(payload)
+    return (
+        b"\x28\xb5\x2f\xfd\x60"
+        + (len(payload) - 256).to_bytes(2, "little")
+        + ((len(payload) << 3) | 1).to_bytes(3, "little")
+        + payload
+    )
+
+
+def test_frame_ending_exactly_at_chunk_boundary(tmp_path):
+    first = b'{"a":"' + b"a" * 32749 + b'"}\n'
+    second = _compress(b'{"id": 2}\n')
+    path = _write(tmp_path, "a.zst", _raw_frame(first) + second)
+    got = list(stream_jsonl_zst(path))
+    assert got[0]["a"] == "a" * 32749
+    assert got[1] == {"id": 2}
+
+
+def test_overflowed_number_rejected(tmp_path):
+    raw = b'{"id": 1, "x": 1e9999}\n'
+    with pytest.raises(InputIntegrityError, match="non-finite number"):
+        list(stream_jsonl_zst(_write(tmp_path, "a.zst", _compress(raw))))
+
+
+def test_nested_overflowed_number_rejected(tmp_path):
+    raw = b'{"id": 1, "nested": {"v": [1, 1e9999]}}\n'
+    with pytest.raises(InputIntegrityError, match="non-finite number"):
+        list(stream_jsonl_zst(_write(tmp_path, "a.zst", _compress(raw))))
+
+
+def test_invalid_utf8_rejected_as_integrity_error(tmp_path):
+    raw = b'{"id": 1, "s": "\xff"}\n'
+    with pytest.raises(InputIntegrityError, match="line 1.*invalid UTF-8"):
+        list(stream_jsonl_zst(_write(tmp_path, "a.zst", _compress(raw))))

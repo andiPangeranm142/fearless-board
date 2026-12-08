@@ -1,11 +1,12 @@
-// FEARLESS BOARD — unit tests for the pure draft engine + win-rate model.
+// FEARLESS BOARD - unit tests for the pure draft engine + win-rate model.
 // Run: node --test tests/fearless.test.mjs  (from the repo root)
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
   DRAFT_STEPS, createSeries, currentStep, gameComplete, applyAction,
-  nextGame, recordWinner, canUse, snapshot, restore,
+  nextGame, recordWinner, canUse, snapshot, restore, seriesOver,
   predictWinRate, winRateForSeries, sigmoid, formatEvidence,
+  fmtTime, fmtTimeOrNA, formatCardStats,
 } from "../docs/js/fearless.js";
 
 const CHAMPS = Array.from({ length: 40 }, (_, i) => `champ-${i}`);
@@ -168,4 +169,72 @@ test("formatEvidence: structured evidence objects render as counts, never [objec
   assert.equal(formatEvidence({}), "");
   assert.equal(formatEvidence({ evidence: { unknown_shape: 1 } }), "");
   assert.ok(!deny.includes("[object Object]") && !gameNo.includes("[object Object]"));
+});
+
+test("nextGame without a recorded winner refuses and mutates nothing", () => {
+  const s = createSeries({ format: "BO5", blueTeam: "A", redTeam: "B" });
+  for (let i = 0; i < 20; i++) applyAction(s, CHAMPS[i]);
+  assert.equal(gameComplete(s), true);
+  const res = nextGame(s);
+  assert.equal(res.ok, false);
+  assert.equal(res.reason, "record the winner before starting the next game");
+  assert.deepEqual(s.locked, []);
+  assert.equal(s.games.length, 1);
+  assert.equal(s.currentGame, 1);
+});
+
+test("nextGame on a decided series refuses and mutates nothing", () => {
+  const s = createSeries({ format: "BO3", blueTeam: "A", redTeam: "B" });
+  for (let g = 0; g < 2; g++) {
+    for (let i = 0; i < 20; i++) applyAction(s, CHAMPS[g * 20 + i]);
+    assert.equal(recordWinner(s, "blue").ok, true);
+    if (g === 0) assert.equal(nextGame(s).ok, true);
+  }
+  assert.equal(s.seriesWinner, "blue");
+  const lockedBefore = [...s.locked];
+  assert.equal(nextGame(s).ok, false);
+  assert.deepEqual(s.locked, lockedBefore);
+  assert.equal(s.games.length, 2);
+});
+
+test("seriesOver is false while the final game is undecided", () => {
+  const s = createSeries({ format: "BO3", blueTeam: "A", redTeam: "B" });
+  for (let i = 0; i < 20; i++) applyAction(s, CHAMPS[i]);
+  assert.equal(recordWinner(s, "blue").ok, true);
+  assert.equal(nextGame(s).ok, true);
+  for (let i = 0; i < 20; i++) applyAction(s, CHAMPS[20 + i]);
+  assert.equal(recordWinner(s, "red").ok, true);
+  assert.equal(nextGame(s).ok, true);
+  // Game 3 (the last allowed game) has started but has no winner yet.
+  assert.equal(seriesOver(s), false);
+  assert.equal(s.currentGame, 3);
+  // Game 3 needs fresh champions: games 1-2 picks are locked by Fearless.
+  for (let i = 0; i < 20; i++) applyAction(s, `g3-champ-${i}`);
+  assert.equal(recordWinner(s, "blue").ok, true);
+  assert.equal(seriesOver(s), true);
+});
+
+test("fmtTime rounds the total first, never renders 25:60", () => {
+  assert.equal(fmtTime(1559.5), "26:00");
+  assert.equal(fmtTime(499.5), "8:20");
+  assert.equal(fmtTime(1597), "26:37");
+  assert.equal(fmtTime(0), "0:00");
+  assert.equal(fmtTimeOrNA(null), "n/a");
+  assert.equal(fmtTimeOrNA(undefined), "n/a");
+  assert.equal(fmtTimeOrNA(413.5), "6:54");
+});
+
+test("formatCardStats labels the interval as the denied-group rate interval", () => {
+  const card = {
+    n: 23, rate: 7 / 11, delta_winrate: 0.22,
+    interval: [0.354, 0.848],
+    evidence: { n_denied: 11, wins_denied: 7, n_available: 12, wins_available: 5, rate_available: 0.42 },
+  };
+  const stats = formatCardStats(card);
+  assert.ok(stats.includes("95% interval on denied rate"));
+  assert.ok(stats.includes("35.4% to 84.8%"));
+  assert.ok(stats.includes("Denied <strong class=\"num\">7/11</strong>"));
+  assert.ok(stats.includes("open <strong class=\"num\">5/12</strong>"));
+  assert.ok(stats.includes("+22.0 pts"));
+  assert.equal(formatCardStats({ n: 5 }), "");
 });

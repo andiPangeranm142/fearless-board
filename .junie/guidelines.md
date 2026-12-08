@@ -35,7 +35,9 @@ FEARLESS BOARD is the Cloud9 x JetBrains Hackathon 2026 entry for Category 2
 
 ## Tooling
 
-- Junie CLI builds the pipeline, model, and board app.
-- JetBrains Air orchestrates and reviews across agents (model vs UI).
-- PyCharm for the Python pipeline and model; WebStorm for the board UI.
+- Junie CLI reviews the pipeline, model, and board app (two independent
+  reviews, 8 Dec 2026; reports in `.junie/reviews/`). It did not build them.
+- JetBrains Air was not used in this build.
+- PyCharm project structure for the Python pipeline and model; WebStorm
+  project structure for the board UI.
 - Run configurations live in `.idea/runConfigurations/`.

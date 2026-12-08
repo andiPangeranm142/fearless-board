@@ -20,11 +20,11 @@ FEARLESS BOARD was built with an AI-first workflow:
   validation checks, and the methodology docs. Every claim in the docs was
   verified against the real run numbers before it was written.
 - **JetBrains scaffolding in this repo:** `.junie/guidelines.md` (Junie
-  guidelines and MCP config), `.air/` (Air orchestration and review
-  artefacts), and `.idea/runConfigurations/` (PyCharm and WebStorm run
-  configurations) are part of the repo setup. Junie itself was not run
-  for the pipeline work in this build; the record here says so instead of
-  claiming otherwise.
+  guidelines and MCP config) and `.idea/runConfigurations/` (PyCharm and
+  WebStorm run configurations) are part of the repo setup. JetBrains Air
+  was not used in this build, so there are no Air artefacts. Junie itself
+  was not run for the pipeline work in this build; the record here says so
+  instead of claiming otherwise.
 - **JetBrains Junie (code reviewer, 8 Dec 2026):** after the build was
   complete, Junie CLI reviewed the pipeline (`pipeline/*.py`,
   `VALIDATION.md`, `METHODOLOGY.md`) and the frontend (`docs/js/*.js`,
@@ -147,7 +147,6 @@ and 34 JavaScript tests, all passing).
 - `METHODOLOGY.md` - data, aggregates, model, Fearless rules, validation,
   and caveats, with numbers matching the actual run.
 - `.junie/` - guidelines and MCP config used by Junie CLI.
-- `.air/` - Air orchestration and review artefacts.
 - `.idea/runConfigurations/` - PyCharm and WebStorm run configurations.
 - Git history - commits show the build sequence.
 

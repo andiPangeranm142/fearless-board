@@ -77,11 +77,15 @@ data terms.
 
 ## Tooling
 
-- **Junie CLI** — built the draft pipeline, the win-rate model, and the draft
-  board app (headless tasks; `.junie/` is committed).
-- **JetBrains Air** — orchestration and cross-agent review (model vs UI).
-- **PyCharm** — Python pipeline and model (`.idea/` run configurations).
-- **WebStorm** — draft board UI.
+- **Junie CLI (AI Coding Agent)** — two independent code reviews of the
+  finished build (pipeline + frontend, 8 Dec 2026): 40 findings, 9 High,
+  with safe fixes applied and reproduction tests. Reports in
+  `.junie/reviews/`. Junie reviewed the build; it did not write the
+  pipeline, the model, or the app.
+- **JetBrains IDE project structure** — the repo is a structured
+  PyCharm/WebStorm project (`.idea/` run configurations for aggregate
+  build, model training, pytest, and demo server). JetBrains Air was not
+  used in this build.
 
 See `AI_SHOWCASE.md` for the full AI-powered workflow story and
 `METHODOLOGY.md` for the data and modeling approach.

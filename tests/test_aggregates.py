@@ -200,6 +200,7 @@ def test_model_json_matches_browser_formula():
     import math
     champs = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
     champ_index = {c: i for i, c in enumerate(champs)}
+    champ_uuid = {c: f"uuid-{c}" for c in champs}
     rows = []
     for i in range(40):
         # Blue wins when it picks A (strong signal), loses otherwise.
@@ -211,10 +212,16 @@ def test_model_json_matches_browser_formula():
                          blue_won=blue_won,
                          started_at=("2025-06-01T00:00:00Z" if i < 20
                                      else "2026-06-01T00:00:00Z")))
-    model_json, model_rows, stats = agg.build_model(rows, champ_index)
+    model_json, model_rows, stats = agg.build_model(rows, champ_index,
+                                                     champ_uuid)
     assert model_json["intercept"] == 0
     assert set(model_json) >= {"blue_side", "champion_contrib",
                                "team_strength", "validation"}
+    # Regression (Dec 2026): champion_contrib must be keyed by champion
+    # id, the key space the browser draft steps carry. Name keys silently
+    # zero every contribution in docs/js/fearless.js (contrib[uuid]
+    # misses), so the live win rate never moved with the draft.
+    assert set(model_json["champion_contrib"]) == set(champ_uuid.values())
     assert model_json["validation"]["n_train"] == 20
     assert model_json["validation"]["n_test"] == 20
     assert "interval_95" in model_json["validation"]
@@ -228,8 +235,8 @@ def test_model_json_matches_browser_formula():
             continue
         n_test += 1
         logit = (model_json["blue_side"]
-                 + sum(contrib[c] for c in r["blue_picks"])
-                 - sum(contrib[c] for c in r["red_picks"])
+                 + sum(contrib[champ_uuid[c]] for c in r["blue_picks"])
+                 - sum(contrib[champ_uuid[c]] for c in r["red_picks"])
                  + model_json["team_strength"] * strength[r["game_id"]])
         p = 1.0 / (1.0 + math.exp(-logit))
         if (p >= 0.5) == r["blue_won"]:

@@ -108,3 +108,14 @@ test("default demo opponent id exists in meta.json teams (regression: fixture id
   const dna = JSON.parse(readFileSync(join(DOCS, "data", "draft_dna.json"), "utf8"));
   assert.ok(dna.teams && dna.teams[oppId], `draft_dna has no entry for default opponent ${oppId}`);
 });
+
+test("model champion_contrib keys are champion ids from meta.json (regression: name keys)", () => {
+  const meta = JSON.parse(readFileSync(join(DOCS, "data", "meta.json"), "utf8"));
+  const model = JSON.parse(readFileSync(join(DOCS, "data", "model.json"), "utf8"));
+  const ids = new Set(meta.champions.map((c) => String(c.id)));
+  const keys = Object.keys(model.champion_contrib || {});
+  assert.equal(keys.length, meta.champions.length, "contrib covers every champion");
+  for (const k of keys) {
+    assert.ok(ids.has(k), `champion_contrib key ${k} is not a champion id in meta.json`);
+  }
+});

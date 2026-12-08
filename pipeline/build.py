@@ -218,7 +218,7 @@ def main() -> int:
     pool = agg.build_fearless_pool(rows, champ_index)
     pool["champions"] = champions
     model_json, model_rows, model_stats = agg.build_model(
-        rows, champ_index)
+        rows, champ_index, champ_uuid)
     jungle = agg.build_jungle_routes(rows, teams_csv)
     objectives = agg.build_objectives(rows, teams_csv)
     how_to_win = agg.build_how_to_win(rows, team_names)

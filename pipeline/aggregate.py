@@ -627,7 +627,7 @@ def build_fearless_pool(rows, champ_index) -> dict:
 # ---------------------------------------------------------------------------
 
 
-def build_model(rows, champ_index) -> tuple[dict, dict, dict]:
+def build_model(rows, champ_index, champ_uuid) -> tuple[dict, dict, dict]:
     """Train the symmetric logistic model and return (model, rows, stats).
 
     The model form matches ``docs/js/fearless.js`` exactly, so the demo
@@ -638,6 +638,15 @@ def build_model(rows, champ_index) -> tuple[dict, dict, dict]:
               - sum(champion_contrib[c] for c in red picks)
               + team_strength * (blue win-rate strength - red win-rate
                 strength)
+
+    Contract: ``champion_contrib`` is keyed by GRID character id (UUID),
+    the same key space the browser draft steps carry and the other
+    aggregates use. Keying by champion name silently zeroes every
+    contribution in the browser (``contrib[uuid]`` misses), so the
+    displayed win rate would never move with the draft.
+    ``top_positive_champions`` / ``top_negative_champions`` stay
+    human-readable ``[name, weight]`` pairs; they are display labels,
+    not looked up by the engine.
 
     Patch is deliberately not a feature: the live model has no patch
     input. Draft-slot order is preserved in ``model_rows`` for
@@ -680,10 +689,14 @@ def build_model(rows, champ_index) -> tuple[dict, dict, dict]:
     train_metrics = evaluate(model, train)
     test_metrics = evaluate(model, test)
 
-    contrib = {name: round(model.weights[champ_index[name]], 3)
+    contrib = {champ_uuid[name]: round(model.weights[champ_index[name]], 3)
                for name in champ_index}
-    top_pos = sorted(contrib.items(), key=lambda kv: -kv[1])[:10]
-    top_neg = sorted(contrib.items(), key=lambda kv: kv[1])[:10]
+    top_pos = sorted(
+        ((name, round(model.weights[champ_index[name]], 3))
+         for name in champ_index), key=lambda kv: -kv[1])[:10]
+    top_neg = sorted(
+        ((name, round(model.weights[champ_index[name]], 3))
+         for name in champ_index), key=lambda kv: kv[1])[:10]
     calibration = [{
         "decile": d["decile"], "predicted": d["mean_predicted"],
         "observed": d["observed"], "n": d["n"],

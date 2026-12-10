@@ -137,11 +137,11 @@ Frontend review (20 findings: 6 High, 11 Medium, 3 Low):
   pool on 390px screens.
 
 Every fix above shipped with a reproduction test first (46 Python tests
-and 34 JavaScript tests, all passing).
+and 43 JavaScript tests, all passing).
 
 ## Evidence
 
-- `pipeline/` and `tests/` (46 Python tests and 34 JavaScript tests, all
+- `pipeline/` and `tests/` (46 Python tests and 43 JavaScript tests, all
   passing) plus `VALIDATION.md` with the real run numbers.
 - `.junie/reviews/pipeline-2026-12-08.md` (20 findings) and
   `.junie/reviews/frontend-2026-12-08.md` (20 findings): the two Junie

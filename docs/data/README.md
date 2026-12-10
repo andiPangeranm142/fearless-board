@@ -23,7 +23,7 @@ The demo loads all 10 files; no raw data (`.zst` / `.jsonl` / `.parquet`) is eve
 The files in this directory are **real aggregates** built by
 `python -m pipeline.build` from the GRID LoL raw data (745 series,
 1,741 games, 1,695 clean games after quarantining 44 games from 18
-invalid series). Sizes below are from the 9 Dec 2026 rebuild; total
+invalid series). Sizes below are from the 8 Dec 2026 rebuild; total
 4,670,990 bytes (4.45 MB, budget 8 MB).
 
 | File | Bytes |

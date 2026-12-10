@@ -348,10 +348,11 @@ blue), so the demo video scenario stays valid.
   Fearless check, model, aggregates, jungler resolution, clean-only
   metadata, complete-ban denominators, served validation) and
   `node --test tests/fearless.test.mjs tests/data.test.mjs
-  tests/smoke.test.mjs tests/browser.test.mjs` (34 tests: engine,
+  tests/smoke.test.mjs tests/browser.test.mjs` (43 tests: engine,
   data selectors, page skeleton, jsdom browser flows including
-  keyboard-only drafting, focus preservation, scenario validation
-  and delete, confirm-before-discard).
+  side-selector swap/undo/redo, per-game side independence and winner
+  credit, save/load with swap, keyboard-only drafting, focus
+  preservation, scenario validation and delete, confirm-before-discard).
 - Pipeline layout: `pipeline/gridio.py` (streaming reader with
   frame-boundary checks), `pipeline/extract.py` (per-series extraction),
   `pipeline/aggregate.py` (game table and the ten aggregates),

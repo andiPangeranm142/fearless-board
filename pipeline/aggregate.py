@@ -349,7 +349,7 @@ def build_meta(rows, teams_csv, players_csv, characters_csv,
         "generated_note": "Aggregates from GRID LoL data (745 series, "
                           "1,741 games). Quarantined games excluded.",
         "series_total": len({r["series_id"] for r in rows}),
-        "data_version": "grid-lol-2026-12-09",
+        "data_version": "grid-lol-2026-12-08",
         "baseline_blue_winrate": round(blue_wins / len(clean), 4) if clean else 0,
         "series_count": len({r["series_id"] for r in rows}),
         "games_total": len(rows),

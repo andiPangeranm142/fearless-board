@@ -45,10 +45,11 @@ function renderAll() {
 // --- Board -----------------------------------------------------------------
 function renderBoard() {
   const g = F.currentGameState(series);
-  $("blue-team-name").textContent = `${teamTag(data, series.blueTeam)} (Blue)`;
-  $("red-team-name").textContent = `${teamTag(data, series.redTeam)} (Red)`;
-  $("blue-score").textContent = series.score.blue;
-  $("red-score").textContent = series.score.red;
+  const sides = F.gameSides(series, g);
+  $("blue-team-name").textContent = `${teamTag(data, sides.blue)} (Blue)`;
+  $("red-team-name").textContent = `${teamTag(data, sides.red)} (Red)`;
+  $("blue-score").textContent = F.teamScore(series, sides.blue);
+  $("red-score").textContent = F.teamScore(series, sides.red);
   $("game-label").textContent = `Game ${g.number} of ${F.MAX_GAMES[series.format]}${series.seriesWinner ? " - series decided" : ""}`;
 
   const step = F.currentStep(series);
@@ -92,8 +93,8 @@ function renderBoard() {
   $("timeline-list").innerHTML = tl;
 
   // Text alternative for the board (screen readers).
-  const summary = `Game ${g.number}. Blue ${teamTag(data, series.blueTeam)} ${series.score.blue}, `
-    + `Red ${teamTag(data, series.redTeam)} ${series.score.red}. `
+  const summary = `Game ${g.number}. Blue ${teamTag(data, sides.blue)} ${F.teamScore(series, sides.blue)}, `
+    + `Red ${teamTag(data, sides.red)} ${F.teamScore(series, sides.red)}. `
     + `Blue picks: ${bluePicks.map((p) => champName(data, p.champion)).join(", ") || "none"}. `
     + `Red picks: ${redPicks.map((p) => champName(data, p.champion)).join(", ") || "none"}. `
     + `Blue bans: ${blueBans.map((b) => champName(data, b.champion)).join(", ") || "none"}. `
@@ -106,6 +107,9 @@ function renderBoard() {
     || series.games.length >= F.MAX_GAMES[series.format];
   $("btn-blue-won").disabled = !complete || Boolean(g.winner) || Boolean(series.seriesWinner);
   $("btn-red-won").disabled = !complete || Boolean(g.winner) || Boolean(series.seriesWinner);
+  // Sides freeze once this game has a winner (swapping then would
+  // relabel a decided game) or the series is decided.
+  $("btn-swap-sides").disabled = Boolean(g.winner) || Boolean(series.seriesWinner);
   $("btn-undo").disabled = undoStack.length === 0;
   $("btn-redo").disabled = redoStack.length === 0;
 
@@ -114,7 +118,7 @@ function renderBoard() {
     status = `<strong>Series decided:</strong> ${teamTag(data, series[series.seriesWinner + "Team"])} wins ${series.score[series.seriesWinner]}-${series.score[series.seriesWinner === "blue" ? "red" : "blue"]}.`;
   } else if (complete) {
     status = g.winner
-      ? `<strong>Game ${g.number} complete.</strong> ${teamTag(data, series[g.winner + "Team"])} won. Lock the picks to start Game ${g.number + 1}.`
+      ? `<strong>Game ${g.number} complete.</strong> ${teamTag(data, sides[g.winner])} won. Lock the picks to start Game ${g.number + 1}.`
       : `<strong>Game ${g.number} draft complete.</strong> Record the winner, then lock the picks.`;
   } else if (step) {
     status = `<strong>Step ${step.index + 1} of 20:</strong> ${step.team === "blue" ? "Blue" : "Red"} ${step.type}. Pool locked: ${series.locked.length} champion${series.locked.length === 1 ? "" : "s"} from earlier games.`;
@@ -127,6 +131,7 @@ function renderBoard() {
 // --- Win-rate ---------------------------------------------------------------
 function renderWinRate() {
   const wr = F.winRateForSeries(data.model, series, data.teamStrength);
+  const sides = F.gameSides(series);
   const delta = prevWinRate === null ? null : wr.blue - prevWinRate;
   $("wr-blue").textContent = `Blue ${F.fmtPct(wr.blue)}`;
   $("wr-red-label").textContent = `Red ${F.fmtPct(wr.red)}`;
@@ -150,7 +155,7 @@ function renderWinRate() {
   const servedAcc = v.served && typeof v.served.accuracy === "number"
     ? v.served.accuracy : null;
   $("wr-note").textContent = totalPicks === 0
-    ? `No picks yet. With no picks the model estimate is ${F.fmtPct(wr.blue)} from the blue-side edge plus team strength (${teamTag(data, series.blueTeam)} vs ${teamTag(data, series.redTeam)}). The observed blue-side win rate across ${cleanGames.toLocaleString()} clean games is ${F.fmtPct(data.baselineBlue)} (${cleanBlueWins} of ${cleanGames.toLocaleString()}).`
+    ? `No picks yet. With no picks the model estimate is ${F.fmtPct(wr.blue)} from the blue-side edge plus team strength (${teamTag(data, sides.blue)} vs ${teamTag(data, sides.red)}). The observed blue-side win rate across ${cleanGames.toLocaleString()} clean games is ${F.fmtPct(data.baselineBlue)} (${cleanBlueWins} of ${cleanGames.toLocaleString()}).`
     : totalPicks < 10
       ? `Based on ${wr.bluePicks} blue picks and ${wr.redPicks} red picks in Game ${F.currentGameState(series).number}. This partial draft has no validated accuracy: the ${v.accuracy ? F.fmtPct(v.accuracy) : "reported"} figure was measured on held-out completed drafts only. Treat this as decision support, not a prediction.`
       : `Based on ${wr.bluePicks} blue picks and ${wr.redPicks} red picks in Game ${F.currentGameState(series).number}. `
@@ -408,6 +413,7 @@ function renderMacro() {
 function renderPrepSheet() {
   const opp = series.redTeam;
   const game = F.currentGameState(series).number;
+  const sides = F.gameSides(series);
   const d = dnaFor(data, opp, { game: null, side: null });
   const topBans = d.bans.slice(0, 3);
   const topPicks = d.picks.slice(0, 3);
@@ -421,8 +427,8 @@ function renderPrepSheet() {
   const obj = objectivesFor(data, opp, game);
   const locked = series.locked;
   $("prep-sheet").innerHTML =
-    `<h3>${esc(teamTag(data, series.blueTeam))} vs ${esc(teamTag(data, series.redTeam))} - ${series.format} prep sheet</h3>`
-    + `<p>Game ${game} of ${F.MAX_GAMES[series.format]}. Series score: Blue ${series.score.blue} - ${series.score.red} Red.</p>`
+    `<h3>${esc(teamTag(data, sides.blue))} vs ${esc(teamTag(data, sides.red))} - ${series.format} prep sheet</h3>`
+    + `<p>Game ${game} of ${F.MAX_GAMES[series.format]}. Series score: Blue ${F.teamScore(series, sides.blue)} - ${F.teamScore(series, sides.red)} Red.</p>`
     + `<div class="prep-line"><b>Priority bans:</b> ${topBans.map((r) => `${esc(champName(data, r.champion))} (${r.n} games)`).join(", ") || "n/a"}</div>`
     + `<div class="prep-line"><b>Priority picks to take or deny:</b> ${topPicks.map((r) => `${esc(champName(data, r.champion))} (${r.n} games, ${F.fmtPct(r.n ? r.wins / r.n : 0)} win rate)`).join(", ") || "n/a"}</div>`
     + `<div class="prep-line"><b>How to win:</b> ${cardTitles.join("; ") || "n/a"}</div>`
@@ -462,7 +468,8 @@ function renderScenarios() {
 function hasUnsavedDraft() {
   return series.games.some((g) => g.steps.length > 0)
     || series.locked.length > 0
-    || series.score.blue > 0 || series.score.red > 0;
+    || series.score.blue > 0 || series.score.red > 0
+    || F.sidesDiffer(series);
 }
 function confirmDiscard() {
   if (!hasUnsavedDraft()) return true;
@@ -532,6 +539,14 @@ async function init() {
     undoStack.push(F.snapshot(series));
     series = F.restore(redoStack.pop());
     announce("Redid the draft step.");
+    renderAll();
+  });
+  $("btn-swap-sides").addEventListener("click", () => {
+    pushUndo();
+    const res = F.swapGameSides(series);
+    if (!res.ok) { undoStack.pop(); announce(res.reason); return; }
+    const sides = F.gameSides(series);
+    announce(`Sides swapped for Game ${F.currentGameState(series).number}: ${teamTag(data, sides.blue)} on blue, ${teamTag(data, sides.red)} on red.`);
     renderAll();
   });
   $("btn-next-game").addEventListener("click", () => {

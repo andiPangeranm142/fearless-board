@@ -229,3 +229,90 @@ test("objective table shows real quartiles and the DNA denominator is filtered",
   assert.ok(firstPickRow.textContent.includes("28.6%"),
     `filtered pick rate, got: ${firstPickRow.textContent}`);
 });
+
+// --- Per-game side selector -------------------------------------------------
+
+async function playFullGame(doc) {
+  for (let i = 0; i < 20; i++) {
+    const btn = firstEnabled(doc);
+    assert.ok(btn, `step ${i + 1} has an enabled champion`);
+    btn.click();
+  }
+}
+
+test("swap sides swaps the team names and the win-rate note; default is C9 on blue", async () => {
+  const window = await boot();
+  const doc = window.document;
+  const swapBtn = doc.getElementById("btn-swap-sides");
+  assert.ok(swapBtn, "swap button exists");
+  assert.equal(swapBtn.disabled, false, "swap is enabled before the draft starts");
+  assert.equal(doc.getElementById("blue-team-name").textContent, "C9 (Blue)");
+  assert.equal(doc.getElementById("red-team-name").textContent, "TL (Red)");
+  assert.ok(doc.getElementById("wr-note").textContent.includes("(C9 vs TL)"),
+    `default note names C9 vs TL, got: ${doc.getElementById("wr-note").textContent}`);
+
+  swapBtn.click();
+  assert.equal(doc.getElementById("blue-team-name").textContent, "TL (Blue)");
+  assert.equal(doc.getElementById("red-team-name").textContent, "C9 (Red)");
+  assert.ok(doc.getElementById("wr-note").textContent.includes("(TL vs C9)"),
+    `swapped note names TL vs C9, got: ${doc.getElementById("wr-note").textContent}`);
+  assert.ok(doc.getElementById("board-summary").textContent.includes("Blue TL"),
+    "screen-reader board summary follows the swap");
+
+  // Undo restores the default sides; redo re-applies the swap.
+  doc.getElementById("btn-undo").click();
+  assert.equal(doc.getElementById("blue-team-name").textContent, "C9 (Blue)");
+  doc.getElementById("btn-redo").click();
+  assert.equal(doc.getElementById("blue-team-name").textContent, "TL (Blue)");
+});
+
+test("sides are per game: game 2 inherits game 1 sides; winner credits the team", async () => {
+  const window = await boot();
+  const doc = window.document;
+  window.confirm = () => true;
+  doc.getElementById("btn-swap-sides").click();
+  assert.equal(doc.getElementById("red-team-name").textContent, "C9 (Red)");
+
+  await playFullGame(doc);
+  // C9 is on red in game 1: record the red win.
+  doc.getElementById("btn-red-won").click();
+  assert.equal(doc.getElementById("red-score").textContent, "1", "C9 win shows on the red column");
+  assert.equal(doc.getElementById("blue-score").textContent, "0");
+  assert.ok(doc.getElementById("board-status").textContent.includes("C9 won"),
+    `status names C9 as the winner, got: ${doc.getElementById("board-status").textContent}`);
+  // Sides freeze once the game has a winner.
+  assert.equal(doc.getElementById("btn-swap-sides").disabled, true, "swap locked after the winner");
+
+  doc.getElementById("btn-next-game").click();
+  // Game 2 inherits the swapped sides (TL blue, C9 red).
+  assert.equal(doc.getElementById("game-label").textContent, "Game 2 of 5");
+  assert.equal(doc.getElementById("blue-team-name").textContent, "TL (Blue)");
+  assert.equal(doc.getElementById("red-team-name").textContent, "C9 (Red)");
+  assert.equal(doc.getElementById("btn-swap-sides").disabled, false, "swap available again in game 2");
+  // Swap back for game 2: C9 returns to blue, and the game 1 score stays with C9.
+  doc.getElementById("btn-swap-sides").click();
+  assert.equal(doc.getElementById("blue-team-name").textContent, "C9 (Blue)");
+  assert.equal(doc.getElementById("blue-score").textContent, "1", "C9 keeps its game 1 win on blue");
+  assert.equal(doc.getElementById("red-score").textContent, "0");
+});
+
+test("save/load keeps the swapped sides; prep sheet follows the current game", async () => {
+  const window = await boot();
+  const doc = window.document;
+  window.confirm = () => true;
+  window.prompt = () => "swapped sides";
+  doc.getElementById("btn-swap-sides").click();
+  doc.getElementById("btn-save").click();
+  assert.ok(doc.querySelector("#scenario-list button[data-load]"), "swapped scenario saved");
+  assert.ok(doc.getElementById("prep-sheet").textContent.includes("TL vs C9"),
+    `prep sheet header follows the swap, got: ${doc.getElementById("prep-sheet").textContent.slice(0, 80)}`);
+
+  // Reset clears the swap; loading the scenario brings it back.
+  doc.getElementById("btn-reset").click();
+  assert.equal(doc.getElementById("blue-team-name").textContent, "C9 (Blue)");
+  doc.querySelector("#scenario-list button[data-load]").click();
+  assert.equal(doc.getElementById("blue-team-name").textContent, "TL (Blue)");
+  assert.equal(doc.getElementById("red-team-name").textContent, "C9 (Red)");
+  assert.ok(doc.getElementById("prep-sheet").textContent.includes("TL vs C9"),
+    "prep sheet follows the loaded swap");
+});

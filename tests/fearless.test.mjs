@@ -6,7 +6,8 @@ import {
   DRAFT_STEPS, createSeries, currentStep, gameComplete, applyAction,
   nextGame, recordWinner, canUse, snapshot, restore, seriesOver,
   predictWinRate, winRateForSeries, sigmoid, formatEvidence,
-  fmtTime, fmtTimeOrNA, formatCardStats,
+  fmtTime, fmtTimeOrNA, formatCardStats, gameSides, swapGameSides,
+  teamScore, sidesDiffer, seriesSlotForTeam,
 } from "../docs/js/fearless.js";
 
 const CHAMPS = Array.from({ length: 40 }, (_, i) => `champ-${i}`);
@@ -257,4 +258,131 @@ test("formatCardStats labels the interval as the denied-group rate interval", ()
   assert.ok(stats.includes("open <strong class=\"num\">5/12</strong>"));
   assert.ok(stats.includes("+22.0 pts"));
   assert.equal(formatCardStats({ n: 5 }), "");
+});
+
+// --- Per-game side selector -------------------------------------------------
+
+function playFullGame(s, winner) {
+  for (let i = 0; i < 20; i++) {
+    assert.equal(applyAction(s, `g${s.currentGame}-c${i}`).ok, true);
+  }
+  assert.equal(recordWinner(s, winner).ok, true);
+}
+
+test("gameSides defaults to the series assignment; swapGameSides swaps only the current game", () => {
+  const s = createSeries({ format: "BO5", blueTeam: "C9", redTeam: "FLY" });
+  assert.deepEqual(gameSides(s), { blue: "C9", red: "FLY" });
+  assert.equal(sidesDiffer(s), false);
+  assert.equal(teamScore(s, "C9"), 0);
+  assert.equal(seriesSlotForTeam(s, "C9"), "blue");
+  assert.equal(seriesSlotForTeam(s, "FLY"), "red");
+  assert.equal(seriesSlotForTeam(s, "TL"), null);
+
+  assert.equal(swapGameSides(s).ok, true);
+  assert.deepEqual(gameSides(s), { blue: "FLY", red: "C9" });
+  assert.equal(sidesDiffer(s), true);
+  // The series-level assignment is unchanged: only the game moved.
+  assert.equal(s.blueTeam, "C9");
+  assert.equal(s.redTeam, "FLY");
+  // Swapping back restores the default.
+  assert.equal(swapGameSides(s).ok, true);
+  assert.deepEqual(gameSides(s), { blue: "C9", red: "FLY" });
+  assert.equal(sidesDiffer(s), false);
+});
+
+test("sides are per game: game 2 inherits game 1 sides until swapped back", () => {
+  const s = createSeries({ format: "BO5", blueTeam: "C9", redTeam: "FLY" });
+  assert.equal(swapGameSides(s).ok, true); // game 1: FLY blue, C9 red
+  playFullGame(s, "red"); // C9 (red slot) wins game 1
+  assert.equal(nextGame(s).ok, true);
+  // Game 2 inherits the swapped sides.
+  assert.deepEqual(gameSides(s), { blue: "FLY", red: "C9" });
+  assert.equal(swapGameSides(s).ok, true); // swap back for game 2
+  assert.deepEqual(gameSides(s), { blue: "C9", red: "FLY" });
+  playFullGame(s, "blue"); // C9 (blue slot) wins game 2
+  assert.equal(nextGame(s).ok, true);
+  // Game 3 inherits game 2 sides (C9 blue); game 1 still records FLY blue.
+  assert.deepEqual(gameSides(s), { blue: "C9", red: "FLY" });
+  assert.deepEqual(gameSides(s, s.games[0]), { blue: "FLY", red: "C9" });
+  assert.deepEqual(gameSides(s, s.games[1]), { blue: "C9", red: "FLY" });
+});
+
+test("recordWinner credits the team, not the slot, after a swap", () => {
+  const s = createSeries({ format: "BO3", blueTeam: "C9", redTeam: "FLY" });
+  assert.equal(swapGameSides(s).ok, true); // game 1: C9 on red
+  playFullGame(s, "red"); // C9 wins on the red slot
+  assert.equal(s.score.blue, 1, "C9 is the series blue team, so its win lands in score.blue");
+  assert.equal(s.score.red, 0);
+  assert.equal(teamScore(s, "C9"), 1);
+  assert.equal(teamScore(s, "FLY"), 0);
+  assert.equal(nextGame(s).ok, true);
+  // Game 2 still swapped: FLY on blue wins, and it must land in score.red.
+  playFullGame(s, "blue");
+  assert.equal(s.score.blue, 1);
+  assert.equal(s.score.red, 1);
+  assert.equal(teamScore(s, "FLY"), 1);
+  assert.equal(nextGame(s).ok, true);
+  // Game 3: swap back, C9 on blue wins the series.
+  assert.equal(swapGameSides(s).ok, true);
+  playFullGame(s, "blue");
+  assert.equal(s.seriesWinner, "blue", "seriesWinner names the series slot of C9");
+  assert.equal(s.score.blue, 2);
+});
+
+test("swapGameSides is blocked once the game has a winner or the series is decided", () => {
+  const s = createSeries({ format: "BO3", blueTeam: "C9", redTeam: "FLY" });
+  playFullGame(s, "blue");
+  const blocked = swapGameSides(s);
+  assert.equal(blocked.ok, false);
+  assert.match(blocked.reason, /locked/i);
+  assert.deepEqual(gameSides(s), { blue: "C9", red: "FLY" });
+  // After the series is decided, swapping is refused too.
+  assert.equal(nextGame(s).ok, true);
+  playFullGame(s, "blue");
+  assert.equal(s.seriesWinner, "blue");
+  assert.equal(swapGameSides(s).ok, false);
+});
+
+test("winRateForSeries applies team strength by current-game sides", () => {
+  const model = {
+    intercept: 0, blue_side: 0, team_strength: 1,
+    champion_contrib: {},
+  };
+  const strength = { C9: 0.2, FLY: -0.1 };
+  const s = createSeries({ format: "BO5", blueTeam: "C9", redTeam: "FLY" });
+  const normal = winRateForSeries(model, s, strength);
+  assert.equal(swapGameSides(s).ok, true);
+  const swapped = winRateForSeries(model, s, strength);
+  // Swapped: blue is FLY (-0.1) and red is C9 (0.2), so the blue win
+  // rate must fall by exactly the strength swing (0.6 logit points).
+  assert.ok(swapped.blue < normal.blue, "swapped sides flip the team-strength edge");
+  const expected = sigmoid((strength.FLY - strength.C9));
+  assert.ok(Math.abs(swapped.blue - expected) < 1e-9);
+});
+
+test("snapshot/restore round-trips sides; old snapshots without sides still load", () => {
+  const s = createSeries({ format: "BO5", blueTeam: "C9", redTeam: "FLY" });
+  assert.equal(swapGameSides(s).ok, true);
+  applyAction(s, "champ-0");
+  const copy = restore(snapshot(s));
+  assert.deepEqual(copy, s);
+  assert.deepEqual(gameSides(copy), { blue: "FLY", red: "C9" });
+
+  // An old snapshot (no per-game side fields) loads and falls back to
+  // the series assignment.
+  const old = createSeries({ format: "BO5", blueTeam: "C9", redTeam: "FLY" });
+  delete old.games[0].blueTeam;
+  delete old.games[0].redTeam;
+  const loaded = restore(snapshot(old));
+  assert.deepEqual(gameSides(loaded), { blue: "C9", red: "FLY" });
+  assert.equal(swapGameSides(loaded).ok, true);
+
+  // Invalid sides are rejected instead of replacing a valid draft.
+  const badSame = snapshot(s);
+  badSame.games[0].blueTeam = "C9";
+  badSame.games[0].redTeam = "C9";
+  assert.throws(() => restore(badSame), /invalid scenario/);
+  const badTeam = snapshot(s);
+  badTeam.games[0].blueTeam = "TL";
+  assert.throws(() => restore(badTeam), /invalid scenario/);
 });

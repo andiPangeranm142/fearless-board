@@ -79,7 +79,7 @@ Pipeline review (20 findings: 3 High, 12 Medium, 5 Low):
   counts rather than exposure, and the jungler resolver guessing when
   no shared ADC bucket exists. These need a pipeline rebuild or a
   methodology change, so they stay in the review report.
-- 9 Dec 2026 rebuild: the three material findings were fixed by a full
+- 8 Dec 2026 rebuild: the three material findings were fixed by a full
   rebuild (baseline now clean-only 892/1,695 = 52.6%, roster Fearless
   check clean-only 555/1,517, complete-ban denominators per cell, exact
   served pipeline re-validated at 0.638 test accuracy with the 59.7%
@@ -116,14 +116,16 @@ Frontend review (20 findings: 6 High, 11 Medium, 3 Low):
 - Fixed: How to Win intervals are labelled as the denied-group rate
   interval and shown with both group sizes.
 - Recorded as follow-ups, not fixed here: keyboard focus loss after
-  draft actions, sides that cannot change, pool limited to observed
+  draft actions, pool limited to observed
   champions, context changes discarding unsaved work, saved-state
   validation, screen-reader announcements, jungle route text
   equivalents, contrast ratios, and the mobile layout order. These stay
   in the review report.
-- 9 Dec 2026 rebuild: all of the above were fixed except per-game side
+- 8 Dec 2026 rebuild: all of the above were fixed except per-game side
   selection (#10, recorded as a known limitation in `METHODOLOGY.md`
-  rather than half-built): keyboard focus survives every draft action
+  rather than half-built). 10 Dec 2026: the per-game side selector was
+  built (Swap sides per game, wins credited to the team, sides frozen
+  once a game has a winner), so #10 is fixed as well: keyboard focus survives every draft action
   and lands on a stable control at draft completion; context changes
   confirm before discarding an unsaved draft; scenarios are validated
   before restore and never replace a valid draft; pool results and

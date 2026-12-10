@@ -28,13 +28,65 @@ export function createSeries({ format = "BO5", blueTeam = null, redTeam = null }
     format,
     blueTeam,
     redTeam,
-    games: [{ number: 1, steps: [], winner: null }],
+    // Sides are set per game: each game records which team is on blue
+    // and which is on red. Game 1 starts on the series assignment
+    // (Cloud9 Kia on blue by default in the app); later games inherit
+    // the previous game's sides until the user swaps them.
+    games: [{ number: 1, steps: [], winner: null, blueTeam, redTeam }],
     currentGame: 1,
     locked: [], // champion ids picked in finished games (both teams)
     score: { blue: 0, red: 0 },
     seriesWinner: null,
     createdAt: new Date().toISOString(),
   };
+}
+
+// Which team is on each side in one game. A game saved before per-game
+// sides existed has no side fields and falls back to the series-level
+// assignment, so old saved scenarios still load.
+export function gameSides(series, game = currentGameState(series)) {
+  return {
+    blue: game.blueTeam ?? series.blueTeam,
+    red: game.redTeam ?? series.redTeam,
+  };
+}
+
+// Which series-level slot ("blue" | "red") a team occupies. Score and
+// seriesWinner are keyed by series slot, so a win counts for the same
+// team no matter which side it played on in that game.
+export function seriesSlotForTeam(series, teamId) {
+  if (teamId === series.blueTeam) return "blue";
+  if (teamId === series.redTeam) return "red";
+  return null;
+}
+
+export function teamScore(series, teamId) {
+  const slot = seriesSlotForTeam(series, teamId);
+  return slot === null ? 0 : series.score[slot];
+}
+
+// True when any game plays on sides other than the series assignment
+// (used to treat a side swap as unsaved work).
+export function sidesDiffer(series) {
+  return series.games.some((g) => {
+    const s = gameSides(series, g);
+    return s.blue !== series.blueTeam || s.red !== series.redTeam;
+  });
+}
+
+// Swap which team is on blue for the CURRENT game only. Steps are
+// recorded by slot (blue/red), so a swap relabels the sides without
+// moving any pick or ban, and undo restores the previous sides. Sides
+// freeze once the game has a winner: swapping after that would relabel
+// a decided game.
+export function swapGameSides(series) {
+  const g = currentGameState(series);
+  if (series.seriesWinner) return { ok: false, reason: "series already decided" };
+  if (g.winner) return { ok: false, reason: "game already decided; sides are locked" };
+  const sides = gameSides(series, g);
+  g.blueTeam = sides.red;
+  g.redTeam = sides.blue;
+  return { ok: true };
 }
 
 export function currentGameState(series) {
@@ -106,7 +158,11 @@ export function nextGame(series) {
   for (const p of picksOf(series, g)) {
     if (!series.locked.includes(p.champion)) series.locked.push(p.champion);
   }
-  series.games.push({ number: series.games.length + 1, steps: [], winner: null });
+  // The next game inherits the finished game's sides (a swapped series
+  // stays swapped until the user swaps back); the series default is
+  // restored only by reset or a new series.
+  const sides = gameSides(series, g);
+  series.games.push({ number: series.games.length + 1, steps: [], winner: null, blueTeam: sides.blue, redTeam: sides.red });
   series.currentGame = series.games.length;
   return { ok: true };
 }
@@ -117,9 +173,13 @@ export function recordWinner(series, team) {
   if (g.winner) return { ok: false, reason: "winner already recorded" };
   if (team !== "blue" && team !== "red") return { ok: false, reason: "unknown team" };
   g.winner = team;
-  series.score[team] += 1;
-  if (series.score[team] >= SERIES_TARGET[series.format]) {
-    series.seriesWinner = team;
+  // Credit the win to the team, not the slot: when this game swapped
+  // sides, the blue slot belongs to the series red team, and vice versa.
+  const sides = gameSides(series, g);
+  const slot = seriesSlotForTeam(series, sides[team]) ?? team;
+  series.score[slot] += 1;
+  if (series.score[slot] >= SERIES_TARGET[series.format]) {
+    series.seriesWinner = slot;
   }
   return { ok: true };
 }
@@ -158,6 +218,16 @@ export function restore(snapshotData) {
     if (typeof g.number !== "number" || g.number !== gi + 1) bad();
     if (!Array.isArray(g.steps) || g.steps.length > DRAFT_STEPS.length) bad();
     if (g.winner !== null && g.winner !== "blue" && g.winner !== "red") bad();
+    // Per-game sides are optional (old scenarios have none) but when
+    // present they must name two different teams from this series.
+    if (g.blueTeam !== undefined || g.redTeam !== undefined) {
+      if (typeof g.blueTeam !== "string" || !g.blueTeam
+          || typeof g.redTeam !== "string" || !g.redTeam) bad();
+      if (g.blueTeam === g.redTeam) bad();
+      const seriesTeams = [s.blueTeam, s.redTeam].filter((t) => typeof t === "string" && t);
+      if (seriesTeams.length === 2
+          && (!seriesTeams.includes(g.blueTeam) || !seriesTeams.includes(g.redTeam))) bad();
+    }
     g.steps.forEach((st, i) => {
       if (!st || (st.type !== "pick" && st.type !== "ban")) bad();
       if (st.team !== "blue" && st.team !== "red") bad();
@@ -190,11 +260,12 @@ export function predictWinRate(model, { bluePicks, redPicks, blueTeam, redTeam, 
 
 export function winRateForSeries(model, series, teamStrength = null) {
   const g = currentGameState(series);
+  const sides = gameSides(series, g);
   const bluePicks = g.steps.filter((s) => s.type === "pick" && s.team === "blue").map((s) => s.champion);
   const redPicks = g.steps.filter((s) => s.type === "pick" && s.team === "red").map((s) => s.champion);
   const p = predictWinRate(model, {
     bluePicks, redPicks,
-    blueTeam: series.blueTeam, redTeam: series.redTeam, teamStrength,
+    blueTeam: sides.blue, redTeam: sides.red, teamStrength,
   });
   return { blue: p, red: 1 - p, bluePicks: bluePicks.length, redPicks: redPicks.length };
 }

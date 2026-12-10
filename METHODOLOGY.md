@@ -2,7 +2,7 @@
 
 > How FEARLESS BOARD turns GRID LoL data into demo aggregates and a
 > win-rate model. Every number below comes from the pipeline run
-> documented in `VALIDATION.md` (9 Dec 2026 rebuild), not from estimates.
+> documented in `VALIDATION.md` (8 Dec 2026 rebuild), not from estimates.
 
 ## Data
 
@@ -246,7 +246,7 @@ total grew from 1.30 MB, and the 8 MB budget still has ample headroom.
 
 An independent review (Junie, `.junie/reviews/pipeline-2026-12-08.md`)
 found 20 pipeline findings. Three changed shipped numbers and were
-fixed by the 9 Dec 2026 rebuild: the quarantine leak into metadata
+fixed by the 8 Dec 2026 rebuild: the quarantine leak into metadata
 (#11, baseline and player/tournament counts now clean-only), the
 train/serve team-strength skew and full-draft accuracy on partial
 scores (#4/#5, served pipeline re-validated, accuracy withheld on
@@ -325,11 +325,16 @@ evidence, not fixed by changing data.
   UUID-formatted temporary/remake ids, never joined into aggregates.
   Hardening item: normalize IDs at ingestion.
 
-Frontend limitation carried from the same review (frontend #10, not
-fixed in this rebuild): team sides are fixed per series (Cloud9 Kia
-on blue). A series with Cloud9 on red cannot be simulated, and
-side-dependent predictions stay attached to the original assignments.
-A per-game side selector is a known gap, not a half-built feature.
+Frontend limitation carried from the same review (frontend #10): team
+sides were fixed per series (Cloud9 Kia on blue), so a series with
+Cloud9 on red could not be simulated. Fixed 10 Dec 2026 with a
+per-game side selector: each game records its own blue/red assignment
+(Swap sides button on the draft board), the next game inherits the
+previous game's sides, the win-rate model applies team strength by
+the current game's sides, and wins are credited to the team, not the
+slot, so the series score stays correct when sides swap. Sides freeze
+once a game has a winner. The default is unchanged (Cloud9 Kia on
+blue), so the demo video scenario stays valid.
 
 ## Reproducibility
 

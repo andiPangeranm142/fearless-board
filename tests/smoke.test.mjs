@@ -29,7 +29,7 @@ test("page skeleton: board, timeline, pool, DNA, How to Win, macro, prep sheet",
     "htw-section", "htw-list", "macro-section", "jungle-map", "obj-table",
     "prep", "prep-sheet", "btn-print", "live-region", "board-summary",
     "btn-undo", "btn-redo", "btn-next-game", "btn-blue-won", "btn-red-won",
-    "btn-save", "btn-reset", "wr-blue", "wr-delta", "wr-bar-fill", "wr-calibration",
+    "btn-save", "btn-reset", "btn-swap-sides", "wr-blue", "wr-delta", "wr-bar-fill", "wr-calibration",
     "opponent-select", "format-select", "dna-game-select", "dna-side-select",
     "scenario-list", "fixture-flag", "meta-summary",
   ]) {

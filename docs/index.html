@@ -26,7 +26,7 @@
 
 <div class="controls no-print" role="group" aria-label="Draft setup">
   <div class="control">
-    <label for="opponent-select">Opponent (red side)</label>
+    <label for="opponent-select">Opponent</label>
     <select id="opponent-select"></select>
   </div>
   <div class="control">
@@ -65,7 +65,7 @@
     <div class="section-head">
       <span class="rule-no">01</span>
       <h2 id="board-heading">Draft Board</h2>
-      <p>Fearless Draft simulator. Picks lock for both teams once a game ends; bans reset every game. Click a champion in the pool to play the current step.</p>
+      <p>Fearless Draft simulator. Picks lock for both teams once a game ends; bans reset every game. Click a champion in the pool to play the current step. Sides are set per game: use Swap sides to put either team on blue for the current game.</p>
     </div>
 
     <div class="board" id="board" aria-describedby="board-summary">
@@ -94,6 +94,7 @@
     <div class="board-actions">
       <button class="btn ghost" id="btn-undo" type="button">Undo</button>
       <button class="btn ghost" id="btn-redo" type="button">Redo</button>
+      <button class="btn ghost" id="btn-swap-sides" type="button" title="Swap which team is on blue side for this game">Swap sides</button>
       <button class="btn" id="btn-next-game" type="button" disabled>Lock picks, start next game</button>
       <button class="btn ghost" id="btn-blue-won" type="button" disabled>Blue won this game</button>
       <button class="btn ghost" id="btn-red-won" type="button" disabled>Red won this game</button>

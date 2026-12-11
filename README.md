@@ -17,26 +17,29 @@ Legends)**. This is the second entry by the same author; the first entry
 2. **Opponent Draft DNA** - A draft fingerprint per opposing team: most
    frequent picks and bans per game number, side (blue/red), and patch;
    comfort picks per player; first-pick vs counter-pick tendencies.
-3. **Live Draft Winrate Impact** - A calibrated model (logistic regression
-   over draft features, patch, and historical team strength, trained on 1,741
-   games and validated out-of-sample) that shows the predicted win-rate shift
-   every time a pick or ban is added, with honest calibration disclosure
-   (accuracy and intervals), not magic numbers.
-4. **How to Win Cards** - Data-driven counter-strategy recommendations in
-   the format the organizers themselves exampled, e.g. "Ban Sejuani in Game 1:
-   the opponent picks it 70% of the time; their Fearless Game 2 win rate drops
-   about 15%."
-5. **Macro Context** - Jungle pathing heatmaps (first clear routes) and
-   early-game objective setups of the opponent, as supporting context for
-   draft insight.
+3. **Live Draft Winrate Impact** - A symmetric logistic regression model
+   over champion contributions and pre-game team strength, trained on 1,695
+   clean games and validated out of sample by time. It shows the predicted
+   win-rate shift every time a pick or ban is added, with honest calibration
+   disclosure (accuracy and intervals), not magic numbers.
+4. **How to Win Cards** - Data-driven counter-strategy recommendations with
+   sample sizes and confidence intervals, computed within Fearless from
+   later-game results when an opponent comfort pick was already locked or
+   remained available.
+5. **Macro Context** - Jungle first-clear route archetypes and early-game
+   objective timings for the opponent, as supporting context for draft
+   insight.
 6. **Draft Prep Sheet** - A one-page export: priority ban/pick plan, opponent
    DNA, and macro notes.
 
 ## Demo
 
-The live demo is a static site in `docs/` (GitHub Pages). It follows one
-real BO5 series: "C9 vs TL, Game 3 - the pool has already shrunk, here is the
-best pick."
+Open the live application: https://andipangeranm142.github.io/fearless-board/
+
+No account, API key, installation, or build step is required. The demo
+follows Game 3 of FlyQuest vs Cloud9 Kia from the LTA North playoffs. Two
+games have been played, so 20 champions are already locked and the pool has
+shrunk to 136.
 
 ### Run the demo locally
 
@@ -44,7 +47,9 @@ best pick."
 python3 -m http.server 8000 --directory docs
 ```
 
-Then open http://localhost:8000 in a browser.
+Then open http://localhost:8000 in a browser. The JSON aggregates needed by
+the application are already included in `docs/data/`, so the local demo does
+not need the raw GRID dataset or any external service.
 
 ## Repository structure
 

@@ -37,9 +37,12 @@ Legends)**. This is the second entry by the same author; the first entry
 Open the live application: https://andipangeranm142.github.io/fearless-board/
 
 No account, API key, installation, or build step is required. The demo
-follows Game 3 of FlyQuest vs Cloud9 Kia from the LTA North playoffs. Two
-games have been played, so 20 champions are already locked and the pool has
-shrunk to 136.
+opens on a fresh best-of-five series with Cloud9 Kia on blue side against
+Team Liquid on red side: Game 1, step 1 of 20, with the full pool of 156
+champions available and none locked yet. Pick any other opponent from the
+selector, switch between BO3 and BO5, and swap sides per game; champions
+picked in a finished game lock automatically for the rest of the series
+under Fearless rules.
 
 ### Run the demo locally
 
@@ -94,6 +97,18 @@ data terms.
 
 See `AI_SHOWCASE.md` for the full AI-powered workflow story and
 `METHODOLOGY.md` for the data and modeling approach.
+
+## Tests
+
+```bash
+python -m pytest tests/
+node --test tests/fearless.test.mjs tests/data.test.mjs tests/smoke.test.mjs tests/browser.test.mjs
+```
+
+The Python suite (46 tests) covers streaming integrity, quarantine, the
+draft join, Fearless checks, the model, and the served aggregates. The
+Node suite (43 tests) covers the draft engine, data selectors, and the
+browser flows, including side swaps, undo/redo, and save/load.
 
 ## License
 

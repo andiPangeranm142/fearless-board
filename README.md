@@ -1,8 +1,8 @@
 # FEARLESS BOARD - C9 LoL Draft Command Center
 
 A Fearless Draft-ready League of Legends draft console. It simulates full
-pick/ban phases across a best-of series, predicts opponent picks from 1,741
-pro games, and shows the live win-rate impact of every pick and ban.
+pick/ban phases across a best-of series, reads opponent draft tendencies
+from 1,741 pro games, and shows the live win-rate impact of every pick.
 
 Built for the **Cloud9 x JetBrains Hackathon 2026, Category 2 (League of
 Legends)**. This is the second entry by the same author; the first entry
@@ -20,8 +20,8 @@ Legends)**. This is the second entry by the same author; the first entry
 3. **Live Draft Winrate Impact** - A symmetric logistic regression model
    over champion contributions and pre-game team strength, trained on 1,695
    clean games and validated out of sample by time. It shows the predicted
-   win-rate shift every time a pick or ban is added, with honest calibration
-   disclosure (accuracy and intervals), not magic numbers.
+   win-rate shift as picks are added (bans do not enter the model), with
+   honest calibration disclosure (accuracy and intervals), not magic numbers.
 4. **How to Win Cards** - Data-driven counter-strategy recommendations with
    sample sizes and confidence intervals, computed within Fearless from
    later-game results when an opponent comfort pick was already locked or

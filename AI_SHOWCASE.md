@@ -93,9 +93,10 @@ Pipeline review (20 findings: 3 High, 12 Medium, 5 Low):
 
 Frontend review (20 findings: 6 High, 11 Medium, 3 Low):
 
-- Fixed: locked champions can now be banned in later games (the pool
-  used to disable every locked champion on any step, which forbade legal
-  later-game bans); they are still blocked on pick steps.
+- Fixed: champions locked by Fearless stay out of the pool for bans and
+  picks alike in later games, tagged Locked (Fearless) on every step;
+  bans themselves never lock, so a champion banned in an earlier game is
+  free again in the next game.
 - Fixed: filtered Draft DNA rates now divide by the games in scope
   (Game 1 blue for Team Liquid: 28 games, Rumble 8 picks shown as 28.6%,
   not 7.2%); tendency and comfort rows are labelled all-games.

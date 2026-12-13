@@ -38,7 +38,7 @@ Open the live application: https://andipangeranm142.github.io/fearless-board/
 
 No account, API key, installation, or build step is required. The demo
 opens on a fresh best-of-five series with Cloud9 Kia on blue side against
-Team Liquid on red side: Game 1, step 1 of 20, with the full pool of 156
+Team Liquid Alienware on red side: Game 1, step 1 of 20, with the full pool of 156
 champions available and none locked yet. Pick any other opponent from the
 selector, switch between BO3 and BO5, and swap sides per game; champions
 picked in a finished game lock automatically for the rest of the series

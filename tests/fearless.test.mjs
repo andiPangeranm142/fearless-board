@@ -42,14 +42,18 @@ test("a full game accepts 20 actions then reports complete", () => {
 });
 
 test("Fearless lock: picks from a finished game cannot be picked again", () => {
-  // Series A: a locked pick may still be BANNED in the next game.
+  // Series A: a locked pick is out of the pool entirely, so it cannot
+  // be BANNED in the next game either.
   const a = createSeries({ format: "BO5", blueTeam: "A", redTeam: "B" });
   for (let i = 0; i < 20; i++) applyAction(a, CHAMPS[i]);
   assert.equal(recordWinner(a, "blue").ok, true);
   assert.equal(nextGame(a).ok, true);
   // champ-6 was the first pick (blue, step 7). Step 1 of game 2 is a ban,
-  // and bans reset every game, so banning it must work.
-  assert.equal(applyAction(a, CHAMPS[6]).ok, true);
+  // and the locked champion must be refused there too.
+  const banCheck = canUse(a, CHAMPS[6]);
+  assert.equal(banCheck.ok, false);
+  assert.match(banCheck.reason, /locked/i);
+  assert.equal(applyAction(a, CHAMPS[6]).ok, false);
   assert.equal(currentStep(a).type, "ban");
 
   // Series B: the same locked pick cannot be PICKED in the next game.

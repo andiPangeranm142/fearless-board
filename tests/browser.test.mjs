@@ -48,7 +48,7 @@ function firstEnabled(doc) {
   return poolButtons(doc).find((b) => !b.disabled);
 }
 
-test("a locked champion can be banned in the next game but not picked", async () => {
+test("a locked champion can be neither banned nor picked in the next game", async () => {
   const window = await boot();
   const doc = window.document;
   assert.ok(poolButtons(doc).length > 0, "pool rendered");
@@ -67,12 +67,13 @@ test("a locked champion can be banned in the next game but not picked", async ()
   doc.getElementById("btn-blue-won").click();
   doc.getElementById("btn-next-game").click();
 
-  // Game 2 step 1 is a ban: the locked champion must be available.
+  // Game 2 step 1 is a ban: the locked champion is out of the series
+  // pool, so it must be disabled and tagged there too.
   const banBtn = doc.querySelector(`#pool button[data-champ="${firstPick}"]`);
   assert.ok(banBtn, "locked champion is in the pool");
-  assert.equal(banBtn.disabled, false, "locked champion can be banned in game 2");
-  assert.ok(!banBtn.textContent.includes("Locked (Fearless)"),
-    "no Locked tag on a ban step");
+  assert.equal(banBtn.disabled, true, "locked champion cannot be banned in game 2");
+  assert.ok(banBtn.textContent.includes("Locked (Fearless)"),
+    "Locked tag shown on a ban step");
 
   // Play the 6 bans with other champions, then the first pick step
   // must forbid the locked champion.

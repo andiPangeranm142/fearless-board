@@ -116,16 +116,17 @@ export function usedInGame(series) {
   return new Set(g.steps.map((s) => s.champion));
 }
 
-// A champion can be picked only if it is not locked from an earlier game
-// and not already used (picked or banned) in this game. A ban only needs
-// the champion to be unused in this game; bans repeat across games.
+// A champion locked by Fearless (picked in an earlier game) is out of
+// the series pool entirely: it can be neither picked nor banned again,
+// matching the pool count the UI shows. Bans themselves never lock, so
+// a champion banned in an earlier game is free again in the next game.
 export function canUse(series, championId) {
   const step = currentStep(series);
   if (!step || series.seriesWinner) return { ok: false, reason: "draft is not active" };
   if (usedInGame(series).has(championId)) {
     return { ok: false, reason: "already used in this game" };
   }
-  if (step.type === "pick" && series.locked.includes(championId)) {
+  if (series.locked.includes(championId)) {
     return { ok: false, reason: "locked by Fearless: picked in an earlier game" };
   }
   return { ok: true, step };

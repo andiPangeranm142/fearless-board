@@ -210,13 +210,12 @@ function renderPool() {
     shown += 1;
     const usedNow = used.has(id);
     // The engine is the authority on availability: a champion locked by
-    // Fearless may still be banned in a later game, so a blanket "locked"
-    // disable would forbid legal later-game bans.
+    // Fearless is out of the series pool for bans and picks alike.
     const check = F.canUse(series, id);
     const disabled = !check.ok;
     const locked = series.locked.includes(id);
     const tag = usedNow ? `<span class="locked-tag">Used this game</span>`
-      : (locked && step && step.type === "pick") ? `<span class="locked-tag">Locked (Fearless)</span>` : "";
+      : locked ? `<span class="locked-tag">Locked (Fearless)</span>` : "";
     const r = ratesFor(data, id);
     // Counts only: the rate rows are per (game, side, patch) cells, so their
     // game denominators overlap and must not be summed into one denominator.

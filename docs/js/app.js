@@ -327,7 +327,7 @@ function renderHowToWin() {
   const isFallback = cards.length === 0;
   const list = isFallback ? cardsFor(data, opp, null).slice(0, 5) : cards;
   $("htw-list").innerHTML = list.map((c) =>
-    `<li><h3>${esc(c.title)}</h3>`
+    `<li><h3>${esc(F.cardTitle(c))}</h3>`
     // Fallback cards come from other games: say so on the card itself
     // (Junie frontend review #9), never silently mix games.
     + (isFallback ? `<p class="htw-fallback">Fallback evidence from Game ${c.game}: no Game ${game} card exists for this opponent.</p>` : "")
@@ -422,7 +422,7 @@ function renderPrepSheet() {
   // How to Win section above. Without this the prep sheet always read n/a.
   // Fallback cards carry their real game number (Junie frontend #9).
   const cards = (gameCards.length ? gameCards : cardsFor(data, opp, null)).slice(0, 3);
-  const cardTitles = cards.map((c) => gameCards.length ? esc(c.title) : `${esc(c.title)} (Game ${c.game})`);
+  const cardTitles = cards.map((c) => gameCards.length ? esc(F.cardTitle(c)) : `${esc(F.cardTitle(c))} (Game ${c.game})`);
   const obj = objectivesFor(data, opp, game);
   const locked = series.locked;
   $("prep-sheet").innerHTML =

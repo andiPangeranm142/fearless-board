@@ -266,6 +266,9 @@ def test_how_to_win_flat_cards():
     assert card["n"] == 10
     assert card["rate"] == 1.0
     assert card["delta_winrate"] == 1.0
+    # Opponent won every denied game and no open game, so the card
+    # must not recommend denying the champion.
+    assert card["title"] == "Do not deny B in Game 1"
     assert set(card["interval"]) and len(card["interval"]) == 2
     assert card["evidence"]["n_denied"] == 5
     assert card["evidence"]["n_available"] == 5

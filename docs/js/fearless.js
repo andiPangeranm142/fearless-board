@@ -287,6 +287,21 @@ export function fmtTimeOrNA(s) {
   return s === null || s === undefined ? "n/a" : fmtTime(s);
 }
 
+// Title for a How to Win card. A deny card compares the opponent win
+// rate when the champion was locked in Game 1 against when it stayed
+// open, so the recommendation must follow the sign of the shift:
+// denying only helps when the locked rate is lower. Cards shipped
+// before this rule all carry a "Deny ..." title in the aggregate, so
+// the title is derived here instead of trusted from the data.
+export function cardTitle(card) {
+  if (!card || card.type !== "deny" || !card.champion) return card?.title || "";
+  const delta = card.delta_winrate;
+  if (delta === undefined || delta === null) return card.title || "";
+  if (delta < 0) return `Deny ${card.champion} in Game 1`;
+  if (delta > 0) return `Do not deny ${card.champion} in Game 1`;
+  return `No clear deny signal on ${card.champion}`;
+}
+
 // Stats line for a How to Win card. The 95% interval belongs to the
 // denied-group win rate (Wilson interval on wins_denied / n_denied), not
 // to the win-rate shift, so it is labelled as such and shown with both

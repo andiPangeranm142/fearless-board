@@ -6,7 +6,7 @@ import {
   DRAFT_STEPS, createSeries, currentStep, gameComplete, applyAction,
   nextGame, recordWinner, canUse, snapshot, restore, seriesOver,
   predictWinRate, winRateForSeries, sigmoid, formatEvidence,
-  fmtTime, fmtTimeOrNA, formatCardStats, gameSides, swapGameSides,
+  fmtTime, fmtTimeOrNA, formatCardStats, cardTitle, gameSides, swapGameSides,
   teamScore, sidesDiffer, seriesSlotForTeam,
 } from "../docs/js/fearless.js";
 
@@ -262,6 +262,14 @@ test("formatCardStats labels the interval as the denied-group rate interval", ()
   assert.ok(stats.includes("open <strong class=\"num\">5/12</strong>"));
   assert.ok(stats.includes("+22.0 pts"));
   assert.equal(formatCardStats({ n: 5 }), "");
+  // The card title must follow the sign of the deny shift: denying
+  // only helps when the opponent win rate is lower with the champion
+  // locked than left open.
+  const base = { type: "deny", champion: "Azir", title: "Deny Azir in Game 1" };
+  assert.equal(cardTitle({ ...base, delta_winrate: -0.2 }), "Deny Azir in Game 1");
+  assert.equal(cardTitle({ ...base, delta_winrate: 0.2 }), "Do not deny Azir in Game 1");
+  assert.equal(cardTitle({ ...base, delta_winrate: 0 }), "No clear deny signal on Azir");
+  assert.equal(cardTitle({ type: "game_number", title: "Game 2 vs Game 1" }), "Game 2 vs Game 1");
 });
 
 // --- Per-game side selector -------------------------------------------------

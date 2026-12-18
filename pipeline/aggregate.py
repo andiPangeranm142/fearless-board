@@ -1243,7 +1243,13 @@ def build_how_to_win(rows, team_names) -> dict:
                 "opponent_team_id": tid, "game": gn,
                 "type": "deny",
                 "champion": champ,
-                "title": f"Deny {champ} in Game 1",
+                # The recommendation follows the sign of the shift:
+                # denying only helps when the opponent win rate is
+                # lower with the champion locked than left open.
+                "title": (f"Deny {champ} in Game 1" if rate_den < rate_av
+                          else f"Do not deny {champ} in Game 1"
+                          if rate_den > rate_av
+                          else f"No clear deny signal on {champ}"),
                 "body": f"{team_names.get(tid, tid)} picked {champ} in "
                         f"{g1_picks[tid][champ]} Game 1s. When {champ} "
                         f"was already picked in Game 1 (locked for the "

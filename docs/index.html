@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FEARLESS BOARD - C9 LoL Draft Command Center</title>
-<meta name="description" content="A Fearless Draft-ready League of Legends draft console. Simulate full pick/ban phases across a best-of series, read opponent draft DNA from 1,741 pro games, and see the live win-rate impact of every pick.">
+<meta name="description" content="A Fearless Draft-ready League of Legends draft console. Simulate full pick/ban phases across a best-of series, read opponent draft DNA from 1,741 pro games, get five legal next actions with evidence, and see tracked comfort pool pressure across the series.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a1428'/%3E%3Ctext x='32' y='46' font-family='Arial Narrow, sans-serif' font-size='40' font-weight='bold' fill='%23c9a227' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/main.css">
 </head>
@@ -117,6 +117,24 @@
         <summary>How this number is calibrated (read before trusting it)</summary>
         <div id="wr-calibration"></div>
       </details>
+    </div>
+
+    <div class="decision" aria-labelledby="decision-heading">
+      <div class="decision-head">
+        <div>
+          <h3 id="decision-heading">Next Action + Pool Pinch</h3>
+          <p id="decision-intro">Five legal actions for the current step, ranked by disclosed evidence. Scores are ranking points, not probabilities.</p>
+        </div>
+        <div class="equity-box" id="equity-box" aria-live="polite"></div>
+      </div>
+      <ol class="action-list" id="action-list"></ol>
+      <p class="decision-note" id="decision-note"></p>
+      <h4 class="subhead" id="pinch-heading">Tracked comfort pool pinch</h4>
+      <div class="ledger-wrap"><table class="ledger pinch-table" id="pinch-table">
+        <thead><tr><th>Player</th><th>Severity</th><th>Tracked comfort left</th><th>Unavailable</th><th>Best target</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="decision-note">Tracked comfort means the strongest comfort rows shipped in the aggregate, not a complete player pool. Severity combines the unavailable share of tracked comfort games with how few tracked champions remain.</p>
     </div>
 
     <h3 class="subhead">Champion pool</h3>

@@ -2,7 +2,8 @@
 
 A Fearless Draft-ready League of Legends draft console. It simulates full
 pick/ban phases across a best-of series, reads opponent draft tendencies
-from 1,741 pro games, and shows the live win-rate impact of every pick.
+from 1,741 pro games, ranks five legal next actions with evidence, and
+shows tracked comfort pool pressure across the series.
 
 Built for the **Cloud9 x JetBrains Hackathon 2026, Category 2 (League of
 Legends)**. This is the second entry by the same author; the first entry
@@ -17,19 +18,28 @@ Legends)**. This is the second entry by the same author; the first entry
 2. **Opponent Draft DNA** - A draft fingerprint per opposing team: most
    frequent picks and bans per game number, side (blue/red), and patch;
    comfort picks per player; first-pick vs counter-pick tendencies.
-3. **Live Draft Winrate Impact** - A symmetric logistic regression model
+3. **Next Action + Pool Pinch** - Five legal pick or ban actions for the
+   current step, each with disclosed ranking points and numerator and
+   denominator evidence. Bans are scored from tracked comfort, target pick
+   history, pool pinch gain, and global presence. Picks add
+   model shift, actor comfort, team history, deny value, role fit, and a
+   save-or-burn note. The pinch table shows, per tracked player, which
+   comfort champions remain, which are unavailable, and the best target.
+   Series equity is a simple estimate from the current score, the partial
+   draft model for this game, and the no-pick model for later games.
+4. **Live Draft Winrate Impact** - A symmetric logistic regression model
    over champion contributions and pre-game team strength, trained on 1,695
    clean games and validated out of sample by time. It shows the predicted
    win-rate shift as picks are added (bans do not enter the model), with
    honest calibration disclosure (accuracy and intervals), not magic numbers.
-4. **How to Win Cards** - Data-driven counter-strategy recommendations with
+5. **How to Win Cards** - Data-driven counter-strategy recommendations with
    sample sizes and confidence intervals, computed within Fearless from
    later-game results when an opponent comfort pick was already locked or
    remained available.
-5. **Macro Context** - Jungle first-clear route archetypes and early-game
+6. **Macro Context** - Jungle first-clear route archetypes and early-game
    objective timings for the opponent, as supporting context for draft
    insight.
-6. **Draft Prep Sheet** - A one-page export: priority ban/pick plan, opponent
+7. **Draft Prep Sheet** - A one-page export: priority ban/pick plan, opponent
    DNA, and macro notes.
 
 ## Demo
@@ -87,7 +97,8 @@ data terms.
 
 - **Junie CLI (AI Coding Agent)** - two independent code reviews of the
   finished build (pipeline + frontend, 8 Dec 2026): 40 findings, 9 High,
-  with safe fixes applied and reproduction tests. Reports in
+  plus a focused decision panel review on 19 Dec 2026 with 8 findings.
+  Safe fixes were applied with reproduction tests. Reports in
   `.junie/reviews/`. Junie reviewed the build; it did not write the
   pipeline, the model, or the app.
 - **JetBrains IDE project structure** - the repo is a structured
@@ -102,12 +113,13 @@ See `AI_SHOWCASE.md` for the full AI-powered workflow story and
 
 ```bash
 python -m pytest tests/
-node --test tests/fearless.test.mjs tests/data.test.mjs tests/smoke.test.mjs tests/browser.test.mjs
+node --test tests/fearless.test.mjs tests/data.test.mjs tests/decision.test.mjs tests/smoke.test.mjs tests/browser.test.mjs
 ```
 
 The Python suite (46 tests) covers streaming integrity, quarantine, the
 draft join, Fearless checks, the model, and the served aggregates. The
-Node suite (43 tests) covers the draft engine, data selectors, and the
+Node suite (49 tests) covers the draft engine, data selectors, decision
+support, and the
 browser flows, including side swaps, undo/redo, and save/load.
 
 ## License

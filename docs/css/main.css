@@ -367,3 +367,33 @@ footer p { margin: 4px 0; }
   section#prep { display: block; margin-top: 0; }
   .prep-sheet { border: 1px solid #000; }
 }
+
+/* Decision room: next actions and tracked comfort pressure. */
+.decision { margin-top: 14px; border: 2px solid var(--blue); background: var(--surface); border-radius: var(--radius); padding: 14px; }
+.decision-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start; }
+.decision-head h3 { font-size: 26px; font-weight: 700; color: var(--blue); }
+.decision-head p { margin: 4px 0 0; max-width: 720px; font-size: 13px; color: var(--ink-2); }
+.equity-box { border: 1px solid var(--gold); background: #fffbe8; border-radius: var(--radius); padding: 9px 12px; min-width: 210px; font-size: 12.5px; }
+.equity-box strong { display: block; font-family: var(--display); font-size: 28px; line-height: 1; color: var(--blue); }
+.action-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.action-list > li { border: 1px solid var(--line-strong); border-left: 5px solid var(--gold); background: var(--paper); border-radius: var(--radius); padding: 10px 12px; }
+.action-top { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.action-rank { font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--gold-deep); }
+.action-name { font-family: var(--display); font-size: 25px; font-weight: 700; color: var(--blue); }
+.action-score { margin-left: auto; font-weight: 700; }
+.action-reasons { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+.action-reasons li { margin: 2px 0; }
+.action-components { margin-top: 7px; font-size: 12px; color: var(--ink-2); }
+.action-apply { margin-top: 9px; }
+.decision-note { font-size: 12.5px; color: var(--ink-2); }
+.pinch-table td { vertical-align: top; }
+.severity { display: inline-block; padding: 2px 7px; border-radius: 2px; font-weight: 700; text-transform: capitalize; }
+.severity.low { background: #dcfce7; color: var(--ok); }
+.severity.moderate { background: #fef3c7; color: var(--warn); }
+.severity.high, .severity.severe { background: var(--red-soft); color: var(--red); }
+@media (max-width: 560px) {
+  .decision { padding: 11px; }
+  .equity-box { width: 100%; }
+  .action-score { margin-left: 0; }
+  .pinch-table { min-width: 640px; }
+}

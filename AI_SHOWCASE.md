@@ -5,7 +5,8 @@
 > Junie was available for this build but was not used to build the data
 > pipeline. The pipeline was built by the Muse agent (forza) directly from
 > DATA_SPEC, with the human reviewing each decision. Junie WAS used on
-> 8 December 2026 for two independent code reviews of the finished build:
+> 8 December 2026 for two independent code reviews of the finished build,
+> and on 19 December 2026 for a focused review of the decision panel:
 > the pipeline review found 20 findings (3 High, 12 Medium, 5 Low) and the
 > frontend review found 20 findings (6 High, 11 Medium, 3 Low). The safe
 > fixes are listed below; the rest are recorded as follow-ups in the review
@@ -25,6 +26,16 @@ FEARLESS BOARD was built with an AI-first workflow:
   was not used in this build, so there are no Air artefacts. Junie itself
   was not run for the pipeline work in this build; the record here says so
   instead of claiming otherwise.
+- **JetBrains Junie (decision panel reviewer, 19 Dec 2026):** Junie CLI
+  reviewed the Next Action and Pool Pinch implementation, reproduced eight
+  findings with probes, and wrote `.junie/reviews/decision-2026-12-19.md`.
+  The material fixes were applied before delivery: shipped deny cards now
+  normalize champion names to IDs and are used only for a Game 1 pick that
+  locks tracked comfort, never for a ban; series equity carries an explicit
+  unvalidated-series caveat; applying a recommendation restores keyboard
+  focus; the pinch table and prep sheet name the team perspective; completed
+  draft messages match the recorded state; and the completed-draft test now
+  plays all 20 steps.
 - **JetBrains Junie (code reviewer, 8 Dec 2026):** after the build was
   complete, Junie CLI reviewed the pipeline (`pipeline/*.py`,
   `VALIDATION.md`, `METHODOLOGY.md`) and the frontend (`docs/js/*.js`,
@@ -138,15 +149,16 @@ Frontend review (20 findings: 6 High, 11 Medium, 3 Low):
   pool on 390px screens.
 
 Every fix above shipped with a reproduction test first (46 Python tests
-and 43 JavaScript tests, all passing).
+and 49 JavaScript tests, all passing).
 
 ## Evidence
 
-- `pipeline/` and `tests/` (46 Python tests and 43 JavaScript tests, all
+- `pipeline/` and `tests/` (46 Python tests and 49 JavaScript tests, all
   passing) plus `VALIDATION.md` with the real run numbers.
-- `.junie/reviews/pipeline-2026-12-08.md` (20 findings) and
-  `.junie/reviews/frontend-2026-12-08.md` (20 findings): the two Junie
-  review reports with severity, file and line for every finding.
+- `.junie/reviews/pipeline-2026-12-08.md` (20 findings),
+  `.junie/reviews/frontend-2026-12-08.md` (20 findings), and
+  `.junie/reviews/decision-2026-12-19.md` (8 findings): Junie review
+  reports with severity, file and line for every finding.
 - `METHODOLOGY.md` - data, aggregates, model, Fearless rules, validation,
   and caveats, with numbers matching the actual run.
 - `.junie/` - guidelines and MCP config used by Junie CLI.

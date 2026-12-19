@@ -1,6 +1,7 @@
 // FEARLESS BOARD - browser app. Loads docs/data/*.json, renders the draft
 // board, DNA, How to Win cards, macro context and the prep sheet.
 import * as F from "./fearless.js";
+import { nextActions } from "./decision.js";
 import {
   loadData, teamName, teamTag, champName, champRole,
   dnaFor, ratesFor, cardsFor, archetypesFor, objectivesFor,
@@ -34,6 +35,7 @@ function pushUndo() {
 function renderAll() {
   renderBoard();
   renderWinRate();
+  renderDecision();
   renderPool();
   renderDna();
   renderHowToWin();
@@ -176,6 +178,85 @@ function renderWinRate() {
     + (v.served ? `Replaying the exact served formula (full-season team strengths) on the same test games gives accuracy ${F.fmtPct(v.served.accuracy)}, mean probability shift ${(v.served.mean_abs_prob_shift_vs_trained * 100).toFixed(1)} points, ${v.served.rows_shifted_over_5pts}/${v.served.n_test} rows shifted by more than 5 points. ` : "")
     + `Accuracy and calibration were measured on completed drafts; partial-draft estimates carry no validated interval. The dataset is 100% Fearless Draft, so there is no standard-draft baseline to compare against.</p>`
     + (rows ? `<table><thead><tr><th>Decile</th><th class="num">Predicted</th><th class="num">Observed</th><th class="num">n</th></tr></thead><tbody>${rows}</tbody></table>` : "");
+}
+
+
+// --- Next Action + Pool Pinch ----------------------------------------------
+function componentText(components) {
+  const labels = {
+    comfortPressure: "comfort pressure", pickFrequency: "target pick rate",
+    pinch: "pinch gain", presence: "global presence", denyEvidence: "deny evidence",
+    model: "pick model", comfort: "actor comfort", teamHistory: "team history",
+    deny: "deny value", role: "role fit", global: "global record",
+  };
+  return Object.entries(components)
+    .map(([key, value]) => `${labels[key] || key} ${value >= 0 ? "+" : ""}${value.toFixed(1)}`)
+    .join(" · ");
+}
+
+function renderDecision() {
+  const active = document.activeElement;
+  const focusWasInActions = Boolean(active && active.closest && active.closest("#action-list"));
+  const result = nextActions(data, series, { limit: 5 });
+  const sides = F.gameSides(series);
+  const focusEquity = result.equity;
+  if (!result.step) {
+    const game = F.currentGameState(series);
+    $("decision-intro").textContent = series.seriesWinner
+      ? "Series decided. No legal next action remains."
+      : game.winner
+        ? `Game ${game.number} complete and winner recorded. Lock the picks to open the next game.`
+        : "Draft complete. Record the winner, then lock the picks to open the next game.";
+    $("action-list").innerHTML = `<li>No next action is available in this state.</li>`;
+  } else {
+    const actor = teamName(data, result.actorTeam);
+    const target = teamName(data, result.targetTeam);
+    $("decision-intro").textContent = `Game ${result.gameNumber}, step ${result.step.index + 1} of 20: ${actor} ${result.step.type}. `
+      + (result.step.type === "ban"
+        ? `Bans are ranked by ${target} tracked comfort, pick history, pool pinch, and global presence. Bans do not enter the pick win-rate model, and a ban does not lock a champion for later games.`
+        : `Picks are ranked by pick model shift, tracked comfort, team history, deny value, role fit, and global record.`);
+    $("action-list").innerHTML = result.actions.map((action, i) => {
+      const save = action.saveOrBurn
+        ? `<div class="action-components"><strong>Save or burn:</strong> ${esc(action.saveOrBurn.verdict)}. `
+          + `Tracked comfort ${action.saveOrBurn.trackedGames} games; reserve value ${action.saveOrBurn.reserveValue.toFixed(1)} points; `
+          + `chance the series reaches a later game ${action.saveOrBurn.reachLater === null ? "n/a" : F.fmtPct(action.saveOrBurn.reachLater)}. `
+          + `Picking now locks this champion for both teams after the game.</div>`
+        : "";
+      return `<li>
+        <div class="action-top">
+          <span class="action-rank">#${i + 1}</span>
+          <span class="action-name">${esc(action.name)}</span>
+          <span>${esc(action.role)} · ${esc(action.type)}</span>
+          <span class="action-score num">${action.score.toFixed(1)} pts</span>
+        </div>
+        <ul class="action-reasons">${action.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+        <div class="action-components">Score parts: ${esc(componentText(action.components))}.</div>
+        ${save}
+        <button class="btn small gold action-apply" type="button" data-action-champ="${esc(action.champion)}" aria-label="Apply recommended ${esc(action.type)} ${esc(action.name)}">Apply ${esc(action.type)}</button>
+      </li>`;
+    }).join("") || `<li>No legal action is available.</li>`;
+  }
+  if (focusEquity) {
+    const actorName = result.step ? teamTag(data, result.actorTeam) : teamTag(data, sides.blue);
+    $("equity-box").innerHTML = `<span>Series equity estimate for ${esc(actorName)}</span>`
+      + `<strong class="num">${F.fmtPct(focusEquity.probability)}</strong>`
+      + `<span>Current game ${F.fmtPct(focusEquity.currentGame)} · later games ${F.fmtPct(focusEquity.futureGame)} each. Later games use the no-pick model with current sides. Series-level accuracy and interval are not validated; completed-draft accuracy does not validate this series estimate.</span>`;
+  } else {
+    $("equity-box").textContent = "Series equity unavailable for this state.";
+  }
+  $("decision-note").textContent = "Ranking points combine disclosed evidence and are not a win probability. "
+    + "Comfort wins are rounded from the shipped win rate and game count. Flex roles, lane matchups, patch form, and player availability are not measured.";
+  const pinch = result.pinch || [];
+  $("pinch-heading").textContent = `Tracked comfort pool pinch: ${teamName(data, result.targetTeam)}`;
+  $("pinch-table").querySelector("tbody").innerHTML = pinch.map((player) => {
+    const left = player.remaining.map((r) => `${esc(r.name)} (${r.wins}/${r.n})`).join(", ") || "none";
+    const gone = player.unavailable.map((r) => `${esc(r.name)} (${r.wins}/${r.n}, ${esc(r.status)})`).join(", ") || "none";
+    return `<tr><td><strong>${esc(player.player)}</strong><br>${esc(player.role)}</td>`
+      + `<td><span class="severity ${esc(player.severity)}">${esc(player.severity)} ${player.severityScore.toFixed(1)}</span><br>`
+      + `<span class="num">${player.unavailableGames}/${player.trackedGames}</span> tracked comfort games unavailable</td>`
+      + `<td>${left}</td><td>${gone}</td>`
+      + `<td>${player.bestTarget ? `${esc(player.bestTarget.name)} (${player.bestTarget.wins}/${player.bestTarget.n})` : "none"}</td></tr>`;
+  }).join("") || `<tr><td colspan="5">No tracked comfort rows for this opponent.</td></tr>`;
 }
 
 // --- Pool -------------------------------------------------------------------
@@ -425,12 +506,17 @@ function renderPrepSheet() {
   const cardTitles = cards.map((c) => gameCards.length ? esc(F.cardTitle(c)) : `${esc(F.cardTitle(c))} (Game ${c.game})`);
   const obj = objectivesFor(data, opp, game);
   const locked = series.locked;
+  const decision = nextActions(data, series, { limit: 5 });
+  const topAction = decision.actions[0];
+  const topPinch = decision.pinch?.[0];
   $("prep-sheet").innerHTML =
     `<h3>${esc(teamTag(data, sides.blue))} vs ${esc(teamTag(data, sides.red))} - ${series.format} prep sheet</h3>`
     + `<p>Game ${game} of ${F.MAX_GAMES[series.format]}. Series score: Blue ${F.teamScore(series, sides.blue)} - ${F.teamScore(series, sides.red)} Red.</p>`
     + `<div class="prep-line"><b>Priority bans:</b> ${topBans.map((r) => `${esc(champName(data, r.champion))} (${r.n} games)`).join(", ") || "n/a"}</div>`
     + `<div class="prep-line"><b>Priority picks to take or deny:</b> ${topPicks.map((r) => `${esc(champName(data, r.champion))} (${r.n} games, ${F.fmtPct(r.n ? r.wins / r.n : 0)} win rate)`).join(", ") || "n/a"}</div>`
     + `<div class="prep-line"><b>How to win:</b> ${cardTitles.join("; ") || "n/a"}</div>`
+    + `<div class="prep-line"><b>Next action:</b> ${topAction ? `${esc(teamName(data, decision.actorTeam))} on ${esc(decision.step.team)} side: ${esc(topAction.type)} ${esc(topAction.name)} (${topAction.score.toFixed(1)} ranking points). ${esc(topAction.reasons[0] || "")}` : "none in this state"}</div>`
+    + `<div class="prep-line"><b>Pool pinch (${esc(teamName(data, decision.targetTeam))}):</b> ${topPinch ? `${esc(topPinch.player)} is ${esc(topPinch.severity)} at ${topPinch.severityScore.toFixed(1)} points, with ${topPinch.unavailableGames} of ${topPinch.trackedGames} tracked comfort games unavailable. Best tracked target: ${topPinch.bestTarget ? esc(topPinch.bestTarget.name) : "none"}.` : "no tracked comfort rows"}</div>`
     + `<div class="prep-line"><b>Macro note:</b> ${obj && obj.first_drake_median_s !== null && obj.first_drake_median_s !== undefined ? `${teamName(data, opp)} takes its first drake at a median of ${F.fmtTime(obj.first_drake_median_s)} (n=${obj.games}) and secures ${obj.drake_secure_rate === null || obj.drake_secure_rate === undefined ? "n/a" : F.fmtPct(obj.drake_secure_rate)} of first drakes.` : "No objective data."}</div>`
     + `<div class="prep-line"><b>Fearless pool locked (${locked.length}):</b> ${locked.map((c) => esc(champName(data, c))).join(", ") || "none yet"}</div>`
     + `<div class="prep-line"><b>Data:</b> GRID LoL, 1,741 games, patches 15.1-16.17. 44 games from 18 invalid series are quarantined and excluded.${data.fixture ? " This sheet uses fixture aggregates (sample data)." : ""}</div>`;
@@ -518,6 +604,11 @@ async function init() {
   $("dna-game-select").addEventListener("change", renderDna);
   $("dna-side-select").addEventListener("change", renderDna);
   $("pool").addEventListener("click", onPoolClick);
+  $("action-list").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-action-champ]");
+    if (!btn) return;
+    onPoolClick({ target: { closest: () => ({ disabled: false, getAttribute: () => btn.getAttribute("data-action-champ") }) } });
+  });
   $("pool-search").addEventListener("input", (e) => { poolQuery = e.target.value; renderPool(); });
   $("role-filter").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-role]");

@@ -173,6 +173,42 @@ total grew from 1.30 MB, and the 8 MB budget still has ample headroom.
   related to the blue-side win probability in past pro games. It does
   not predict any single game.
 
+## Next Action, Pool Pinch, and series equity
+
+The decision panel ranks only champions that pass the same legality check as
+the pool: not used in this game and not locked by Fearless. Scores are
+ranking points with every component shown in the interface. They are not
+probabilities and they were not fitted to held-out draft outcomes.
+
+For a ban, the components are tracked comfort pressure, target pick
+frequency with wins and games, tracked pool pinch gain, global pick and ban
+presence. Bans do not enter the pick win-rate model, and a ban does not
+lock a champion for later games. Negative deny evidence is used only for
+a Game 1 pick that takes tracked target comfort away, because the card
+measures later games after that champion was picked and locked in Game 1.
+It is an association, not a causal effect. For a pick, the components are the pick
+model shift for the acting team, tracked actor comfort, acting team pick
+history, deny value against tracked target comfort, open role fit, and a
+shrunk global champion record. Partial draft model shifts carry no validated
+accuracy claim. Comfort wins are rounded from the shipped win rate and game
+count, so the interface shows wins over games rather than a bare rate.
+
+Tracked comfort means the strongest comfort rows shipped in
+`draft_dna.json`, not a complete player pool. Pool pinch severity combines
+the unavailable share of tracked comfort games, weighted at 70 points, with
+a remaining-count term of 30, 18, or 6 points when one, two, or more tracked
+champions remain. Unavailable means Fearless locked, already used in this
+game, or banned in this game. The best target is the remaining tracked
+champion with the most comfort games for that player.
+
+Series equity starts from the recorded score. The current game uses the
+partial draft model estimate. Later games use the no-pick model estimate
+with the current sides, because future sides and drafts are unknown. The
+save-or-burn note compares tracked comfort share with the estimated chance
+that the series reaches a later game. It is decision support, not a causal
+estimate of saving a champion. Flex roles, lane matchups, patch form, and
+player availability are not measured.
+
 ## How to Win cards
 
 - Each card compares the opponent's later-game win rate in two
@@ -348,7 +384,7 @@ blue), so the demo video scenario stays valid.
   Fearless check, model, aggregates, jungler resolution, clean-only
   metadata, complete-ban denominators, served validation) and
   `node --test tests/fearless.test.mjs tests/data.test.mjs
-  tests/smoke.test.mjs tests/browser.test.mjs` (43 tests: engine,
+  tests/decision.test.mjs tests/smoke.test.mjs tests/browser.test.mjs` (49 tests: engine, decision support,
   data selectors, page skeleton, jsdom browser flows including
   side-selector swap/undo/redo, per-game side independence and winner
   credit, save/load with swap, keyboard-only drafting, focus

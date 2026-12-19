@@ -182,7 +182,7 @@ function renderWinRate() {
 
 
 // --- Next Action + Pool Pinch ----------------------------------------------
-function componentText(components) {
+function componentText(components, type) {
   const labels = {
     comfortPressure: "comfort pressure", pickFrequency: "target pick rate",
     pinch: "pinch gain", presence: "global presence", denyEvidence: "deny evidence",
@@ -190,6 +190,7 @@ function componentText(components) {
     deny: "deny value", role: "role fit", global: "global record",
   };
   return Object.entries(components)
+    .filter(([key]) => !(type === "ban" && key === "denyEvidence"))
     .map(([key, value]) => `${labels[key] || key} ${value >= 0 ? "+" : ""}${value.toFixed(1)}`)
     .join(" · ");
 }
@@ -230,7 +231,7 @@ function renderDecision() {
           <span class="action-score num">${action.score.toFixed(1)} pts</span>
         </div>
         <ul class="action-reasons">${action.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
-        <div class="action-components">Score parts: ${esc(componentText(action.components))}.</div>
+        <div class="action-components">Score parts: ${esc(componentText(action.components, action.type))}.</div>
         ${save}
         <button class="btn small gold action-apply" type="button" data-action-champ="${esc(action.champion)}" aria-label="Apply recommended ${esc(action.type)} ${esc(action.name)}">Apply ${esc(action.type)}</button>
       </li>`;
@@ -238,9 +239,9 @@ function renderDecision() {
   }
   if (focusEquity) {
     const actorName = result.step ? teamTag(data, result.actorTeam) : teamTag(data, sides.blue);
-    $("equity-box").innerHTML = `<span>Series equity estimate for ${esc(actorName)}</span>`
+    $("equity-box").innerHTML = `<span>Series equity estimate for ${esc(actorName)} </span>`
       + `<strong class="num">${F.fmtPct(focusEquity.probability)}</strong>`
-      + `<span>Current game ${F.fmtPct(focusEquity.currentGame)} · later games ${F.fmtPct(focusEquity.futureGame)} each. Later games use the no-pick model with current sides. Series-level accuracy and interval are not validated; completed-draft accuracy does not validate this series estimate.</span>`;
+      + `<span> Current game ${F.fmtPct(focusEquity.currentGame)} · later games ${F.fmtPct(focusEquity.futureGame)} each. Later games use the no-pick model with current sides. Series-level accuracy and interval are not validated; completed-draft accuracy does not validate this series estimate.</span>`;
   } else {
     $("equity-box").textContent = "Series equity unavailable for this state.";
   }
@@ -257,6 +258,11 @@ function renderDecision() {
       + `<td>${left}</td><td>${gone}</td>`
       + `<td>${player.bestTarget ? `${esc(player.bestTarget.name)} (${player.bestTarget.wins}/${player.bestTarget.n})` : "none"}</td></tr>`;
   }).join("") || `<tr><td colspan="5">No tracked comfort rows for this opponent.</td></tr>`;
+  if (focusWasInActions) {
+    const next = $("action-list").querySelector("button[data-action-champ]")
+      || [$("btn-blue-won"), $("btn-next-game"), $("btn-reset")].find((b) => b && !b.disabled);
+    if (next) next.focus();
+  }
 }
 
 // --- Pool -------------------------------------------------------------------

@@ -1,32 +1,38 @@
-# Video - Demo Video Notes and Script
+# Video: demo video notes and script
 
 This folder holds notes and the script for the FEARLESS BOARD demo video.
-No large media files are committed here; the rendered video is hosted
-elsewhere (e.g. unlisted YouTube) and linked from the submission.
+No large media files are committed here. The rendered video is hosted
+elsewhere and linked from the submission.
 
 ## Format
 
-- Length target: 60-90 seconds.
-- Language: English text and narration (voice clone of the author).
-- Style: product-launch quality - cinematic opening, creative transitions,
-  motion graphics, kinetic typography, sound design, storytelling.
+- Length: 136.17 seconds, under the 3 minute limit.
+- Size: 1280x720, 25 fps, H.264 video with AAC audio at 48 kHz.
+- Language: English text and narration in a clone of the author voice.
+- Captions are burned into the picture. An SRT file with the same text
+  and timing is kept with the rendered media.
 - The video shows the real product running, not static mockups.
 
-## Script outline (draft)
+## Scenes
 
-1. **Hook (0-5s):** "Fearless Draft changes everything. One pick locks the
-   champion for the whole series."
-2. **Problem (5-15s):** Coaches juggle spreadsheets while the pool shrinks
-   game by game.
-3. **Simulator (15-40s):** Live BO5 walkthrough - "C9 vs TL, Game 3. The
-   pool has already shrunk. Here is the best pick." Show the board, the
-   shrinking pool, and the win-rate panel updating live.
-4. **Opponent DNA (40-55s):** "They ban this 70% of the time in Game 1.
-   Their Game 2 win rate drops about 15%." Show the How to Win card.
-5. **Prep Sheet (55-70s):** One-page export: plan, DNA, macro notes.
-6. **Close (70-90s):** "FEARLESS BOARD. Draft like the pool remembers."
-   Call to action: try the live demo.
+1. Draft board: Cloud9 Kia against Team Liquid Alienware, Game 1 of a
+   best of five, with the data line in the masthead.
+2. Next Action: five legal bans ranked with reasons and score parts.
+   Rakan leads at 72.9 ranking points.
+3. Apply the ban. The board moves to the next legal step and the pinch
+   table names the target team.
+4. Pool Pinch: tracked comfort left, unavailable champions, severity,
+   and best target per tracked player.
+5. Pick step: five legal picks with model shift, tracked comfort, team
+   history, deny value, role fit, and save-or-burn cost. Renekton leads
+   at 66.9 ranking points.
+6. Opponent DNA, How to Win cards, and macro context.
+7. One page prep sheet, then back to the draft board.
 
-## Shot list
+## Honesty notes shown on screen
 
-- (To be filled during production: exact shots, timings, and assets.)
+- Bans do not enter the pick win-rate model and do not lock a champion.
+- Tracked comfort is not a complete player pool.
+- Series equity is an estimate. Series-level accuracy and interval are
+  not validated, and completed-draft accuracy does not validate it.
+- Ranking points are not a win probability.

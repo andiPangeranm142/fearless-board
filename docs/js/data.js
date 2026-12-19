@@ -186,11 +186,24 @@ export function ratesFor(data, champId) {
   return { pickN, banN, games };
 }
 
-// How-to-win cards for one opponent and game number.
+// How-to-win cards for one opponent and game number. The all-game list
+// (game = null, used as the Game 1 fallback) keeps only the first deny
+// card per champion: the same champion can carry opposite Game 1
+// recommendations from different later games, and showing both reads as
+// a contradiction. Cards arrive sorted by shift size, so the first card
+// per champion is the strongest signal.
 export function cardsFor(data, teamId, game = null) {
-  return data.howToWinCards.filter(
+  const cards = data.howToWinCards.filter(
     (c) => String(c.opponent_team_id) === String(teamId) && (game === null || c.game === game),
   );
+  if (game !== null) return cards;
+  const seen = new Set();
+  return cards.filter((c) => {
+    if (c.type !== "deny" || !c.champion) return true;
+    if (seen.has(c.champion)) return false;
+    seen.add(c.champion);
+    return true;
+  });
 }
 
 // Jungle archetypes for one team.

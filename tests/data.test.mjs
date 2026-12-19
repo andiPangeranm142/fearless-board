@@ -2,7 +2,7 @@
 // Run: node --test tests/data.test.mjs  (from the repo root)
 import test from "node:test";
 import assert from "node:assert/strict";
-import { dnaFor } from "../docs/js/data.js";
+import { dnaFor, cardsFor } from "../docs/js/data.js";
 
 // Team Liquid shape: 111 games overall, but Game 1 on blue is 28 games.
 function fixtureData() {
@@ -76,4 +76,16 @@ test("dnaFor derives the filtered denominator from pick rows", () => {
   assert.equal(d.picks.length, 1);
   assert.equal(d.picks[0].champion, "rumble");
   assert.equal(d.picks[0].n, 140);
+
+  // cardsFor all-game fallback keeps one deny card per champion: the
+  // opposite Azir card from Game 3 is dropped, the stronger Game 2
+  // signal stays; per-game lists are untouched.
+  const cardData = { howToWinCards: [
+    { opponent_team_id: "1", game: 2, type: "deny", champion: "Azir", delta_winrate: -0.18 },
+    { opponent_team_id: "1", game: 3, type: "deny", champion: "Azir", delta_winrate: 0.16 },
+    { opponent_team_id: "1", game: 3, type: "deny", champion: "Xin Zhao", delta_winrate: -0.15 },
+    { opponent_team_id: "2", game: 2, type: "deny", champion: "Azir", delta_winrate: -0.2 },
+  ] };
+  assert.deepEqual(cardsFor(cardData, "1", null).map((c) => c.champion), ["Azir", "Xin Zhao"]);
+  assert.deepEqual(cardsFor(cardData, "1", 3).map((c) => c.champion), ["Azir", "Xin Zhao"]);
 });

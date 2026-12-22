@@ -245,8 +245,7 @@ function renderDecision() {
   } else {
     $("equity-box").textContent = "Series equity unavailable for this state.";
   }
-  $("decision-note").textContent = "Ranking points combine disclosed evidence and are not a win probability. "
-    + "Comfort wins are rounded from the shipped win rate and game count. Flex roles, lane matchups, patch form, and player availability are not measured.";
+  $("decision-note").textContent = "Scores are ranking points, not probabilities. Flex roles, lane matchups, patch form, and player availability are not measured.";
   const pinch = result.pinch || [];
   $("pinch-heading").textContent = `Tracked comfort pool pinch: ${teamName(data, result.targetTeam)}`;
   $("pinch-table").querySelector("tbody").innerHTML = pinch.map((player) => {
@@ -322,8 +321,7 @@ function renderPool() {
   $("pool").innerHTML = html || `<li style="padding:12px">No champions match this filter.</li>`;
   const avail = data.champions.length - series.locked.length;
   $("pool-count").textContent = `Showing ${shown} of ${data.champions.length} champions. `
-    + `${avail} available in the series pool; ${series.locked.length} locked by Fearless from earlier games. `
-    + `Pool lists only the ${data.champions.length} champions observed in pro play in this dataset, not the full League of Legends roster.`;
+    + `${avail} available in the series pool; ${series.locked.length} locked by Fearless from earlier games.`;
   $("pool-step").textContent = poolStepText();
   if (shown === 0) {
     announce("No champions match this filter.");
@@ -582,7 +580,7 @@ async function init() {
   $("meta-summary").textContent = `GRID LoL: ${m.games_total?.toLocaleString() ?? "1,741"} games / ${m.series_total ?? 745} series, patches 15.1-16.17, 15 Jan 2025 - 13 Oct 2026. ${m.quarantine?.games ?? 44} games quarantined.`;
   $("meta-note").textContent = data.fixture
     ? "Fixture aggregates in use (small sample). Full pipeline aggregates replace them without a code change."
-    : "Full pipeline aggregates loaded.";
+    : "";
   $("fixture-flag").classList.toggle("hidden", !data.fixture);
 
   // Opponent select (every team except C9).

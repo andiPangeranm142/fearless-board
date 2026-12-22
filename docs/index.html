@@ -65,7 +65,7 @@
     <div class="section-head">
       <span class="rule-no">01</span>
       <h2 id="board-heading">Draft Board</h2>
-      <p>Fearless Draft simulator. Picks lock for both teams once a game ends; bans reset every game. Click a champion in the pool to play the current step. Sides are set per game: use Swap sides to put either team on blue for the current game.</p>
+      <p>Click a champion in the pool to play the current step. Picks lock for both teams after each game; bans reset.</p>
     </div>
 
     <div class="board" id="board" aria-describedby="board-summary">
@@ -114,7 +114,7 @@
       </div>
       <p class="winrate-note" id="wr-note">No picks yet. The model starts from the blue-side baseline.</p>
       <details class="winrate-note">
-        <summary>How this number is calibrated (read before trusting it)</summary>
+        <summary>Calibration</summary>
         <div id="wr-calibration"></div>
       </details>
     </div>
@@ -123,7 +123,7 @@
       <div class="decision-head">
         <div>
           <h3 id="decision-heading">Next Action + Pool Pinch</h3>
-          <p id="decision-intro">Five legal actions for the current step, ranked by disclosed evidence. Scores are ranking points, not probabilities.</p>
+          <p id="decision-intro">Five legal actions for the current step.</p>
         </div>
         <div class="equity-box" id="equity-box" aria-live="polite"></div>
       </div>
@@ -135,7 +135,7 @@
         <thead><tr><th scope="col">Player</th><th scope="col">Severity</th><th scope="col">Tracked comfort left</th><th scope="col">Unavailable</th><th scope="col">Best target</th></tr></thead>
         <tbody></tbody>
       </table></div>
-      <p class="decision-note">Tracked comfort means the strongest comfort rows shipped in the aggregate, not a complete player pool. Severity combines the unavailable share of tracked comfort games with how few tracked champions remain.</p>
+      <p class="decision-note">Tracked comfort is the strongest shipped rows, not a complete player pool.</p>
     </div>
 
     <h3 class="subhead">Champion pool</h3>
@@ -156,7 +156,7 @@
     </div>
     <ul class="pool" id="pool"></ul>
     <p class="pool-count num" id="pool-count" aria-live="polite"></p>
-    <p class="pool-note" id="pool-note">The pool lists only the 156 champions observed in pro play in this dataset, not the full League of Legends roster. Champions never picked or banned in these games cannot be drafted here.</p>
+    <p class="pool-note" id="pool-note">Only the 156 champions observed in pro play in this dataset, not the full League of Legends roster, can be drafted here.</p>
 
     <h3 class="subhead">Saved scenarios</h3>
     <ul class="scenario-list" id="scenario-list"></ul>
@@ -167,7 +167,7 @@
     <div class="section-head">
       <span class="rule-no">02</span>
       <h2 id="dna-heading">Opponent Draft DNA</h2>
-      <p id="dna-intro">Pick and ban tendencies for the selected opponent, split by game number, side and patch where the data supports it.</p>
+      <p id="dna-intro"></p>
       <span class="src" id="dna-src"></span>
     </div>
     <p class="tendency" id="dna-tendency"></p>
@@ -199,7 +199,7 @@
     <div class="section-head">
       <span class="rule-no">03</span>
       <h2 id="htw-heading">How to Win</h2>
-      <p>Data-driven counter-strategy cards for the selected opponent. Every card shows its sample size and interval; within-Fearless comparisons only, there is no standard-draft baseline in this dataset.</p>
+      <p>Every card shows its sample size and interval. Within-Fearless comparisons only; no standard-draft baseline.</p>
     </div>
     <ul class="htw-list" id="htw-list"></ul>
   </section>
@@ -209,7 +209,7 @@
     <div class="section-head">
       <span class="rule-no">04</span>
       <h2 id="macro-heading">Macro Context</h2>
-      <p>Jungle first-clear archetypes and early-game objective setups for the selected opponent. Positions are coarse waypoints from event-driven samples, not second-by-second replays.</p>
+      <p>Positions are coarse waypoints from event-driven samples, not second-by-second replays.</p>
     </div>
     <div class="macro-grid">
       <div class="map-box">
@@ -233,7 +233,7 @@
     <div class="section-head">
       <span class="rule-no">05</span>
       <h2 id="prep-heading">Draft Prep Sheet</h2>
-      <p>One page: priority ban and pick plan, opponent DNA, macro notes. Print it or save it as PDF.</p>
+      <p>Priority ban and pick plan, opponent DNA, macro notes.</p>
     </div>
     <div class="prep-sheet" id="prep-sheet"></div>
     <div class="board-actions no-print">
@@ -244,10 +244,9 @@
 
 <footer>
   <div class="foot-inner">
-    <p><strong>FEARLESS BOARD.</strong> Cloud9 x JetBrains Hackathon 2026, Category 2 (League of Legends). Second entry by the same author; the first entry (SIGHTLINE, Category 1 VALORANT) is a separate project.</p>
-    <p id="foot-method">Method: logistic regression over shared champion weights plus historical team strength (no patch feature), trained on 1,695 clean games and validated out-of-sample by time (train up to patch 15.17, test on 16.x). 44 games from 18 invalid series are quarantined and excluded. The dataset is 100% Fearless Draft (555/555 multi-game series, zero pick overlap), so all comparisons are within Fearless; there is no standard-draft baseline.</p>
-    <p>Data: GRID LoL, 745 series / 1,741 games, 15 Jan 2025 - 13 Oct 2026, patches 15.1 - 16.17. Champion roles are a curated manual mapping; the raw data carries no role field. Gold has no discrete event in the feed; position samples are event-driven (about 1 per 4 seconds in the first 10 minutes), so jungle routes are coarse archetypes.</p>
-    <p>All interface text is in English. No external requests are made by this page: fonts are self-hosted, data is local JSON.</p>
+    <p><strong>FEARLESS BOARD.</strong> Cloud9 x JetBrains Hackathon 2026, Category 2 (League of Legends).</p>
+    <p id="foot-method">Trained on 1,695 clean games, validated out-of-sample by time (train up to patch 15.17, test on 16.x). 44 games from 18 invalid series are quarantined and excluded. The dataset is 100% Fearless Draft (555/555 multi-game series, zero pick overlap).</p>
+    <p>Champion roles are a curated manual mapping; the raw data carries no role field. Gold has no discrete event in the feed; position samples are event-driven (about 1 per 4 seconds in the first 10 minutes), so jungle routes are coarse archetypes.</p>
   </div>
 </footer>
 

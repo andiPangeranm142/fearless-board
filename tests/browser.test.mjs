@@ -127,8 +127,8 @@ test("pool shows the current step, the observed-only pool note, and lock reasons
   assert.ok(doc.getElementById("pool-step").textContent.includes("Step 2 of 20"),
     `pool step advances, got: ${doc.getElementById("pool-step").textContent}`);
   // Observed-only pool disclosure (Junie frontend #11).
-  assert.ok(doc.getElementById("pool-count").textContent.includes("observed in pro play"),
-    `pool count discloses the observed-only pool, got: ${doc.getElementById("pool-count").textContent}`);
+  assert.ok(doc.getElementById("pool-note").textContent.includes("observed in pro play"),
+    `pool note discloses the observed-only pool, got: ${doc.getElementById("pool-note").textContent}`);
   assert.ok(doc.getElementById("pool-note").textContent.includes("not the full League of Legends roster"));
   // Accessible name carries the lock reason (Junie frontend #14):
   // play the rest of Game 1 (one ban already played above), then check

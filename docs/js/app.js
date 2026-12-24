@@ -1,7 +1,9 @@
 // FEARLESS BOARD - browser app. Loads docs/data/*.json, renders the draft
 // board, DNA, How to Win cards, macro context and the prep sheet.
 import * as F from "./fearless.js";
-import { nextActions } from "./decision.js";
+import {
+  nextActions, compositionCheck, teamSplits, seriesPlan,
+} from "./decision.js";
 import {
   loadData, teamName, teamTag, champName, champRole,
   dnaFor, ratesFor, cardsFor, archetypesFor, objectivesFor,
@@ -182,12 +184,27 @@ function renderWinRate() {
 
 
 // --- Next Action + Pool Pinch ----------------------------------------------
+// The reply check makes nextActions the expensive render step, and the
+// prep sheet needs the same result, so both share one computation per
+// series state.
+let decisionCacheKey = null;
+let decisionCache = null;
+function getDecision() {
+  const key = JSON.stringify(series);
+  if (key !== decisionCacheKey) {
+    decisionCache = nextActions(data, series, { limit: 5 });
+    decisionCacheKey = key;
+  }
+  return decisionCache;
+}
+
 function componentText(components, type) {
   const labels = {
     comfortPressure: "comfort pressure", pickFrequency: "target pick rate",
     pinch: "pinch gain", presence: "global presence", denyEvidence: "deny evidence",
     model: "pick model", comfort: "actor comfort", teamHistory: "team history",
     deny: "deny value", role: "role fit", global: "global record",
+    lookahead: "reply lookahead",
   };
   return Object.entries(components)
     .filter(([key]) => !(type === "ban" && key === "denyEvidence"))
@@ -198,7 +215,7 @@ function componentText(components, type) {
 function renderDecision() {
   const active = document.activeElement;
   const focusWasInActions = Boolean(active && active.closest && active.closest("#action-list"));
-  const result = nextActions(data, series, { limit: 5 });
+  const result = getDecision();
   const sides = F.gameSides(series);
   const focusEquity = result.equity;
   if (!result.step) {
@@ -214,14 +231,26 @@ function renderDecision() {
     const target = teamName(data, result.targetTeam);
     $("decision-intro").textContent = `Game ${result.gameNumber}, step ${result.step.index + 1} of 20: ${actor} ${result.step.type}. `
       + (result.step.type === "ban"
-        ? `Bans are ranked by ${target} tracked comfort, pick history, pool pinch, and global presence. Bans do not enter the pick win-rate model, and a ban does not lock a champion for later games.`
-        : `Picks are ranked by pick model shift, tracked comfort, team history, deny value, role fit, and global record.`);
+        ? `Bans are ranked by ${target} tracked comfort, pick history, pool pinch, global presence, and the strongest legal reply. Bans do not enter the pick win-rate model, and a ban does not lock a champion for later games.`
+        : `Picks are ranked by pick model shift, tracked comfort, team history, deny value, role fit, global record, and the strongest legal reply.`);
     $("action-list").innerHTML = result.actions.map((action, i) => {
       const save = action.saveOrBurn
         ? `<div class="action-components"><strong>Save or burn:</strong> ${esc(action.saveOrBurn.verdict)}. `
           + `Tracked comfort ${action.saveOrBurn.trackedGames} games; reserve value ${action.saveOrBurn.reserveValue.toFixed(1)} points; `
           + `chance the series reaches a later game ${action.saveOrBurn.reachLater === null ? "n/a" : F.fmtPct(action.saveOrBurn.reachLater)}. `
           + `Picking now locks this champion for both teams after the game.</div>`
+        : "";
+      const pair = action.pairEvidence
+        ? `<div class="action-components"><strong>Pair history (not scored):</strong> `
+          + [
+            action.pairEvidence.synergy
+              ? `with ${esc(action.pairEvidence.synergy.withName)}: ${action.pairEvidence.synergy.wins}-${action.pairEvidence.synergy.losses} in ${action.pairEvidence.synergy.n} games together`
+              : null,
+            action.pairEvidence.counter
+              ? `against ${esc(action.pairEvidence.counter.versusName)}: acting team won ${action.pairEvidence.counter.wins} of ${action.pairEvidence.counter.n}`
+              : null,
+          ].filter(Boolean).join("; ")
+          + `. Descriptive association across patches and teams.</div>`
         : "";
       return `<li>
         <div class="action-top">
@@ -232,20 +261,23 @@ function renderDecision() {
         </div>
         <ul class="action-reasons">${action.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
         <div class="action-components">Score parts: ${esc(componentText(action.components, action.type))}.</div>
+        ${pair}
         ${save}
         <button class="btn small gold action-apply" type="button" data-action-champ="${esc(action.champion)}" aria-label="Apply recommended ${esc(action.type)} ${esc(action.name)}">Apply ${esc(action.type)}</button>
       </li>`;
     }).join("") || `<li>No legal action is available.</li>`;
   }
   if (focusEquity) {
-    const actorName = result.step ? teamTag(data, result.actorTeam) : teamTag(data, sides.blue);
+    // With no step left, the equity belongs to the series blue team,
+    // which may be playing on red side in this game after a swap.
+    const actorName = result.step ? teamTag(data, result.actorTeam) : teamTag(data, series.blueTeam);
     $("equity-box").innerHTML = `<span>Series equity estimate for ${esc(actorName)} </span>`
       + `<strong class="num">${F.fmtPct(focusEquity.probability)}</strong>`
       + `<span> Current game ${F.fmtPct(focusEquity.currentGame)} · later games ${F.fmtPct(focusEquity.futureGame)} each. Later games use the no-pick model with current sides. Series-level accuracy and interval are not validated; completed-draft accuracy does not validate this series estimate.</span>`;
   } else {
     $("equity-box").textContent = "Series equity unavailable for this state.";
   }
-  $("decision-note").textContent = "Scores are ranking points, not probabilities. Flex roles, lane matchups, patch form, and player availability are not measured.";
+  $("decision-note").textContent = "Scores are ranking points, not probabilities, and they were not fitted to held-out draft outcomes. The reply check prices in the top ranked legal answer. Flex roles, lane matchups, patch form, and player availability are not measured.";
   const pinch = result.pinch || [];
   $("pinch-heading").textContent = `Tracked comfort pool pinch: ${teamName(data, result.targetTeam)}`;
   $("pinch-table").querySelector("tbody").innerHTML = pinch.map((player) => {
@@ -257,11 +289,77 @@ function renderDecision() {
       + `<td>${left}</td><td>${gone}</td>`
       + `<td>${player.bestTarget ? `${esc(player.bestTarget.name)} (${player.bestTarget.wins}/${player.bestTarget.n})` : "none"}</td></tr>`;
   }).join("") || `<tr><td colspan="5">No tracked comfort rows for this opponent.</td></tr>`;
+  renderComposition();
   if (focusWasInActions) {
     const next = $("action-list").querySelector("button[data-action-champ]")
       || [$("btn-blue-won"), $("btn-next-game"), $("btn-reset")].find((b) => b && !b.disabled);
     if (next) next.focus();
   }
+}
+
+// --- Composition check --------------------------------------------------------
+// Role coverage plus pair history among the picks already made. Pair
+// records are descriptive and unscored: adding pair terms to the model
+// did not improve held-out log-loss, so they carry no ranking points.
+function renderComposition() {
+  const el = $("composition");
+  if (!el) return;
+  const check = compositionCheck(data, series);
+  const sideLine = (side) => {
+    const c = check.coverage[side];
+    const picks = c.picks.map((p) => `${esc(p.name)} (${esc(p.role)})`).join(", ") || "no picks yet";
+    const open = c.open.length ? ` Open roles: ${c.open.join(", ")}.` : " All five roles covered.";
+    const dup = c.duplicated.length
+      ? ` Duplicated role: ${c.duplicated.join(", ")} (flex value is not measured).` : "";
+    return `<div class="comp-line"><strong>${esc(teamTag(data, c.team))} (${side}):</strong> ${picks}.${open}${dup}</div>`;
+  };
+  const pairLines = check.pairs.map((p) =>
+    `<li>${esc(teamTag(data, p.team))}: ${esc(p.aName)} + ${esc(p.bName)} went ${p.wins}-${p.losses} in ${p.n} games together (${F.fmtPct(p.rate)}).</li>`).join("");
+  const counterLines = check.counters.map((p) =>
+    `<li>${esc(p.aName)} vs ${esc(p.bName)}: ${esc(p.aName)} team won ${p.aWins} of ${p.n} meetings (${F.fmtPct(p.rate)}), both side orientations pooled.</li>`).join("");
+  el.innerHTML = sideLine("blue") + sideLine("red")
+    + (pairLines ? `<div class="comp-line"><strong>Strongest pair history on the board</strong> (at least ${check.minN} games together):</div><ul class="comp-list">${pairLines}</ul>` : "")
+    + (counterLines ? `<div class="comp-line"><strong>Strongest cross-team pair history</strong> (at least ${check.minN} games):</div><ul class="comp-list">${counterLines}</ul>` : "")
+    + (!pairLines && !counterLines
+      ? `<div class="comp-line">No pair on the board has ${check.minN} or more shared games in the dataset yet.</div>` : "")
+    + `<p class="decision-note">Pair history is a descriptive association across patches, teams, and players. It carries no ranking points: adding pair terms to the win-rate model did not improve held-out log-loss.</p>`;
+}
+
+// --- Self-scout ---------------------------------------------------------------
+// Cloud9 record by game number and side next to the opponent record, from
+// the same draft DNA pick rows. Small late-game samples are shown with
+// their counts, never as a bare rate.
+function splitCell(split) {
+  if (!split || !split.games) return "n/a";
+  if (!split.exact) return "n/a (incomplete split data)";
+  return `${split.wins}-${split.games - split.wins} (${F.fmtPct(split.rate)})`;
+}
+
+function renderSelfScout() {
+  const el = $("self-scout");
+  if (!el) return;
+  const own = teamSplits(data, series.blueTeam);
+  const foe = teamSplits(data, series.redTeam);
+  const ownName = teamName(data, series.blueTeam);
+  const foeName = teamName(data, series.redTeam);
+  const row = (label, a, b) => `<tr><td>${label}</td><td class="num">${splitCell(a)}</td><td class="num">${splitCell(b)}</td></tr>`;
+  const plan = seriesPlan(data, series);
+  const ownPinchLine = plan.ownPinch.length
+    ? plan.ownPinch.map((p) => `${esc(p.player)} ${esc(p.severity)} (${p.unavailableGames}/${p.trackedGames} tracked comfort games unavailable)`).join("; ")
+    : "no tracked comfort rows";
+  el.innerHTML =
+    `<div class="ledger-wrap"><table class="ledger">
+      <caption class="sr-only">Record by game number and side for ${esc(ownName)} and ${esc(foeName)}</caption>
+      <thead><tr><th scope="col">Split</th><th scope="col" class="num">${esc(teamTag(data, series.blueTeam))}</th><th scope="col" class="num">${esc(teamTag(data, series.redTeam))}</th></tr></thead>
+      <tbody>
+        ${row("All games", own.total, foe.total)}
+        ${row("Blue side", own.bySide.blue, foe.bySide.blue)}
+        ${row("Red side", own.bySide.red, foe.bySide.red)}
+        ${[1, 2, 3, 4, 5].map((g) => row(`Game ${g}`, own.byGame[g], foe.byGame[g])).join("")}
+      </tbody>
+    </table></div>`
+    + `<p class="decision-note">${esc(ownName)} tracked comfort pinch right now: ${ownPinchLine}. `
+    + `Side and game splits are associations over the full dataset, not side-choice effects: opponent, patch, and series state differ across slices, and Game 4 and Game 5 samples are small.</p>`;
 }
 
 // --- Pool -------------------------------------------------------------------
@@ -402,6 +500,7 @@ function renderDna() {
     + `<td class="champ-cell">${esc(champName(data, c.champion))}</td>`
     + `<td class="num">${c.n}</td><td class="num">${F.fmtPct(c.win_rate)}</td></tr>`).join("")
     || `<tr><td colspan="5">No comfort picks recorded.</td></tr>`;
+  renderSelfScout();
 }
 
 // --- How to Win --------------------------------------------------------------
@@ -510,9 +609,31 @@ function renderPrepSheet() {
   const cardTitles = cards.map((c) => gameCards.length ? esc(F.cardTitle(c)) : `${esc(F.cardTitle(c))} (Game ${c.game})`);
   const obj = objectivesFor(data, opp, game);
   const locked = series.locked;
-  const decision = nextActions(data, series, { limit: 5 });
+  const decision = getDecision();
   const topAction = decision.actions[0];
   const topPinch = decision.pinch?.[0];
+  const plan = seriesPlan(data, series);
+  const ownSplits = teamSplits(data, series.blueTeam);
+  const replyLine = topAction?.reply
+    ? `Strongest legal reply`
+      + (topAction.reply.intervening.length
+        ? ` after your next ${topAction.reply.intervening.map((a) => `${a.type} ${esc(a.name)}`).join(", ")}`
+        : "")
+      + `: ${topAction.reply.type} ${esc(topAction.reply.name)} (${topAction.reply.score.toFixed(1)} ranking points)`
+      + (topAction.reply.netModelDelta !== null && topAction.type === "pick" && topAction.reply.type === "pick"
+        ? `; net pick model shift after that reply ${topAction.reply.netModelDelta >= 0 ? "+" : ""}${(topAction.reply.netModelDelta * 100).toFixed(1)} points.`
+        : ".")
+      + " Assumes the top ranked answer, not a prediction."
+    : "No opponent reply follows in this draft state.";
+  const denyLine = plan.denyTargets.length
+    ? plan.denyTargets.map((t) => {
+      const ev = t.evidence || {};
+      return `${esc(t.champion)} (${esc(t.status)}; Game ${t.game} association: opponent won ${ev.wins_denied}/${ev.n_denied} when locked in Game 1, ${ev.wins_available}/${ev.n_available} when open)`;
+    }).join("; ")
+    : "no negative deny association on record for this opponent";
+  const reserveLine = plan.reserve.length
+    ? plan.reserve.map((r) => `${esc(r.player)} ${esc(r.champion)} (${r.wins}/${r.n})`).join(", ")
+    : "no tracked comfort remaining";
   $("prep-sheet").innerHTML =
     `<h3>${esc(teamTag(data, sides.blue))} vs ${esc(teamTag(data, sides.red))} - ${series.format} prep sheet</h3>`
     + `<p>Game ${game} of ${F.MAX_GAMES[series.format]}. Series score: Blue ${F.teamScore(series, sides.blue)} - ${F.teamScore(series, sides.red)} Red.</p>`
@@ -521,6 +642,11 @@ function renderPrepSheet() {
     + `<div class="prep-line"><b>How to win:</b> ${cardTitles.join("; ") || "n/a"}</div>`
     + `<div class="prep-line"><b>Next action:</b> ${topAction ? `${esc(teamName(data, decision.actorTeam))} on ${esc(decision.step.team)} side: ${esc(topAction.type)} ${esc(topAction.name)} (${topAction.score.toFixed(1)} ranking points). ${esc(topAction.reasons[0] || "")}` : "none in this state"}</div>`
     + `<div class="prep-line"><b>Pool pinch (${esc(teamName(data, decision.targetTeam))}):</b> ${topPinch ? `${esc(topPinch.player)} is ${esc(topPinch.severity)} at ${topPinch.severityScore.toFixed(1)} points, with ${topPinch.unavailableGames} of ${topPinch.trackedGames} tracked comfort games unavailable. Best tracked target: ${topPinch.bestTarget ? esc(topPinch.bestTarget.name) : "none"}.` : "no tracked comfort rows"}</div>`
+    + `<div class="prep-line"><b>Reply check:</b> ${replyLine}</div>`
+    + `<div class="prep-line"><b>${game === 1 ? "Game 1 deny targets" : "Game 1 deny record (historical)"}:</b> ${denyLine}. Association, not a causal effect; a ban does not lock a champion, only a Game 1 pick does.</div>`
+    + `<div class="prep-line"><b>Tracked comfort to protect (${esc(teamTag(data, series.blueTeam))}):</b> ${reserveLine}.</div>`
+    + `<div class="prep-line"><b>Self-scout (${esc(teamTag(data, series.blueTeam))}):</b> blue side ${splitCell(ownSplits.bySide.blue)}, red side ${splitCell(ownSplits.bySide.red)}; Game 4 ${splitCell(ownSplits.byGame[4])}, Game 5 ${splitCell(ownSplits.byGame[5])}. Associations with small late-game samples.</div>`
+    + `<div class="prep-line"><b>Series pool plan:</b> ${plan.poolLeft} champions left in the series pool. ${plan.seriesDecided ? "The series is decided, so no final game remains." : `Each finished game locks 10 more, so the final possible game would start with ${plan.poolAtFinalGame}.`}</div>`
     + `<div class="prep-line"><b>Macro note:</b> ${obj && obj.first_drake_median_s !== null && obj.first_drake_median_s !== undefined ? `${teamName(data, opp)} takes its first drake at a median of ${F.fmtTime(obj.first_drake_median_s)} (n=${obj.games}) and secures ${obj.drake_secure_rate === null || obj.drake_secure_rate === undefined ? "n/a" : F.fmtPct(obj.drake_secure_rate)} of first drakes.` : "No objective data."}</div>`
     + `<div class="prep-line"><b>Fearless pool locked (${locked.length}):</b> ${locked.map((c) => esc(champName(data, c))).join(", ") || "none yet"}</div>`
     + `<div class="prep-line"><b>Data:</b> GRID LoL, 1,741 games, patches 15.1-16.17. 44 games from 18 invalid series are quarantined and excluded.${data.fixture ? " This sheet uses fixture aggregates (sample data)." : ""}</div>`;

@@ -173,7 +173,7 @@ total grew from 1.30 MB, and the 8 MB budget still has ample headroom.
   related to the blue-side win probability in past pro games. It does
   not predict any single game.
 
-## Next Action, Pool Pinch, and series equity
+## Next Action, reply check, Pool Pinch, and series equity
 
 The decision panel ranks only champions that pass the same legality check as
 the pool: not used in this game and not locked by Fearless. Scores are
@@ -208,6 +208,65 @@ save-or-burn note compares tracked comfort share with the estimated chance
 that the series reaches a later game. It is decision support, not a causal
 estimate of saving a champion. Flex roles, lane matchups, patch form, and
 player availability are not measured.
+
+### Two-ply reply check
+
+Candidates are played on a cloned series in base-score order. The beam
+is exact for the shown five, not a fixed top twelve: the lookahead
+component has a known maximum gain for each step pattern, so evaluation
+stops only when every unevaluated candidate's base score plus that
+maximum can no longer reach the fifth shown adjusted score. If the snake gives the acting team another step before the
+opponent acts, that step is filled with the acting team's top ranked
+remaining action. The opponent's strongest legal reply is then scored
+with the same scorer, and its cost is added to the candidate as a
+disclosed lookahead component: a pick reply costs its clamped model
+points (model shift times 260, clamped to -10 to 20), a ban reply costs
+0.12 times its clamped ranking score (0 to 90), and any intervening
+same-side pick adds its clamped model points back. The total lookahead
+component is clamped to -20 to 12 points, and the shown five are re-ranked
+after it is applied. Where the candidate and the reply are both picks,
+the card also shows the net pick model shift after the reply. The reply
+check assumes the opponent takes the top ranked answer; it is not a
+prediction of opponent behaviour, and like the base score it was not
+fitted to held-out draft outcomes. Bans still never enter the pick model:
+a ban reply is priced in ranking points only.
+
+### Composition check and pair history
+
+The composition check reports role coverage for both fives (covered, open,
+and duplicated roles from the curated champion role map) and the
+strongest pair records among the picks already made, computed in the
+browser from the shipped `model_rows.json` clean games. A same-team pair
+record counts games where both champions were picked by the same team; a
+cross-team pair record counts every game where they were picked against
+each other, pooling both side orientations, with wins counted for the
+named champion's team. Only pairs with at least 8 shared games are shown, always with
+wins, losses, and sample size, and candidate picks show their strongest
+pair record with a current teammate and against a current opponent pick.
+Pair history is descriptive only and carries no ranking points. Adding
+shrunk pair synergy and counter terms to the win-rate model was tested on
+the held-out split and made log-loss worse in every configuration tried
+(see VALIDATION.md and `pipeline/pair_validation.py`), so the board shows
+the counts and lets the coach judge instead of scoring noise. Pair
+records mix patches, teams, and players; they are not lane matchup or
+synergy effects.
+
+### Self-scout splits and series plan
+
+The Cloud9 self-scout derives records by game number and side from the
+draft DNA pick rows: every clean game contributes exactly five picks for
+a team, so wins and games in any slice are the pick-row sums divided by
+five. Cloud9's shipped record is 90-52 overall, 50-19 on blue side and
+40-33 on red side, with Game 4 at 4-6 and Game 5 at 2-4. These are
+associations over the full dataset, not side-choice effects: opponent,
+patch, and series state differ across slices, and the late-game samples
+are small, so every split is shown with its counts. The prep sheet series
+plan combines the strongest negative Game 1 deny associations for the
+opponent (with both sample sizes and a status that says whether the
+Game 1 pick is still possible, already locked, banned away, or
+historical after Game 1), the tracked Cloud9 comfort still
+available per player, the self-scout splits, and pool arithmetic: each
+finished game locks ten more champions for both teams.
 
 ## How to Win cards
 
@@ -379,12 +438,12 @@ blue), so the demo video scenario stays valid.
   every count in `VALIDATION.md` against the values verified in
   DATA_SPEC, writes the ten aggregates to `docs/data/`, and exits
   non-zero if any check fails or any series fails to process.
-- Tests: `python -m pytest tests/` (46 tests: streaming integrity,
+- Tests: `python -m pytest tests/` (51 tests: streaming integrity,
   quarantine, draft join by game id, remake temp id, two-feed file,
   Fearless check, model, aggregates, jungler resolution, clean-only
-  metadata, complete-ban denominators, served validation) and
+  metadata, complete-ban denominators, served validation, pair-term held-out experiment) and
   `node --test tests/fearless.test.mjs tests/data.test.mjs
-  tests/decision.test.mjs tests/smoke.test.mjs tests/browser.test.mjs` (49 tests: engine, decision support,
+  tests/decision.test.mjs tests/smoke.test.mjs tests/browser.test.mjs` (64 tests: engine, decision support with reply check, composition check, self-scout splits,
   data selectors, page skeleton, jsdom browser flows including
   side-selector swap/undo/redo, per-game side independence and winner
   credit, save/load with swap, keyboard-only drafting, focus
@@ -394,4 +453,6 @@ blue), so the demo video scenario stays valid.
   `pipeline/aggregate.py` (game table and the ten aggregates),
   `pipeline/model.py` (logistic regression, win-rate strength, calibration),
   `pipeline/quarantine.py` (18 quarantined series),
-  `pipeline/roles.py` (curated champion roles).
+  `pipeline/roles.py` (curated champion roles),
+  `pipeline/pair_validation.py` (held-out pair-term experiment over the
+  shipped aggregates).

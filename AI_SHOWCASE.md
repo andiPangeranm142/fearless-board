@@ -44,6 +44,13 @@ FEARLESS BOARD was built with an AI-first workflow:
   synthetic probes before writing them up. The reports are committed at
   `.junie/reviews/pipeline-2026-12-08.md` and
   `.junie/reviews/frontend-2026-12-08.md`.
+- **JetBrains Junie (reply and composition reviewer, 25 Dec 2026):** Junie
+  CLI reviewed the two-ply reply check, composition check, Cloud9
+  self-scout, series plan, and the pair-term validation experiment,
+  reproduced ten findings with probes (5 Medium, 5 Low, one of them
+  pre-existing), and wrote
+  `.junie/reviews/reply-composition-2026-12-25.md`. It edited no
+  application file. The fixes are listed below.
 - **Human review (Andi Pangeran Maulana):** every major decision was the
   human's: the entry concept, the symmetric model form that matches the
   demo's browser formula, the within-Fearless framing for How to Win, and
@@ -148,17 +155,39 @@ Frontend review (20 findings: 6 High, 11 Medium, 3 Low):
   (5.6:1 and 5.9:1); and a compact step indicator sits next to the
   pool on 390px screens.
 
-Every fix above shipped with a reproduction test first (46 Python tests
-and 49 JavaScript tests, all passing).
+Every fix above shipped with a reproduction test first.
+
+The 25 December review of the reply check and composition features found
+five Medium and five Low issues, and all ten were fixed with regression
+tests: the reply beam is now exact for the shown five instead of a fixed
+top twelve that could omit a higher-scoring candidate; cross-team pair
+history pools both side orientations instead of silently halving samples
+(the pair experiment was rerun with the pooled definition and still
+rejects pair terms, including under the served formula, 18 of 18
+configurations worse); Game 1 deny targets carry a status so a banned,
+already picked, or historical target no longer reads as actionable; the
+printed prep sheet names the intervening snake action and the reply
+assumption; a completed swapped draft labels series equity for the team
+it was calculated for (a pre-existing bug the review caught); the pair
+experiment names its trained-feature baseline and reports the served
+replay separately; inexact split records render as unavailable instead
+of fractional wins; the final-game pool projection stops once the series
+is decided; pair construction has deterministic fixture tests; and the
+reply simulations run a light scorer with cached indexes so the exact
+beam stays interactive. The suite is now 51 Python tests and 64
+JavaScript tests, all passing.
 
 ## Evidence
 
-- `pipeline/` and `tests/` (46 Python tests and 49 JavaScript tests, all
-  passing) plus `VALIDATION.md` with the real run numbers.
+- `pipeline/` and `tests/` (51 Python tests and 64 JavaScript tests, all
+  passing) plus `VALIDATION.md` with the real run numbers and
+  `pipeline/pair_validation.py`, the reproducible held-out experiment
+  that rejected pair synergy and counter terms.
 - `.junie/reviews/pipeline-2026-12-08.md` (20 findings),
-  `.junie/reviews/frontend-2026-12-08.md` (20 findings), and
-  `.junie/reviews/decision-2026-12-19.md` (8 findings): Junie review
-  reports with severity, file and line for every finding.
+  `.junie/reviews/frontend-2026-12-08.md` (20 findings),
+  `.junie/reviews/decision-2026-12-19.md` (8 findings), and
+  `.junie/reviews/reply-composition-2026-12-25.md` (10 findings): Junie
+  review reports with severity, file and line for every finding.
 - `METHODOLOGY.md` - data, aggregates, model, Fearless rules, validation,
   and caveats, with numbers matching the actual run.
 - `.junie/` - guidelines and MCP config used by Junie CLI.

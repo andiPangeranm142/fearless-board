@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FEARLESS BOARD - C9 LoL Draft Command Center</title>
-<meta name="description" content="A Fearless Draft-ready League of Legends draft console. Simulate full pick/ban phases across a best-of series, read opponent draft DNA from 1,741 pro games, get five legal next actions with evidence, and see tracked comfort pool pressure across the series.">
+<meta name="description" content="A Fearless Draft-ready League of Legends draft console. Simulate full pick/ban phases across a best-of series, read opponent draft DNA from 1,741 pro games, get five legal next actions with a two-ply reply check and evidence, see tracked comfort pool pressure, a composition check, and a Cloud9 self-scout across the series.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a1428'/%3E%3Ctext x='32' y='46' font-family='Arial Narrow, sans-serif' font-size='40' font-weight='bold' fill='%23c9a227' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/main.css">
 </head>
@@ -122,8 +122,8 @@
     <div class="decision" aria-labelledby="decision-heading">
       <div class="decision-head">
         <div>
-          <h3 id="decision-heading">Next Action + Pool Pinch</h3>
-          <p id="decision-intro">Five legal actions for the current step.</p>
+          <h3 id="decision-heading">Next Action, Reply Check + Pool Pinch</h3>
+          <p id="decision-intro">Five legal actions for the current step, each priced against the strongest legal reply.</p>
         </div>
         <div class="equity-box" id="equity-box" aria-live="polite"></div>
       </div>
@@ -136,6 +136,8 @@
         <tbody></tbody>
       </table></div>
       <p class="decision-note">Tracked comfort is the strongest shipped rows, not a complete player pool.</p>
+      <h4 class="subhead" id="composition-heading">Composition check</h4>
+      <div id="composition" aria-labelledby="composition-heading"></div>
     </div>
 
     <h3 class="subhead">Champion pool</h3>
@@ -192,6 +194,8 @@
       <thead><tr><th>Player</th><th>Champion role</th><th>Champion</th><th class="num">Games</th><th class="num">Win rate</th></tr></thead>
       <tbody></tbody>
     </table></div>
+    <h3 class="subhead" id="self-scout-heading">Cloud9 self-scout</h3>
+    <div id="self-scout" aria-labelledby="self-scout-heading"></div>
   </section>
 
   <!-- 3. How to Win -->

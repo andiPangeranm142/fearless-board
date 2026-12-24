@@ -317,3 +317,66 @@ test("save/load keeps the swapped sides; prep sheet follows the current game", a
   assert.ok(doc.getElementById("prep-sheet").textContent.includes("TL vs C9"),
     "prep sheet follows the loaded swap");
 });
+
+test("reply check, composition check, self-scout, and series plan render", async () => {
+  const window = await boot();
+  const doc = window.document;
+  // Default state: Game 1 step 1, C9 ban against Team Liquid.
+  const actions = doc.getElementById("action-list").textContent;
+  assert.match(actions, /Reply check: the strongest legal answer is ban/);
+  assert.match(actions, /reply lookahead/);
+  const composition = doc.getElementById("composition").textContent;
+  assert.match(composition, /C9 \(blue\): no picks yet/);
+  assert.match(composition, /carries no ranking points/);
+  const scout = doc.getElementById("self-scout").textContent;
+  // Shipped aggregates: C9 90-52 overall, 50-19 on blue, 2-4 in Game 5.
+  assert.match(scout, /90-52/);
+  assert.match(scout, /50-19/);
+  assert.match(scout, /2-4/);
+  const prep = doc.getElementById("prep-sheet").textContent;
+  assert.match(prep, /Reply check:/);
+  assert.match(prep, /Game 1 deny targets:/);
+  assert.match(prep, /Tracked comfort to protect \(C9\):/);
+  assert.match(prep, /Self-scout \(C9\): blue side 50-19/);
+  assert.match(prep, /Series pool plan: 156 champions left/);
+  // Play the six bans and two picks through the recommendation buttons;
+  // the composition check must then name real picks and pair history.
+  for (let i = 0; i < 8; i++) {
+    const btn = doc.querySelector("#action-list button[data-action-champ]");
+    assert.ok(btn, `recommendation button at step ${i + 1}`);
+    btn.click();
+  }
+  const after = doc.getElementById("composition").textContent;
+  assert.doesNotMatch(after, /no picks yet/);
+  assert.match(doc.getElementById("action-list").textContent, /Reply check:/);
+});
+
+test("swapped completed draft labels series equity for its owner", async () => {
+  const window = await boot();
+  const doc = window.document;
+  doc.getElementById("btn-swap-sides").click();
+  for (let i = 0; i < 20; i++) {
+    const btn = poolButtons(doc).find((b) => !b.disabled);
+    assert.ok(btn, `enabled champion at step ${i + 1}`);
+    btn.click();
+  }
+  doc.getElementById("btn-red-won").click();
+  // C9 played on red side and won; equity is calculated for C9 and must
+  // be labelled for C9, not for the team on blue side.
+  assert.match(doc.getElementById("board-status").textContent, /C9 won/);
+  assert.match(doc.getElementById("equity-box").textContent,
+    /Series equity estimate for C9/);
+});
+
+test("prep sheet reply line names the intervening snake action", async () => {
+  const window = await boot();
+  const doc = window.document;
+  doc.getElementById("btn-swap-sides").click();
+  for (let i = 0; i < 7; i++) {
+    const btn = poolButtons(doc).find((b) => !b.disabled);
+    btn.click();
+  }
+  const prep = doc.getElementById("prep-sheet").textContent;
+  assert.match(prep, /Reply check: Strongest legal reply after your next pick/);
+  assert.match(prep, /Assumes the top ranked answer, not a prediction/);
+});

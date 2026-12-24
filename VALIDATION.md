@@ -84,6 +84,47 @@ Training used pre-game team strengths; the board serves full-season (as-of end o
 - Served max decile calibration error: 0.135
 - The board shows the served accuracy next to completed drafts only; partial drafts carry no validated accuracy (see METHODOLOGY.md).
 
+## Pair synergy and counter terms (tested, not adopted)
+
+Question: should same-team pair history (synergy) or cross-team pair
+history (counter) enter the win-rate model or the Next Action ranking?
+Test, reproducible from the shipped aggregates alone with
+`python3 pipeline/pair_validation.py`: pair records built from training
+games only (patch 15.x, n=1253), shrunk toward 0.5, added to the model
+logit, and evaluated on the same held-out games as the model
+(patch 16.x, n=442). Cross-team records pool both side orientations of
+each meeting, as the demo composition check does. The base row is the
+trained-feature replay (pre-game team strengths, as in training) and
+reproduces the published held-out metrics exactly, which checks the
+replay. The board serves full-season strengths instead; replaying that
+served formula gives accuracy 0.6380, log-loss 0.6411, Brier 0.2252,
+and all 18 pair configurations are again worse in log-loss. The served
+replay can contain future information, so it is not a prospective
+held-out estimate; it only checks the conclusion for the numbers the
+board shows.
+
+| Config | Accuracy | Log-loss | Brier |
+|---|---|---|---|
+| Trained-feature model (no pair term) | 0.5973 | 0.6759 | 0.2404 |
+| Synergy, shrink 20, weight 0.5 | 0.5973 | 0.6770 | 0.2409 |
+| Synergy, shrink 40, weight 0.5 | 0.5973 | 0.6766 | 0.2407 |
+| Counter, shrink 20, weight 0.5 | 0.5973 | 0.6761 | 0.2405 |
+| Counter, shrink 40, weight 0.5 | 0.5973 | 0.6760 | 0.2405 |
+| Both, shrink 20, weight 0.5 | 0.5950 | 0.6772 | 0.2410 |
+| Both, shrink 40, weight 0.5 | 0.5973 | 0.6767 | 0.2408 |
+| Both, shrink 40, weight 2.0 | 0.5928 | 0.6793 | 0.2418 |
+
+Every configuration tried (synergy, counter, and both, at shrinkage 20
+and 40 and weights 0.5, 1.0, and 2.0) made held-out log-loss and Brier
+worse; the full table prints from the script. Configurations were
+explored on the held-out set itself, so the only decision taken from
+this experiment is the conservative one: pair terms are not adopted.
+Pair history is shown in the demo as descriptive evidence with sample
+sizes (composition check, at least 8 shared games) and carries no
+ranking points. The Next Action ranking points themselves remain a
+disclosed heuristic that was not fitted to held-out draft outcomes; the
+two-ply reply check reuses the same scorer and inherits that status.
+
 ## Ban-rate denominators
 
 - Clean games with complete bans (5 per side): 1682 of 1695; 13 games are missing 1-2 bans and are excluded from ban-rate denominators.

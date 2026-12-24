@@ -77,6 +77,8 @@ function normalize(raw) {
     pool: pick(pool, "teams") || {},
     model,
     modelRows: pick(modelRows, "rows") || [],
+    modelRowChampions: pick(modelRows, "champions") || [],
+    poolShrink: pick(pool, "pool_shrink") || {},
     jungleArchetypes: pick(jungle, "archetypes") || {},
     jungleTraces: pick(jungle, "raw_traces", "traces") || {},
     objectives: pick(objectives, "teams") || {},
@@ -175,15 +177,23 @@ export function dnaFor(data, teamId, { game = null, side = null } = {}) {
 }
 
 // Global pick/ban rates for one champion (all games/sides/patches summed).
+// Aggregated once per data object: the pool renders every champion on
+// every draft step, and the rate rows number in the thousands.
+const ratesCache = new WeakMap();
 export function ratesFor(data, champId) {
-  let pickN = 0, banN = 0, games = 0;
-  for (const r of data.rates) {
-    if (r.champion !== champId) continue;
-    pickN += r.pick_n || 0;
-    banN += r.ban_n || 0;
-    games += r.games || 0;
+  let byChampion = ratesCache.get(data);
+  if (!byChampion) {
+    byChampion = new Map();
+    for (const r of data.rates) {
+      const cur = byChampion.get(r.champion) || { pickN: 0, banN: 0, games: 0 };
+      cur.pickN += r.pick_n || 0;
+      cur.banN += r.ban_n || 0;
+      cur.games += r.games || 0;
+      byChampion.set(r.champion, cur);
+    }
+    ratesCache.set(data, byChampion);
   }
-  return { pickN, banN, games };
+  return byChampion.get(champId) || { pickN: 0, banN: 0, games: 0 };
 }
 
 // How-to-win cards for one opponent and game number. The all-game list

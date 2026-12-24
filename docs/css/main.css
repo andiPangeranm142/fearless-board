@@ -386,6 +386,9 @@ footer p { margin: 4px 0; }
 .action-components { margin-top: 7px; font-size: 12px; color: var(--ink-2); }
 .btn.action-apply { margin-top: 9px; min-height: 44px; padding: 10px 16px; }
 .decision-note { font-size: 12.5px; color: var(--ink-2); }
+.comp-line { font-size: 13px; margin: 6px 0; }
+.comp-list { margin: 4px 0 8px; padding-left: 18px; font-size: 13px; }
+.comp-list li { margin: 2px 0; }
 .pinch-table td { vertical-align: top; }
 .severity { display: inline-block; padding: 2px 7px; border-radius: 2px; font-weight: 700; text-transform: capitalize; }
 .severity.low { background: #dcfce7; color: var(--ok); }
@@ -397,3 +400,5 @@ footer p { margin: 4px 0; }
   .action-score { margin-left: 0; }
   .pinch-table { min-width: 640px; }
 }
+
+#self-scout .ledger { max-width: 760px; }

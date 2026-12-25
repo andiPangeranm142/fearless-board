@@ -637,9 +637,9 @@ function renderPrepSheet() {
   $("prep-sheet").innerHTML =
     `<h3>${esc(teamTag(data, sides.blue))} vs ${esc(teamTag(data, sides.red))} - ${series.format} prep sheet</h3>`
     + `<p>Game ${game} of ${F.MAX_GAMES[series.format]}. Series score: Blue ${F.teamScore(series, sides.blue)} - ${F.teamScore(series, sides.red)} Red.</p>`
-    + `<div class="prep-line"><b>Priority bans:</b> ${topBans.map((r) => `${esc(champName(data, r.champion))} (${r.n} games)`).join(", ") || "n/a"}</div>`
+    + `<div class="prep-line"><b>Most banned against ${esc(teamName(data, opp))} in tracked history (not the current recommendation; see Next action):</b> ${topBans.map((r) => `${esc(champName(data, r.champion))} (${r.n} games)`).join(", ") || "n/a"}</div>`
     + `<div class="prep-line"><b>Priority picks to take or deny:</b> ${topPicks.map((r) => `${esc(champName(data, r.champion))} (${r.n} games, ${F.fmtPct(r.n ? r.wins / r.n : 0)} win rate)`).join(", ") || "n/a"}</div>`
-    + `<div class="prep-line"><b>How to win:</b> ${cardTitles.join("; ") || "n/a"}</div>`
+    + `<div class="prep-line"><b>How to win:</b> ${cardTitles.join("; ") || "n/a"}. Deny here means pick-locking in Game 1; a ban does not lock a champion, so a ban recommendation can still name a champion this line says not to pick-lock.</div>`
     + `<div class="prep-line"><b>Next action:</b> ${topAction ? `${esc(teamName(data, decision.actorTeam))} on ${esc(decision.step.team)} side: ${esc(topAction.type)} ${esc(topAction.name)} (${topAction.score.toFixed(1)} ranking points). ${esc(topAction.reasons[0] || "")}` : "none in this state"}</div>`
     + `<div class="prep-line"><b>Pool pinch (${esc(teamName(data, decision.targetTeam))}):</b> ${topPinch ? `${esc(topPinch.player)} is ${esc(topPinch.severity)} at ${topPinch.severityScore.toFixed(1)} points, with ${topPinch.unavailableGames} of ${topPinch.trackedGames} tracked comfort games unavailable. Best tracked target: ${topPinch.bestTarget ? esc(topPinch.bestTarget.name) : "none"}.` : "no tracked comfort rows"}</div>`
     + `<div class="prep-line"><b>Reply check:</b> ${replyLine}</div>`

@@ -297,8 +297,8 @@ export function cardTitle(card) {
   if (!card || card.type !== "deny" || !card.champion) return card?.title || "";
   const delta = card.delta_winrate;
   if (delta === undefined || delta === null) return card.title || "";
-  if (delta < 0) return `Deny ${card.champion} in Game 1`;
-  if (delta > 0) return `Do not deny ${card.champion} in Game 1`;
+  if (delta < 0) return `Pick-lock ${card.champion} in Game 1 to deny it`;
+  if (delta > 0) return `Do not pick-lock ${card.champion} in Game 1 to deny it`;
   return `No clear deny signal on ${card.champion}`;
 }
 

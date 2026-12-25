@@ -266,8 +266,8 @@ test("formatCardStats labels the interval as the denied-group rate interval", ()
   // only helps when the opponent win rate is lower with the champion
   // locked than left open.
   const base = { type: "deny", champion: "Azir", title: "Deny Azir in Game 1" };
-  assert.equal(cardTitle({ ...base, delta_winrate: -0.2 }), "Deny Azir in Game 1");
-  assert.equal(cardTitle({ ...base, delta_winrate: 0.2 }), "Do not deny Azir in Game 1");
+  assert.equal(cardTitle({ ...base, delta_winrate: -0.2 }), "Pick-lock Azir in Game 1 to deny it");
+  assert.equal(cardTitle({ ...base, delta_winrate: 0.2 }), "Do not pick-lock Azir in Game 1 to deny it");
   assert.equal(cardTitle({ ...base, delta_winrate: 0 }), "No clear deny signal on Azir");
   assert.equal(cardTitle({ type: "game_number", title: "Game 2 vs Game 1" }), "Game 2 vs Game 1");
 });

@@ -20,7 +20,9 @@ Legends)**. This is the second entry by the same author; the first entry
    frequent picks and bans per game number, side (blue/red), and patch;
    comfort picks per player; first-pick vs counter-pick tendencies.
 3. **Next Action, Reply Check + Pool Pinch** - Five legal pick or ban
-   actions for the current step, each with disclosed ranking points and
+   actions for the current step, each with disclosed ranking points
+   (labelled "ranking points, not %" in the interface, never a percent
+   or probability) and
    numerator and denominator evidence. Bans are scored from tracked
    comfort, target pick history, pool pinch gain, and global presence.
    Picks add model shift, actor comfort, team history, deny value, role
@@ -55,9 +57,24 @@ Legends)**. This is the second entry by the same author; the first entry
 7. **Macro Context** - Jungle first-clear route archetypes and early-game
    objective timings for the opponent, as supporting context for draft
    insight.
-8. **Draft Prep Sheet** - A one-page export: priority ban/pick plan, reply
-   check, Game 1 deny targets, tracked comfort to protect, self-scout
-   splits, series pool plan, opponent DNA, and macro notes.
+8. **Draft Prep Sheet** - A one-page A4 export: priority picks to take or
+   deny, reply check, Game 1 deny targets, tracked comfort to protect,
+   self-scout splits, series pool plan, opponent DNA, and macro notes.
+   The priority deny list is tracked history, not the current
+   recommendation: it never overrides the Next Action ranking, and the
+   sheet labels it that way next to the Next Action line.
+
+## Interface
+
+Draft arena floodlight: a deep violet arena hero with lime floodlight
+accents over a light court, blue and red team rails around a centre
+draft-order spine, champion tiles with name search and role filters,
+and a hamburger section menu on phones. An outside check by maskur
+ramadhan passed on desktop and on a physical phone, covering the top
+screen and the hamburger menu only:
+https://maskurramadhan.github.io/sealedbureau-evidence-maskur-ramadhan/cloud9-mobile/
+That check is outside-operator evidence for those surfaces, not an
+adopter or analyst endorsement.
 
 ## Demo
 
@@ -136,7 +153,7 @@ node --test tests/fearless.test.mjs tests/data.test.mjs tests/decision.test.mjs 
 
 The Python suite (51 tests) covers streaming integrity, quarantine, the
 draft join, Fearless checks, the model, the served aggregates, and the
-pair-term held-out experiment. The Node suite (64 tests) covers the
+pair-term held-out experiment. The Node suite (65 tests) covers the
 draft engine, data selectors, decision support with the reply check,
 composition check, self-scout splits, and the browser flows, including
 side swaps, undo/redo, and save/load.

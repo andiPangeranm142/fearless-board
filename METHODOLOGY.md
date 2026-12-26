@@ -443,7 +443,7 @@ blue), so the demo video scenario stays valid.
   Fearless check, model, aggregates, jungler resolution, clean-only
   metadata, complete-ban denominators, served validation, pair-term held-out experiment) and
   `node --test tests/fearless.test.mjs tests/data.test.mjs
-  tests/decision.test.mjs tests/smoke.test.mjs tests/browser.test.mjs` (64 tests: engine, decision support with reply check, composition check, self-scout splits,
+  tests/decision.test.mjs tests/smoke.test.mjs tests/browser.test.mjs` (65 tests: engine, decision support with reply check, composition check, self-scout splits,
   data selectors, page skeleton, jsdom browser flows including
   side-selector swap/undo/redo, per-game side independence and winner
   credit, save/load with swap, keyboard-only drafting, focus

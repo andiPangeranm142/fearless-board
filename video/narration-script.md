@@ -1,45 +1,72 @@
 # FEARLESS BOARD demo video narration script
 
-Voice: clone of the author, English, simple sentences. The narration is
-224 words. Speech runs at about 108 words per minute, and the full video
-runs at about 99 words per minute including pauses. Captions are burned
-into the video and also kept as an SRT file with the rendered media.
+Voice: clone of the author, English, simple sentences, one sentence per
+scene. The narration is 375 words at 140.6 words per minute across
+the spoken sentences, with no time stretching. Captions with word
+highlight are burned into the video and also kept as an SRT file with
+the rendered media.
 
 ## Script
 
-Fearless Board is a draft room for a full Fearless series. It uses one
-thousand seven hundred forty one pro games, and it answers the coach
-question at every step: what legal action comes next, and why?
+Fearless Board is a draft room for a full Fearless series, where a picked champion is gone for later games.
 
-At the first ban, the board ranks five legal bans. Rakan leads because
-CoreJJ won nine of sixteen tracked comfort games, and Team Liquid picked
-it in sixteen of one hundred eleven games. Every score part is shown.
-Bans use comfort, pick history, pool pinch, and presence. They do not
-enter the pick model, and they do not lock a champion.
+It is built from seven hundred forty five series and one thousand seven hundred forty one games, one thousand six hundred ninety five of them clean.
 
-Apply the ban, and the board moves to the next legal step. The pinch
-table shows each tracked player, the comfort champions left, the
-champions unavailable, and the best target. Tracked comfort is not a
-full player pool, and the page says so.
+The board puts blue and red rails around a centre spine that tracks all twenty draft steps in order.
 
-At the pick step, five legal picks show model shift, comfort, team
-history, deny value, and role fit. Save or burn explains the cost of
-locking a comfort pick now. Series equity combines the current game
-estimate with later games, and its limits stay visible.
+Five legal bans are ranked for this step, each with its evidence shown beside the score.
 
-The same board keeps opponent DNA, How to Win cards, macro context,
-undo, redo, side swaps, saved scenarios, and a one page prep sheet.
-Fearless Board turns draft history into the next decision, with the
-evidence on screen.
+Rakan leads at sixty three point seven points, with a Corki ban reply charged as minus nine point three lookahead.
+
+CoreJJ won nine of sixteen tracked comfort games on Rakan.
+
+Apply the top ban and the board advances to the next legal step with the ban recorded on the rail.
+
+Bans use comfort, history, pinch, and presence, but never enter the pick model or lock a champion.
+
+Pool Pinch shows each tracked player, the comfort champions left, the champions gone, and the best target.
+
+Tracked comfort is not a full player pool, and the board says that plainly.
+
+Champion pool search and role filters narrow the one hundred fifty six tiles to the legal choices left.
+
+At a pick step, five legal picks show model shift, comfort, team history, deny value, and role fit.
+
+Wukong leads the first pick, and after the Rumble reply its net model shift stays plus two point two.
+
+Composition Check shows role coverage for both fives and the strongest same team and cross team pair records.
+
+Rumble with Kai'Sa went twenty six and fifteen in forty one games, but pair history earns no points, since pair terms worsened held out log loss.
+
+Cloud9 Self-scout splits the record by side, fifty wins and nineteen losses on blue, forty and thirty three on red.
+
+The prep sheet prints on one A4 page, and its priority deny list never overrides the Next Action ranking.
+
+An outside check by maskur ramadhan passed on desktop and on a physical phone, covering the top screen and the hamburger menu.
+
+The ranking is a disclosed heuristic, bans stay outside the pick model, and series equity has no series level validation.
+
+Fearless Board turns draft history into the next legal decision, with the evidence on screen.
 
 ## Numbers on screen
 
-- 1,741 games and 745 series in the masthead.
-- Rakan: CoreJJ 9 wins in 16 tracked comfort games. Team Liquid picked
-  Rakan in 16 of 111 games, with 9 wins.
+- 1,741 games and 745 series in the masthead; 1,695 clean games.
+- Rakan leads the opening ban at 63.7 ranking points, not percent.
+  CoreJJ: 9 wins in 16 tracked comfort games. Team Liquid picked Rakan
+  in 16 of 111 games. Strongest reply: ban Corki, charged as minus 9.3
+  reply lookahead.
+- Apply the ban: the board advances to step 2 of 20, Red ban.
+- Champion pool: 156 tiles; searching "Kai" shows 3 champions.
+- First pick step: Wukong 42.6 ranking points, strongest reply pick
+  Rumble, net pick model shift after the reply plus 2.2 points.
+- Composition Check: Rumble with Kai'Sa went 26-15 in 41 games. Pair
+  history is descriptive and earns no ranking points.
+- Cloud9 Self-scout: blue side 50-19, red side 40-33, 90-52 overall.
+- Prep sheet: one A4 page; priority picks to take or deny never
+  override the Next Action ranking.
 - Series equity at the first ban: 67.6% for C9, current game 59.6%,
   later games 59.6% each, labeled as an estimate with unvalidated
   series-level accuracy.
-- First pick recommendation after the ban phase: Renekton, 66.9 ranking
-  points, pick model shift +8.1 points, tracked comfort 14 wins in 21
-  games for Thanatos.
+- Outside check by maskur ramadhan: desktop pass and physical phone
+  top screen plus hamburger menu only, not an adopter or analyst
+  endorsement.

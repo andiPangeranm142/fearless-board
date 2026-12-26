@@ -174,12 +174,12 @@ replay separately; inexact split records render as unavailable instead
 of fractional wins; the final-game pool projection stops once the series
 is decided; pair construction has deterministic fixture tests; and the
 reply simulations run a light scorer with cached indexes so the exact
-beam stays interactive. The suite is now 51 Python tests and 64
+beam stays interactive. The suite is now 51 Python tests and 65
 JavaScript tests, all passing.
 
 ## Evidence
 
-- `pipeline/` and `tests/` (51 Python tests and 64 JavaScript tests, all
+- `pipeline/` and `tests/` (51 Python tests and 65 JavaScript tests, all
   passing) plus `VALIDATION.md` with the real run numbers and
   `pipeline/pair_validation.py`, the reproducible held-out experiment
   that rejected pair synergy and counter terms.

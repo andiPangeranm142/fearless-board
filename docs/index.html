@@ -5,22 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FEARLESS BOARD - C9 LoL Draft Command Center</title>
 <meta name="description" content="A Fearless Draft-ready League of Legends draft console. Simulate full pick/ban phases across a best-of series, read opponent draft DNA from 1,741 pro games, get five legal next actions with a two-ply reply check and evidence, see tracked comfort pool pressure, a composition check, and a Cloud9 self-scout across the series.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a1428'/%3E%3Ctext x='32' y='46' font-family='Arial Narrow, sans-serif' font-size='40' font-weight='bold' fill='%23c9a227' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%233b0f7a'/%3E%3Ctext x='32' y='47' font-family='Arial Narrow, sans-serif' font-size='42' font-weight='bold' fill='%23b6e61e' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 <header class="masthead">
+  <div class="arena-lines" aria-hidden="true"></div>
+  <nav class="topnav no-print" aria-label="Sections">
+    <span class="topnav-brand">FEARLESS<span>BOARD</span></span>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Open section menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="menu-panel" id="menu-panel">
+      <a href="#board-section">Draft Board</a>
+      <a href="#decision-heading">Next Action</a>
+      <a href="#pool-step">Champion Pool</a>
+      <a href="#dna-section">Opponent DNA</a>
+      <a href="#htw-section">How to Win</a>
+      <a href="#macro-section">Macro Context</a>
+      <a href="#prep">Prep Sheet</a>
+    </div>
+  </nav>
   <div class="masthead-inner">
-    <div>
+    <div class="masthead-title">
       <div class="kicker">Cloud9 x JetBrains Hackathon 2026 &middot; Category 2 &middot; League of Legends</div>
       <h1 class="wordmark">Fearless <em>Board</em></h1>
-      <div class="kicker" style="color: var(--ink-2); letter-spacing: 0.08em;">C9 LoL Draft Command Center</div>
+      <div class="kicker kicker-sub">C9 LoL Draft Command Center</div>
     </div>
     <div class="masthead-meta" id="masthead-meta">
       <strong>Data:</strong> <span id="meta-summary">loading aggregates&hellip;</span><br>
       <span id="meta-note"></span>
       <span class="fixture-flag hidden" id="fixture-flag">Sample data: fixture aggregates, not the full pipeline output yet.</span>
     </div>
+  </div>
+  <div class="masthead-edge" aria-hidden="true">
+    <span>Pick / Ban rail</span><span>Fearless series pool</span><span>Two-ply reply check</span>
   </div>
 </header>
 
@@ -254,6 +273,7 @@
   </div>
 </footer>
 
+<script src="js/menu.js" defer></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

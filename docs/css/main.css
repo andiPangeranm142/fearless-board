@@ -494,7 +494,7 @@ section { margin-top: 56px; scroll-margin-top: 16px; }
 }
 .pool-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 14px; }
 .pool-tools .control { flex: 1 1 220px; }
-.pool-tools input[type="text"] { width: 100%; }
+.pool-tools input[type="text"] { width: 100%; font-size: 16px; }
 .role-filter { display: flex; flex-wrap: wrap; gap: 8px; }
 .role-filter button {
   border: 2px solid var(--line-strong); background: var(--tile);

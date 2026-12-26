@@ -40,6 +40,12 @@ test("page skeleton: board, timeline, pool, DNA, How to Win, macro, prep sheet",
   assert.ok(doc.querySelector('script[type="module"][src="js/app.js"]'), "app.js not wired");
 });
 
+test("ranking score is labelled not percent and prep print is A4", () => {
+  assert.match(appJs, /ranking points · not %/);
+  assert.match(appJs, /never as a percent or probability/);
+  assert.match(css, /@page \{ size: A4 portrait; margin: 12mm; \}/);
+});
+
 test("no em dash anywhere in the UI text", () => {
   for (const [name, src] of [["index.html", html], ["app.js", appJs], ["main.css", css]]) {
     assert.ok(!src.includes("\u2014"), `${name} contains an em dash`);

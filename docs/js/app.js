@@ -257,7 +257,7 @@ function renderDecision() {
           <span class="action-rank">#${i + 1}</span>
           <span class="action-name">${esc(action.name)}</span>
           <span>${esc(action.role)} · ${esc(action.type)}</span>
-          <span class="action-score num">${action.score.toFixed(1)} pts</span>
+          <span class="action-score num">${action.score.toFixed(1)} ranking points · not %</span>
         </div>
         <ul class="action-reasons">${action.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
         <div class="action-components">Score parts: ${esc(componentText(action.components, action.type))}.</div>
@@ -277,7 +277,7 @@ function renderDecision() {
   } else {
     $("equity-box").textContent = "Series equity unavailable for this state.";
   }
-  $("decision-note").textContent = "Scores are ranking points, not probabilities, and they were not fitted to held-out draft outcomes. The reply check prices in the top ranked legal answer. Flex roles, lane matchups, patch form, and player availability are not measured.";
+  $("decision-note").textContent = "Read every score as ranking points, never as a percent or probability. Scores were not fitted to held-out draft outcomes. The reply check prices in the top ranked legal answer. Flex roles, lane matchups, patch form, and player availability are not measured.";
   const pinch = result.pinch || [];
   $("pinch-heading").textContent = `Tracked comfort pool pinch: ${teamName(data, result.targetTeam)}`;
   $("pinch-table").querySelector("tbody").innerHTML = pinch.map((player) => {
@@ -640,7 +640,7 @@ function renderPrepSheet() {
     + `<div class="prep-line"><b>Most banned against ${esc(teamName(data, opp))} in tracked history (not the current recommendation; see Next action):</b> ${topBans.map((r) => `${esc(champName(data, r.champion))} (${r.n} games)`).join(", ") || "n/a"}</div>`
     + `<div class="prep-line"><b>Priority picks to take or deny:</b> ${topPicks.map((r) => `${esc(champName(data, r.champion))} (${r.n} games, ${F.fmtPct(r.n ? r.wins / r.n : 0)} win rate)`).join(", ") || "n/a"}</div>`
     + `<div class="prep-line"><b>How to win:</b> ${cardTitles.join("; ") || "n/a"}. Deny here means pick-locking in Game 1; a ban does not lock a champion, so a ban recommendation can still name a champion this line says not to pick-lock.</div>`
-    + `<div class="prep-line"><b>Next action:</b> ${topAction ? `${esc(teamName(data, decision.actorTeam))} on ${esc(decision.step.team)} side: ${esc(topAction.type)} ${esc(topAction.name)} (${topAction.score.toFixed(1)} ranking points). ${esc(topAction.reasons[0] || "")}` : "none in this state"}</div>`
+    + `<div class="prep-line"><b>Next action:</b> ${topAction ? `${esc(teamName(data, decision.actorTeam))} on ${esc(decision.step.team)} side: ${esc(topAction.type)} ${esc(topAction.name)} (${topAction.score.toFixed(1)} ranking points, not a percent). ${esc(topAction.reasons[0] || "")}` : "none in this state"}</div>`
     + `<div class="prep-line"><b>Pool pinch (${esc(teamName(data, decision.targetTeam))}):</b> ${topPinch ? `${esc(topPinch.player)} is ${esc(topPinch.severity)} at ${topPinch.severityScore.toFixed(1)} points, with ${topPinch.unavailableGames} of ${topPinch.trackedGames} tracked comfort games unavailable. Best tracked target: ${topPinch.bestTarget ? esc(topPinch.bestTarget.name) : "none"}.` : "no tracked comfort rows"}</div>`
     + `<div class="prep-line"><b>Reply check:</b> ${replyLine}</div>`
     + `<div class="prep-line"><b>${game === 1 ? "Game 1 deny targets" : "Game 1 deny record (historical)"}:</b> ${denyLine}. Association, not a causal effect; a ban does not lock a champion, only a Game 1 pick does.</div>`

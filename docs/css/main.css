@@ -637,7 +637,7 @@ footer strong { color: var(--lime); }
 
 /* Print: only the prep sheet, one page. */
 @media print {
-  @page { margin: 12mm; }
+  @page { size: A4 portrait; margin: 12mm; }
   body { background: #fff; font-size: 12px; }
   .masthead, .controls, .no-print, footer, .board-actions { display: none !important; }
   main { padding: 0; max-width: none; }

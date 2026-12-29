@@ -162,4 +162,4 @@ side swaps, undo/redo, and save/load.
 MIT. See [LICENSE](LICENSE).
 ## Start here
 
-Choose **Opponent** and **Series format**, read **Next Action**, then tap **Apply** on the move you choose. The demo repeats these three steps at the top and explains ranking points, reply cost, and the picks-only win-rate model in plain English.
+Choose **Opponent** and **Series format**, read **Next Action**, then tap **Use this ban** or **Use this pick** on the move you choose. The demo repeats these three steps at the top and explains ranking points, reply cost, and the picks-only win-rate model in plain English.

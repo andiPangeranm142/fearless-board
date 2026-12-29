@@ -262,7 +262,7 @@ function renderDecision() {
         <div class="action-components">Score parts: ${esc(componentText(action.components, action.type))}.</div>
         ${pair}
         ${save}
-        <button class="btn small gold action-apply" type="button" data-action-champ="${esc(action.champion)}" aria-label="Apply recommended ${esc(action.type)} ${esc(action.name)}">Apply ${esc(action.type)}</button>
+        <button class="btn small gold action-apply" type="button" data-action-champ="${esc(action.champion)}" aria-label="Use recommended ${esc(action.type)} ${esc(action.name)}">Use this ${esc(action.type)}</button>
       </li>`;
     }).join("") || `<li>No legal action is available.</li>`;
   }
@@ -648,7 +648,7 @@ function renderPrepSheet() {
     + `<div class="prep-line"><b>Series pool plan:</b> ${plan.poolLeft} champions left in the series pool. ${plan.seriesDecided ? "The series is decided, so no final game remains." : `Each finished game locks 10 more, so the final possible game would start with ${plan.poolAtFinalGame}.`}</div>`
     + `<div class="prep-line"><b>Macro note:</b> ${obj && obj.first_drake_median_s !== null && obj.first_drake_median_s !== undefined ? `${teamName(data, opp)} takes its first drake at a median of ${F.fmtTime(obj.first_drake_median_s)} (n=${obj.games}) and secures ${obj.drake_secure_rate === null || obj.drake_secure_rate === undefined ? "n/a" : F.fmtPct(obj.drake_secure_rate)} of first drakes.` : "No objective data."}</div>`
     + `<div class="prep-line"><b>Fearless pool locked (${locked.length}):</b> ${locked.map((c) => esc(champName(data, c))).join(", ") || "none yet"}</div>`
-    + `<div class="prep-line"><b>Data:</b> GRID LoL, 1,741 games, patches 15.1-16.17. 44 games from 18 invalid series are quarantined and excluded.${data.fixture ? " This sheet uses fixture aggregates (sample data)." : ""}</div>`;
+    + `<div class="prep-line"><b>Data:</b> GRID LoL, 1,741 games, patches 15.1-16.17. 44 games from 18 invalid series were set aside and excluded because their records were not valid.${data.fixture ? " This sheet uses fixture aggregates (sample data)." : ""}</div>`;
 }
 
 // --- Scenarios ----------------------------------------------------------------
@@ -702,7 +702,7 @@ async function init() {
 
   // Masthead provenance.
   const m = data.meta;
-  $("meta-summary").textContent = `GRID LoL: ${m.games_total?.toLocaleString() ?? "1,741"} games / ${m.series_total ?? 745} series, patches 15.1-16.17, 15 Jan 2025 - 13 Oct 2026. ${m.quarantine?.games ?? 44} games quarantined.`;
+  $("meta-summary").textContent = `GRID LoL: ${m.games_total?.toLocaleString() ?? "1,741"} games / ${m.series_total ?? 745} series, patches 15.1-16.17, 15 Jan 2025 - 13 Oct 2026. ${m.quarantine?.games ?? 44} games set aside as invalid.`;
   $("meta-note").textContent = data.fixture
     ? "Fixture aggregates in use (small sample). Full pipeline aggregates replace them without a code change."
     : "";

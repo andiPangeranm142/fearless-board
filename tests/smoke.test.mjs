@@ -22,7 +22,7 @@ test("page skeleton: board, timeline, pool, DNA, How to Win, macro, prep sheet",
   const dom = new JSDOM(html);
   const doc = dom.window.document;
   for (const id of [
-    "board-section", "board", "blue-picks", "red-picks", "blue-bans", "red-bans",
+    "start-here", "board-section", "board", "blue-picks", "red-picks", "blue-bans", "red-bans",
     "timeline-list", "game-label", "pool", "pool-search", "role-filter",
     "pool-step", "pool-count", "pool-note",
     "dna-section", "dna-picks", "dna-bans", "dna-comfort",
@@ -43,6 +43,8 @@ test("page skeleton: board, timeline, pool, DNA, How to Win, macro, prep sheet",
 test("ranking score is labelled not percent and prep print is A4", () => {
   assert.match(appJs, /ranking points · not %/);
   assert.match(appJs, /never as a percent or probability/);
+  assert.match(html, /Ranking points are not percent/);
+  assert.match(html, /three-line menu/);
   assert.match(css, /@page \{ size: A4 portrait; margin: 12mm; \}/);
 });
 

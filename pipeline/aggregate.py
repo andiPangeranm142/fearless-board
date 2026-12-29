@@ -16,7 +16,8 @@ import math
 import statistics
 from collections import Counter, defaultdict
 
-from .model import compute_winrate_strength, evaluate, wilson_interval
+from .model import (compute_winrate_strength, evaluate,
+                    validate_evaluation_split, wilson_interval)
 from .quarantine import QUARANTINED_SERIES, is_quarantined
 from .roles import JUNGLE_FLEX, role_of
 
@@ -743,8 +744,17 @@ def build_model(rows, champ_index, champ_uuid) -> tuple[dict, dict, dict]:
     train, test = [], []
     for r in clean:
         item = (features(r), 1 if r["blue_won"] else 0,
-                {"game_id": r["game_id"]})
+                {"game_id": r["game_id"], "started_at": r["started_at"]})
         (train if r["started_at"] < SPLIT_DATE else test).append(item)
+    served_metadata = {
+        "note": "Retrospective replay with full-season team strength: "
+                "same model and test games, with end-of-data win rates "
+                "instead of pre-game win rates. Future game results can "
+                "contribute to those team strengths.",
+    }
+    validate_evaluation_split([meta for _, _, meta in train],
+                              [meta for _, _, meta in test],
+                              SPLIT_DATE, served_metadata)
     from .model import LogisticModel
     model = LogisticModel(n_features=n_feat, l2=MODEL_L2, lr=0.5, epochs=600)
     train_info = model.fit([(x, y) for x, y, _ in train])
@@ -799,10 +809,7 @@ def build_model(rows, champ_index, champ_uuid) -> tuple[dict, dict, dict]:
         "rows_shifted_over_5pts": sum(1 for s in shifts if s > 0.05),
         "max_prob_shift": round(max(shifts), 4) if shifts else 0.0,
         "max_calibration_error": round(served_cal_err, 3),
-        "note": "Same model, same test games, but team strength served "
-                "as full-season (as-of end of data) win rates instead of "
-                "pre-game win rates. This is the accuracy of the numbers "
-                "the board actually shows.",
+        **served_metadata,
     }
 
     contrib = {champ_uuid[name]: round(model.weights[champ_index[name]], 3)

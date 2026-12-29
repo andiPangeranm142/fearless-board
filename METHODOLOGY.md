@@ -94,7 +94,7 @@ total grew from 1.30 MB, and the 8 MB budget still has ample headroom.
 | `draft_dna.json` | 1,698,556 | Per-team pick/ban rows (`{champion, game, side, n, wins}`), comfort picks per team (`{player, role, champion, n, win_rate}`), first-pick rows, `tendencies` (games, first-pick rate, counter-pick rate), `ban_games` complete-ban denominators (all + per game/side) |
 | `pickban_rates.json` | 2,049,282 | Global pick/ban rows (`{champion, game, side, patch, pick_n, pick_wins, ban_n, games}`), non-zero cells only, plus per-patch trend rows; each row also carries `exposure_games` (games in scope) and `complete_ban_games` (games with complete bans for that side) |
 | `fearless_pool.json` | 27,999 | Locked champions per team and game number, Game 1 to Game 2 pick transitions (top 10 per team, top 20 global) |
-| `model.json` | 12,492 | Symmetric logistic regression coefficients in the exact form the browser uses (`intercept` 0, `blue_side`, `team_strength`, `champion_contrib`), split, metrics, calibration deciles, 95 percent interval, plus `validation.served` (exact served-pipeline accuracy on the test set) |
+| `model.json` | 12,492 | Symmetric logistic regression coefficients in the exact form the browser uses (`intercept` 0, `blue_side`, `team_strength`, `champion_contrib`), split, metrics, calibration deciles, 95 percent interval, plus `validation.served` (retrospective served-formula replay on the test set) |
 | `model_rows.json` | 180,896 | 1,695 training rows (`columns` + `champions` + `rows`: game id, patch, game number, teams, 10 champion ids in draft order, winner, pre-game win-rate strength difference) |
 | `jungle_routes.json` | 190,250 | Per-team first-clear archetypes (`{name, side, start, games, waypoints}`) plus raw traces for Cloud9 Kia only (134 of 142 games) |
 | `objectives.json` | 183,711 | Per-team first-objective medians (`first_drake_median_s`, `first_herald_median_s`, `first_grub_median_s`, `first_baron_median_s`, p25/p75, secure rates) plus per-game timelines for Cloud9 games (`c9_timeline`) |
@@ -160,14 +160,14 @@ total grew from 1.30 MB, and the 8 MB budget still has ample headroom.
   exact served formula on the 442 test rows: served probabilities
   shift by a mean of 3.9 points (median 1.8, p90 11.0, max 33.5),
   108/442 rows (24.4%) shift by more than 5 points, 48 by more than
-  10 points. Served test accuracy is 0.638 (log-loss 0.641, Brier
+  10 points. Retrospective served-formula replay accuracy is 0.638 (log-loss 0.641, Brier
   0.225), vs trained-feature accuracy 0.597 (log-loss 0.676, Brier
   0.240): the served pipeline happens to score better on this test
   set, but that is not a claim that it is better in general. The
-  board shows the served accuracy next to completed drafts only; a
-  partial draft shows no accuracy figure, because the 59.7% trained
-  figure (and the 63.8% served figure) were both measured on
-  completed drafts only.
+  board puts the primary 59.7% trained result first next to completed
+  drafts and labels 63.8% as a retrospective full-season-strength replay,
+  not a prospective claim. A partial draft shows no validated accuracy
+  claim, because both figures were measured on completed drafts only.
 - Framing: the model is decision support, not a fortune teller. It
   estimates how draft composition and prior team strength
   related to the blue-side win probability in past pro games. It does
@@ -438,7 +438,7 @@ blue), so the demo video scenario stays valid.
   every count in `VALIDATION.md` against the values verified in
   DATA_SPEC, writes the ten aggregates to `docs/data/`, and exits
   non-zero if any check fails or any series fails to process.
-- Tests: `python -m pytest tests/` (51 tests: streaming integrity,
+- Tests: `python -m pytest tests/` (67 tests: streaming integrity,
   quarantine, draft join by game id, remake temp id, two-feed file,
   Fearless check, model, aggregates, jungler resolution, clean-only
   metadata, complete-ban denominators, served validation, pair-term held-out experiment) and

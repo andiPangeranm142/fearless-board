@@ -325,6 +325,8 @@ def test_model_json_matches_browser_formula():
     # with the probability shift vs trained features.
     served = model_json["validation"]["served"]
     assert served["n_test"] == 20
+    assert served["note"].startswith(
+        "Retrospective replay with full-season team strength:")
     assert 0.0 <= served["accuracy"] <= 1.0
     assert 0.0 <= served["mean_abs_prob_shift_vs_trained"] <= 1.0
     assert 0 <= served["rows_shifted_over_5pts"] <= 20
@@ -355,6 +357,27 @@ def test_model_json_matches_browser_formula():
             correct += 1
     assert n_test == 20
     assert correct / n_test == stats["test_metrics"]["accuracy"]
+
+
+def test_model_rejects_overlapping_game_ids_before_training():
+    import pytest
+    rows = [
+        _row(game_id="same", started_at="2025-01-01T00:00:00Z"),
+        _row(game_id="same", started_at="2026-01-01T00:00:00Z"),
+    ]
+    champs = sorted(set(rows[0]["blue_picks"] + rows[0]["red_picks"]))
+    with pytest.raises(ValueError, match="overlap"):
+        agg.build_model(rows, {c: i for i, c in enumerate(champs)},
+                        {c: c for c in champs})
+
+
+def test_model_rejects_string_split_with_wrong_timezone_order():
+    import pytest
+    rows = [_row(started_at="2025-12-31T23:30:00-01:00")]
+    champs = sorted(set(rows[0]["blue_picks"] + rows[0]["red_picks"]))
+    with pytest.raises(ValueError, match="train"):
+        agg.build_model(rows, {c: i for i, c in enumerate(champs)},
+                        {c: c for c in champs})
 
 
 def test_every_picked_champion_has_a_role():

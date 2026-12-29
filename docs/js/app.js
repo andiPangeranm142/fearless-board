@@ -152,20 +152,19 @@ function renderWinRate() {
   const totalPicks = wr.bluePicks + wr.redPicks;
   const cleanGames = data.meta.games_clean || 1695;
   const cleanBlueWins = data.meta.blue_side_wins || 892;
-  // Accuracy is validated on completed drafts only (Junie pipeline
-  // review #5): a partial draft shows no accuracy figure at all, and a
-  // completed draft shows the SERVED accuracy (the exact formula the
-  // board shows) with the trained-feature figure beside it.
+  // The primary accuracy is the trained model on time-held-out completed
+  // drafts. The served figure is a retrospective replay with full-season
+  // team strength, not a prospective claim. Partial drafts claim neither.
   const servedAcc = v.served && typeof v.served.accuracy === "number"
     ? v.served.accuracy : null;
   $("wr-note").textContent = totalPicks === 0
     ? `No picks yet. With no picks the model estimate is ${F.fmtPct(wr.blue)} from the blue-side edge plus team strength (${teamTag(data, sides.blue)} vs ${teamTag(data, sides.red)}). The observed blue-side win rate across ${cleanGames.toLocaleString()} clean games is ${F.fmtPct(data.baselineBlue)} (${cleanBlueWins} of ${cleanGames.toLocaleString()}).`
     : totalPicks < 10
-      ? `Based on ${wr.bluePicks} blue picks and ${wr.redPicks} red picks in Game ${F.currentGameState(series).number}. This partial draft has no validated accuracy: the ${v.accuracy ? F.fmtPct(v.accuracy) : "reported"} figure was measured on held-out completed drafts only. Treat this as decision support, not a prediction.`
+      ? `Based on ${wr.bluePicks} blue picks and ${wr.redPicks} red picks in Game ${F.currentGameState(series).number}. This partial draft has no validated accuracy claim. The primary ${v.accuracy ? F.fmtPct(v.accuracy) : "reported"} figure was measured on time-held-out completed drafts only. Treat this as decision support, not a prediction.`
       : `Based on ${wr.bluePicks} blue picks and ${wr.redPicks} red picks in Game ${F.currentGameState(series).number}. `
-        + `Model accuracy on held-out completed drafts: ${servedAcc !== null ? F.fmtPct(servedAcc) : (v.accuracy ? F.fmtPct(v.accuracy) : "not reported")}`
-        + (servedAcc !== null && v.accuracy ? ` (served pipeline; ${F.fmtPct(v.accuracy)} with trained features)` : "")
+        + `Primary time-held-out accuracy on completed drafts: ${v.accuracy ? F.fmtPct(v.accuracy) : "not reported"}`
         + ` (blue-side-only baseline ${v.baseline_accuracy_blue_only ? F.fmtPct(v.baseline_accuracy_blue_only) : "n/a"}). `
+        + (servedAcc !== null ? `Retrospective served-formula replay with full-season team strength: ${F.fmtPct(servedAcc)}, not a prospective accuracy claim. ` : "")
         + `Treat this as decision support, not a prediction.`;
   prevWinRate = wr.blue;
 
@@ -177,7 +176,7 @@ function renderWinRate() {
     + `Validation: ${esc(v.method || "out-of-sample")} (train n=${v.n_train ?? "n/a"}, test n=${v.n_test ?? "n/a"}). `
     + `Accuracy ${v.accuracy ? F.fmtPct(v.accuracy) : "n/a"}, log-loss ${v.log_loss ?? "n/a"}, `
     + `largest held-out decile calibration error +/- ${(v.interval_95 * 100).toFixed(0)} points (a calibration error summary, not a 95% prediction interval). `
-    + (v.served ? `Replaying the exact served formula (full-season team strengths) on the same test games gives accuracy ${F.fmtPct(v.served.accuracy)}, mean probability shift ${(v.served.mean_abs_prob_shift_vs_trained * 100).toFixed(1)} points, ${v.served.rows_shifted_over_5pts}/${v.served.n_test} rows shifted by more than 5 points. ` : "")
+    + (v.served ? `A retrospective replay of the exact served formula (full-season team strengths) on the same test games gives ${F.fmtPct(v.served.accuracy)}; future results can contribute to those strengths, so it is not a prospective accuracy claim. Mean probability shift ${(v.served.mean_abs_prob_shift_vs_trained * 100).toFixed(1)} points, ${v.served.rows_shifted_over_5pts}/${v.served.n_test} rows shifted by more than 5 points. ` : "")
     + `Accuracy and calibration were measured on completed drafts; partial-draft estimates carry no validated interval. The dataset is 100% Fearless Draft, so there is no standard-draft baseline to compare against.</p>`
     + (rows ? `<table><thead><tr><th>Decile</th><th class="num">Predicted</th><th class="num">Observed</th><th class="num">n</th></tr></thead><tbody>${rows}</tbody></table>` : "");
 }

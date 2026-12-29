@@ -3,8 +3,10 @@
 > This document is the entry's submission for the Bonus Prize: Best
 > AI-Powered Workflow Story. It records what the AI actually did, honestly:
 > Junie was available for this build but was not used to build the data
-> pipeline. The pipeline was built by the Muse agent (forza) directly from
-> DATA_SPEC, with the human reviewing each decision. Junie WAS used on
+> pipeline as a whole. The pipeline was built by the Muse agent (forza)
+> directly from DATA_SPEC, with the human reviewing each decision. Junie
+> later implemented one narrow temporal-evaluation guard, described below.
+> Junie WAS used on
 > 8 December 2026 for two independent code reviews of the finished build,
 > and on 19 December 2026 for a focused review of the decision panel:
 > the pipeline review found 20 findings (3 High, 12 Medium, 5 Low) and the
@@ -24,8 +26,8 @@ FEARLESS BOARD was built with an AI-first workflow:
   guidelines and MCP config) and `.idea/runConfigurations/` (PyCharm and
   WebStorm run configurations) are part of the repo setup. JetBrains Air
   was not used in this build, so there are no Air artefacts. Junie itself
-  was not run for the pipeline work in this build; the record here says so
-  instead of claiming otherwise.
+  was not run for the original pipeline build; its later implementation
+  task was limited to the evaluation guard below.
 - **JetBrains Junie (decision panel reviewer, 19 Dec 2026):** Junie CLI
   reviewed the Next Action and Pool Pinch implementation, reproduced eight
   findings with probes, and wrote `.junie/reviews/decision-2026-12-19.md`.
@@ -51,6 +53,22 @@ FEARLESS BOARD was built with an AI-first workflow:
   pre-existing), and wrote
   `.junie/reviews/reply-composition-2026-12-25.md`. It edited no
   application file. The fixes are listed below.
+- **JetBrains Junie (temporal evaluation guard implementer, 30 Dec 2026):**
+  Problem: the primary trained result (59.7% on time-held-out completed
+  drafts, 54.5% blue-side baseline) could be confused with the 63.8%
+  retrospective served-formula replay using full-season team strength.
+  Task: implement one measurable guard, not a redesign or metric change.
+  Findings: split membership was derived from timestamp strings, overlap
+  was not rejected at the model boundary, and the served note did not
+  begin with the retrospective label. Diff: Junie added
+  `validate_evaluation_split` in `pipeline/model.py`, integrated it in
+  `pipeline/aggregate.py`, and added regression tests in
+  `tests/test_evaluation_guard.py` and `tests/test_aggregates.py` for
+  valid splits, leakage, overlap, timezone ordering, and mislabeled
+  replay metadata. Tests: Python suite 67 passed. Shipped result: the
+  guard runs before training and the served note now starts
+  "Retrospective replay with full-season team strength". Model numbers
+  and shipped aggregates did not change. JetBrains Air was not used.
 - **Human review (Andi Pangeran Maulana):** every major decision was the
   human's: the entry concept, the symmetric model form that matches the
   demo's browser formula, the within-Fearless framing for How to Win, and
@@ -100,8 +118,7 @@ Pipeline review (20 findings: 3 High, 12 Medium, 5 Low):
 - 8 Dec 2026 rebuild: the three material findings were fixed by a full
   rebuild (baseline now clean-only 892/1,695 = 52.6%, roster Fearless
   check clean-only 555/1,517, complete-ban denominators per cell, exact
-  served pipeline re-validated at 0.638 test accuracy with the 59.7%
-  trained figure withheld from partial drafts). The remaining findings
+  retrospective served-formula replay measured at 0.638, with the primary 59.7% trained figure first and no accuracy claim on partial drafts). The remaining findings
   (#6, #7, #8, #9, #10, #13, #15, #16, #18) were measured at zero
   impact on shipped numbers and are documented as known limitations
   in `METHODOLOGY.md` with the evidence.
@@ -174,12 +191,12 @@ replay separately; inexact split records render as unavailable instead
 of fractional wins; the final-game pool projection stops once the series
 is decided; pair construction has deterministic fixture tests; and the
 reply simulations run a light scorer with cached indexes so the exact
-beam stays interactive. The suite is now 51 Python tests and 65
+beam stays interactive. The suite is now 67 Python tests and 65
 JavaScript tests, all passing.
 
 ## Evidence
 
-- `pipeline/` and `tests/` (51 Python tests and 65 JavaScript tests, all
+- `pipeline/` and `tests/` (67 Python tests and 65 JavaScript tests, all
   passing) plus `VALIDATION.md` with the real run numbers and
   `pipeline/pair_validation.py`, the reproducible held-out experiment
   that rejected pair synergy and counter terms.

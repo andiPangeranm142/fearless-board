@@ -21,7 +21,51 @@ so a patch-weighted model could not be reproduced in the browser.
 from __future__ import annotations
 
 import math
+import re
 from dataclasses import dataclass, field
+from datetime import datetime
+
+
+def validate_evaluation_split(train_rows: list[dict], test_rows: list[dict],
+                              split_date: str, served_metadata: dict) -> None:
+    """Validate row metadata and the canonical served replay note.
+
+    Timestamps must include timezones; the note must begin with the
+    retrospective, full-season label and must not claim prospective accuracy.
+    """
+    def timestamp(value: str) -> datetime:
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except (AttributeError, TypeError, ValueError) as exc:
+            raise ValueError("invalid evaluation timestamp") from exc
+        if parsed.utcoffset() is None:
+            raise ValueError("evaluation timestamp must include a timezone")
+        return parsed
+
+    split = timestamp(split_date)
+    ids = []
+    for name, rows in (("train", train_rows), ("test", test_rows)):
+        game_ids = set()
+        for row in rows:
+            game_id = row.get("game_id")
+            if not isinstance(game_id, str) or not game_id.strip():
+                raise ValueError(f"{name} row requires a game_id")
+            started_at = timestamp(row.get("started_at"))
+            if (name == "train" and started_at >= split
+                    or name == "test" and started_at < split):
+                raise ValueError(f"{name} row is on the wrong side of the split")
+            game_ids.add(game_id)
+        ids.append(game_ids)
+    if ids[0] & ids[1]:
+        raise ValueError("train and test game_id overlap")
+
+    note = served_metadata.get("note")
+    if (not isinstance(note, str)
+            or not note.lower().startswith(
+                "retrospective replay with full-season team strength:")
+            or re.search(r"\bprospective\b", note, re.IGNORECASE)):
+        raise ValueError("served replay must be labeled retrospective with "
+                         "full-season team strength")
 
 
 def wilson_interval(k: int, n: int, z: float = 1.96) -> tuple[float, float]:

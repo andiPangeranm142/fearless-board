@@ -49,7 +49,7 @@ Legends)**. This is the second entry by the same author; the first entry
    over champion contributions and pre-game team strength, trained on 1,695
    clean games and validated out of sample by time. It shows the predicted
    win-rate shift as picks are added (bans do not enter the model), with
-   honest calibration disclosure (accuracy and intervals), not magic numbers.
+   honest calibration disclosure. The primary time-held-out result is 59.7% on completed drafts against a 54.5% blue-side-only baseline. A retrospective served-formula replay with full-season team strength gives 63.8% and is not a prospective accuracy claim. Partial drafts carry no validated accuracy claim.
 6. **How to Win Cards** - Data-driven counter-strategy recommendations with
    sample sizes and confidence intervals, computed within Fearless from
    later-game results when an opponent comfort pick was already locked or
@@ -134,8 +134,7 @@ data terms.
   a focused decision panel review on 19 Dec 2026 with 8 findings, and a
   reply check and composition review on 25 Dec 2026 with 10 findings.
   Safe fixes were applied with reproduction tests. Reports in
-  `.junie/reviews/`. Junie reviewed the build; it did not write the
-  pipeline, the model, or the app.
+  `.junie/reviews/`. Junie reviewed the build and later implemented one narrow temporal-evaluation guard with regression tests; it did not write the pipeline, model, or app as a whole.
 - **JetBrains IDE project structure** - the repo is a structured
   PyCharm/WebStorm project (`.idea/` run configurations for aggregate
   build, model training, pytest, and demo server). JetBrains Air was not
@@ -151,7 +150,7 @@ python -m pytest tests/
 node --test tests/fearless.test.mjs tests/data.test.mjs tests/decision.test.mjs tests/smoke.test.mjs tests/browser.test.mjs
 ```
 
-The Python suite (51 tests) covers streaming integrity, quarantine, the
+The Python suite (67 tests) covers streaming integrity, quarantine, the
 draft join, Fearless checks, the model, the served aggregates, and the
 pair-term held-out experiment. The Node suite (65 tests) covers the
 draft engine, data selectors, decision support with the reply check,

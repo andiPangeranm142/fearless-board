@@ -70,8 +70,8 @@ Draft arena floodlight: a deep violet arena hero with lime floodlight
 accents over a light court, blue and red team rails around a centre
 draft-order spine, champion tiles with name search and role filters,
 and a hamburger section menu on phones. An outside check by maskur
-ramadhan passed on desktop and on a physical phone, covering the top
-screen and the hamburger menu only:
+ramadhan passed the Start here guide on desktop and physical phone,
+with eight labelled evidence images:
 https://maskurramadhan.github.io/sealedbureau-evidence-maskur-ramadhan/cloud9-mobile/
 That check is outside-operator evidence for those surfaces, not an
 adopter or analyst endorsement.

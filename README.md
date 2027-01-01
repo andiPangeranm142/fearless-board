@@ -72,7 +72,7 @@ draft-order spine, champion tiles with name search and role filters,
 and a hamburger section menu on phones. An outside check by maskur
 ramadhan passed the Start here guide on desktop and physical phone,
 with eight labelled evidence images:
-https://maskurramadhan.github.io/sealedbureau-evidence-maskur-ramadhan/cloud9-mobile/
+https://maskurramadhan.github.io/sealedbureau-evidence-maskur-ramadhan/cloud9-panduan-20261230/
 That check is outside-operator evidence for those surfaces, not an
 adopter or analyst endorsement.
 
